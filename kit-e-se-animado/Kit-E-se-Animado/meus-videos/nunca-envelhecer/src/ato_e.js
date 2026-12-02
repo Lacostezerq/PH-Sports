@@ -31,7 +31,7 @@ function pFinal(x, w, h, o = {}) { x.fillStyle = '#9A1A22'; x.fillRect(0, 0, w, 
 function pFinalNeg(x, w, h, k) { pFinal(x, w, h); if (k < 1) { x.save(); x.globalAlpha = 1 - k; x.globalCompositeOperation = 'difference'; x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, w, h); x.restore(); } }
 
 /** Posições da foto de família no estúdio (frente da cortina, olhando pro tripé). */
-const FAM = { tiago: [-1.6, -1.75], mae: [-1.15, -1.8], gui: [-.7, -1.75], elias: [-.25, -1.7], vo: [.2, -1.75], filha: [-1.35, -1.35] };
+const FAM = { tiago: [-2.1, -1.75], mae: [-1.48, -1.8], gui: [-.86, -1.75], elias: [-.24, -1.7], vo: [.38, -1.75], filha: [-1.8, -1.25] };
 function familia(c, o = {}) { const A = {}; A.tiago = ator(c, TIAGO36, ...FAM.tiago, .1); A.mae = ator(c, MAE_GUI, ...FAM.mae, .05); A.gui = ator(c, GUI, ...FAM.gui, 0); A.elias = ator(c, ELIAS, ...(o.eliasX != null ? [o.eliasX, o.eliasZ] : FAM.elias), 0); A.vo = ator(c, VO82, ...FAM.vo, -.05); A.filha = ator(c, FILHA_TIAGO, ...FAM.filha, .1); return A; }
 function animaFamilia(A, t, feliz = 1, skip = []) { for (const [n, s] of [['tiago', 4], ['mae', 7], ['gui', 2], ['vo', 5], ['filha', 6], ['elias', 3]]) { if (skip.includes(n)) continue; A[n].pose(soma(vivo(t, s, .6), n === 'elias' ? BOLSO : {})); rosto(A[n], null, t, feliz ? 'feliz' : 'neutro', { look: [0, .05] }); } }
 
@@ -234,27 +234,27 @@ export const ATO_E = [
     return (t, k, cm) => { const x = lerp(-.9, -1.4, k), z = lerp(-.4, .9, k); v.place(x, z, 0, -.4); v.pose(soma(andar(t, { f: .8, amp: .5 }), { shR: [40, 10], elR: 40, lean: 8 })); rosto(v, null, t, 'triste'); naMao(bg, v, 'R', [0, -.03, 0], false); bg.rotation.set(Math.sin(t * PI * 1.6) * .2, 0, 0);
       camP(cm, [x + .7, .35, z + .3], [x, .2, z], 0, 0, .1); return { focus: .8, range: .6 }; }; }),
   // E46 — "parou na frente dele": ela é mais baixa, olha pra cima.
-  cenaE(T(65, 14), T(65, 18), { fov: 32 }, (c) => { const E = estudio(c); portaAberta(c, E); const e = ator(c, ELIAS, -1.8, 2.25, PI); const v = ator(c, VO82, -1.8, 1.82, 0); const bg = bengala(); c.add(bg);
+  cenaE(T(65, 14), T(65, 18), { fov: 32 }, (c) => { const E = estudio(c); portaAberta(c, E); const e = ator(c, ELIAS, -1.8, 2.25, PI); const v = ator(c, VO82, -1.8, 1.72, 0); const bg = bengala(); c.add(bg);
     return (t, k, cm) => { e.pose(bolso(t, 3, .4)); rosto(e, null, t, 'triste', { look: [0, -.4] }); v.pose(soma(vivoS(t, 5, .3), { shL: [40, 10], elL: 40, headX: -12 })); rosto(v, null, t, 'triste', { look: [0, .5] }); naMao(bg, v, 'L', [0, -.03, 0], false); bg.rotation.set(0, 0, 0);
       camP(cm, [[0, [.1, 1.2, 1.9]], [1, [-.1, 1.18, 2.0]]], [-1.8, 1.0, 2.05], k, 0, .1); return { bloom: .5, focus: 1.8, range: 1 }; }; }),
   // E47 — "e passou o dedo na cicatriz da sobrancelha": o dedo toca; a cicatriz brilha dourada, mais longa.
-  cenaE(T(65, 18), T(66, 0), { fov: 26 }, (c) => { const E = estudio(c); portaAberta(c, E); const e = ator(c, ELIAS, -1.8, 2.25, PI); const v = ator(c, VO82, -1.8, 1.85, 0);
+  cenaE(T(65, 18), T(66, 0), { fov: 26 }, (c) => { const E = estudio(c); portaAberta(c, E); const e = ator(c, ELIAS, -1.8, 2.25, PI); const v = ator(c, VO82, -1.8, 1.75, 0);
     return (t, k, cm) => { const a = smooth(clamp(k * 1.6)); e.pose(soma(bolso(t, 3, .2), { headX: 6 })); rosto(e, null, t, 'triste', { look: [0, -.5] }); v.pose(soma(vivoS(t, 5, .2), { shR: [150 * a, -10], elR: 40, headX: -12 })); rosto(v, null, t, 'triste', { look: [0, .5] }); e.brilho(clamp((k - .5) * 2));
       camP(cm, [[0, [-.7, 1.3, 2.0]], [1, [-.85, 1.28, 2.05]]], [-1.8, 1.15, 2.05], k, 0, .1); return { bloom: .4 + clamp((k - .5) * 2) * .5, tint: '#FFE8B0', focus: 1.0, range: .6 }; }; }),
   // E48 — Vó: "Minha mãe dizia que meu pai tinha uma cicatriz bem aqui".
-  cenaE(T(66, 0), T(67, 0), { fov: 28 }, (c) => { const E = estudio(c); portaAberta(c, E); const e = ator(c, ELIAS, -1.8, 2.25, PI); const v = ator(c, VO82, -1.8, 1.85, 0);
+  cenaE(T(66, 0), T(67, 0), { fov: 28 }, (c) => { const E = estudio(c); portaAberta(c, E); const e = ator(c, ELIAS, -1.8, 2.25, PI); const v = ator(c, VO82, -1.8, 1.75, 0);
     return (t, k, cm) => { e.pose(soma(bolso(t, 3, .2), { headX: 6 })); rosto(e, null, t, 'triste', { look: [0, -.5], lagrima: k > .6 ? 1 : 0 }); e.brilho(1); fala(v, 'vo', t, 'triste', { shR: [150, -10], elR: 40, headX: -12 }, .3, { lagrima: 1, look: [0, .5] });
       camP(cm, [[0, [-.6, 1.25, 1.95]], [1, [-.7, 1.22, 2.0]]], [-1.8, 1.1, 2.05], k, 0, .1); return { bloom: .6, tint: '#FFE8B0', focus: 1.15, range: .6 }; }; }),
   // E49 — Elias: "Me perdoa, filha": o rosto desmorona, a primeira lágrima.
   cenaE(T(67, 0), T(68, 0), { fov: 24 }, (c) => { const E = estudio(c); portaAberta(c, E); const e = ator(c, ELIAS, -1.8, 2.25, PI);
     return (t, k, cm) => { fala(e, 'elias', t, 'triste', soma(BOLSO, { headX: 8 }), .3, { lagrima: 1, look: [0, -.4] }); camP(cm, [[0, [-1.72, 1.22, 1.25]], [1, [-1.75, 1.22, 1.4]]], cabeca(e, .06), k, 0, .1); return { bloom: .5, focus: .9, range: .5 }; }; }),
   // E50 — "Ela não falou nada, só abraçou ele": o abraço, a câmera girando em volta.
-  cenaE(T(68, 0), T(68, 19), { fov: 34 }, (c) => { const E = estudio(c); portaAberta(c, E); const e = ator(c, ELIAS, -1.8, 2.15, PI); const v = ator(c, VO82, -1.8, 1.85, 0); const l6 = ator(c, LOURDES6, -1.8, 1.85, 0);
-    return (t, k, cm) => { const HUG = { shL: [80, -25], elL: 70, shR: [80, -25], elR: 70 }; e.pose(soma(vivoS(t, 3, .2), HUG, { headX: 14 })); rosto(e, null, t, 'triste', { lagrima: 1, olhosAbertos: false }); const menina = k > .45 && k < .7; v.root.visible = !menina; l6.root.visible = menina;
-      v.pose(soma(vivoS(t, 5, .2), HUG, { lean: 6, headX: -4 })); rosto(v, null, t, 'triste', { lagrima: 1, olhosAbertos: false }); l6.pose(soma(vivoS(t, 4, .2), { shL: [70, -20], elL: 50, shR: [70, -20], elR: 50 })); rosto(l6, null, t, 'feliz', { olhosAbertos: false });
+  cenaE(T(68, 0), T(68, 19), { fov: 34 }, (c) => { const E = estudio(c); portaAberta(c, E); const e = ator(c, ELIAS, -1.92, 2.2, PI); const v = ator(c, VO82, -1.66, 1.75, 0); const l6 = ator(c, LOURDES6, -1.7, 1.8, 0);
+    return (t, k, cm) => { const HUG = { shL: [80, -25], elL: 70, shR: [80, -25], elR: 70 }; e.pose(soma(vivoS(t, 3, .2), HUG, { headX: 6, headZ: -8 })); rosto(e, null, t, 'triste', { lagrima: 1, olhosAbertos: false }); const menina = k > .45 && k < .7; v.root.visible = !menina; l6.root.visible = menina;
+      v.pose(soma(vivoS(t, 5, .2), HUG, { lean: 4, headX: -4, headZ: 8 })); rosto(v, null, t, 'triste', { lagrima: 1, olhosAbertos: false }); l6.pose(soma(vivoS(t, 4, .2), { shL: [70, -20], elL: 50, shR: [70, -20], elR: 50 })); rosto(l6, null, t, 'feliz', { olhosAbertos: false });
       const a = -1.2 + k * 2.2; camP(cm, [-1.8 + Math.sin(a) * 1.5, 1.3, 2.0 - Math.cos(a) * 1.5], [-1.8, 1.0, 2.0], 0, 0, .1); return { bloom: .5, tint: '#FFE8C8', flash: Math.abs(k - .45) < .02 || Math.abs(k - .7) < .02 ? .4 : 0, ...(menina ? { old: .6, sep: .3 } : {}) }; }; }),
   // E51 — "e chamando ele de pai pela primeira vez em setenta e seis anos": o Gui encostado na cortina, chorando e rindo.
-  cenaE(T(68, 19), T(69, 0), { fov: 30 }, (c) => { const E = estudio(c); portaAberta(c, E); const g = ator(c, GUI, .9, -2.1, -.4); const e = ator(c, ELIAS, -1.8, 2.15, PI); const v = ator(c, VO82, -1.8, 1.85, 0);
+  cenaE(T(68, 19), T(69, 0), { fov: 30 }, (c) => { const E = estudio(c); portaAberta(c, E); const g = ator(c, GUI, .9, -2.1, -.4); const e = ator(c, ELIAS, -1.92, 2.2, PI); const v = ator(c, VO82, -1.66, 1.75, 0);
     return (t, k, cm) => { const HUG = { shL: [80, -25], elL: 70, shR: [80, -25], elR: 70 }; e.pose(soma(vivoS(t, 3, .2), HUG)); v.pose(soma(vivoS(t, 5, .2), HUG, { lean: 6 })); rosto(e, null, t, 'triste', { olhosAbertos: false }); rosto(v, null, t, 'triste', { olhosAbertos: false });
       g.pose(soma(vivo(t, 2, .5), { shR: [130, 10], elR: 120, lean: -4 })); rosto(g, null, t, 'feliz', { lagrima: 1 }); camP(cm, [[0, [-1.4, 1.3, 1.0]], [1, [-1.2, 1.28, .7]]], [[0, [-.2, 1.1, -1.4]], [1, cabeca(g, 0)]], k, 0, .1); return { bloom: .5, tint: '#FFE8C8', focus: lerp(3.2, 3.0, k), range: 1.5 }; }; }),
 
@@ -269,7 +269,7 @@ export const ATO_E = [
       camP(cm, [[0, [1.0, 1.4, 1.1]], [1, [.9, 1.4, .9]]], [-.2, 1.3, -2.4], k, 0, .1); return { exposure: 1.05, tint: '#FFF0D8' }; }; }),
   // E54 — "e chamou todo mundo pra frente da câmera": entram o Tiago, a filha, a mãe do Gui, o Gui.
   cenaE(T(69, 12), T(70, 0), { fov: 38 }, (c) => { const E = estudio(c); const A = familia(c, { eliasX: -2.0, eliasZ: 1.6 });
-    return (t, k, cm) => { for (const [n, d] of [['tiago', .0], ['mae', .15], ['filha', .25], ['gui', .35]]) { const a = smooth(clamp((k - d) * 2.2)); const [x, z] = FAM[n]; A[n].place(lerp(x - 1.5, x, a), lerp(z + 2.2, z, a), 0, a < .99 ? PI * .8 : 0); A[n].pose(a > 0 && a < .99 ? andar(t, { f: 1.4 }) : vivo(t, 2, .5)); rosto(A[n], null, t, 'feliz'); }
+    return (t, k, cm) => { for (const [n, d] of [['tiago', .0], ['mae', .15], ['filha', .25], ['gui', .35]]) { const a = smooth(clamp((k - d) * 2.2)); const [x, z] = FAM[n]; A[n].place(lerp(x + 1.2, x, a), lerp(z + 1.4, z, a), 0, a < .99 ? -PI * .77 : 0); A[n].pose(a > 0 && a < .99 ? andar(t, { f: 1.4 }) : vivo(t, 2, .5)); rosto(A[n], null, t, 'feliz'); }
       A.vo.pose(soma(vivoS(t, 5, .3), { shR: [100 + Math.sin(t * 6) * 30, 10], elR: 60 })); rosto(A.vo, null, t, 'feliz'); A.elias.pose(bolso(t, 3)); rosto(A.elias, null, t, 'preocupado');
       cam(cm, [[0, [.8, 1.5, 1.6]], [1, [.7, 1.45, 1.35]]], [-.8, 1.0, -1.0], k, 0, .1); return { exposure: 1.05, tint: '#FFF0D8' }; }; }),
   // E55 — Elias: "Eu não tiro foto há setenta anos, é uma das regras": no canto, perto da porta, mão no bolso.
@@ -277,12 +277,12 @@ export const ATO_E = [
     return (t, k, cm) => { animaFamilia(A, t, 1, ['elias']); fala(A.elias, 'elias', t, 'feliz', BOLSO, .4, { look: [.3, 0] }); cam(cm, [[0, [-1.3, 1.3, .4]], [1, [-1.4, 1.28, .6]]], cabeca(A.elias, 0), k, 0, .1); return { exposure: 1.05, tint: '#FFF0D8', focus: 1.2, range: .8 }; }; }),
   // E56 — Gui: "Eu tenho regras novas agora, a primeira é ficar": puxa o Elias pelo braço até o meio.
   cenaE(T(71, 0), T(72, 0), { fov: 34 }, (c) => { const E = estudio(c); const A = familia(c);
-    return (t, k, cm) => { animaFamilia(A, t, 1, ['elias', 'gui']); const a = smooth(clamp((k - .2) * 1.4)); const P = [lerp(-2.0, FAM.elias[0], a), lerp(1.6, FAM.elias[1], a)]; A.elias.place(P[0], P[1], 0, a < .99 ? PI * .8 : 0); A.gui.place(P[0] + .35, P[1] - .3, 0, a < .99 ? PI * .8 : .2);
+    return (t, k, cm) => { animaFamilia(A, t, 1, ['elias', 'gui']); const a = smooth(clamp((k - .2) * 1.4)); const P = [lerp(-2.0, FAM.elias[0], a), lerp(1.6, FAM.elias[1], a)]; A.elias.place(P[0], P[1], 0, a < .99 ? PI * .8 : 0); A.gui.place(lerp(-2.5, FAM.gui[0], a), lerp(2.15, FAM.gui[1], a), 0, a < .99 ? PI * .85 : .2);
       A.elias.pose(a > 0 && a < .99 ? soma(andar(t, { f: 1.4 }), { shR: [60, 10], elR: 10 }) : bolso(t, 3)); rosto(A.elias, null, t, 'feliz'); fala(A.gui, 'gui', t, 'feliz', a > 0 && a < .99 ? soma(andar(t, { f: 1.4 }), { shL: [70, -10], elL: 10 }) : vivo(t, 2), .5);
-      cam(cm, [[0, [1.0, 1.5, 1.4]], [1, [.9, 1.45, 1.1]]], [lerp(-1.6, -.4, a), 1.05, lerp(1, -1.4, a)], k, 0, .1); return { exposure: 1.05, tint: '#FFF0D8' }; }; }),
+      cam(cm, [[0, [.4, 2.2, 2.45]], [1, [.3, 2.1, 2.05]]], [lerp(-1.9, -.6, a), 1.05, lerp(1.2, -1.4, a)], k, 0, .1); return { exposure: 1.05, tint: '#FFF0D8' }; }; }),
   // E57 — "E pela primeira vez em quase um século, o Elias não ficou de canto": no meio da família.
   cenaE(T(72, 0), T(72, 8), { fov: 36 }, (c) => { const E = estudio(c); const A = familia(c);
-    return (t, k, cm) => { animaFamilia(A, t); A.gui.pose(soma(vivo(t, 2, .4), { shL: [100, -40], elL: 40 })); A.vo.pose(soma(vivo(t, 5, .4), { shR: [100, -40], elR: 40 })); cam(cm, [[0, [-.3, 1.35, .7]], [1, [-.3, 1.3, .2]]], [-.4, 1.05, -1.75], k, 0, .1); return { exposure: 1.05, tint: '#FFF0D8', focus: 1.7, range: 1.4 }; }; }),
+    return (t, k, cm) => { animaFamilia(A, t); A.gui.pose(soma(vivo(t, 2, .4), { shL: [100, -40], elL: 40 })); A.vo.pose(soma(vivo(t, 5, .4), { shR: [100, -40], elR: 40 })); cam(cm, [[0, [-.75, 1.35, .9]], [1, [-.75, 1.3, .4]]], [-.8, 1.05, -1.75], k, 0, .1); return { exposure: 1.05, tint: '#FFF0D8', focus: 1.7, range: 1.4 }; }; }),
   // E58 — "nem no fundo, nem encostado no poste": as fotos antigas, ele sempre longe.
   cenaE(T(72, 8), T(72, 21), { fov: 30 }, (c) => { mesaEscura(c, '#2A1E16'); const F = [['f', 0], [1964, 1], [1979, 2], [1995, 3], [2008, 4]].map(([a, i]) => { const f = fotoPapel(.24, .17, 768); f.paint('o' + a, (x, w, h) => { if (a === 'f') pFesta(x, w, h); else { x.fillStyle = '#F4EEDC'; x.fillRect(0, 0, w, h); x.save(); x.translate(w * .05, h * .05); pAno(x, w * .9, h * .9, a); x.restore(); } }); f.rotation.x = -PI / 2; f.rotation.z = (i % 2 ? -.06 : .05); f.position.set(-.56 + i * .28, .002 + i * .0005, Math.sin(i * 2) * .02); c.add(f); return f; });
     return (t, k, cm) => { const x = lerp(-.56, .56, easeIO(k)); cam(cm, [x, .3, .1], [x, 0, 0], 0, 0, .05); return { old: .5, sep: .3, vig: .6, focus: .3, range: .25 }; }; }),
@@ -294,7 +294,7 @@ export const ATO_E = [
     return (t, k, cm) => { animaFamilia(A, t); rosto(A.gui, null, t, 'feliz', { look: [.2, .1] }); const md = T(72, 46); const esc = t > md ? Math.sin(clamp((t - md) / 1.0) * PI) : 0; cam(cm, [[0, [-.7, 1.25, -.45]], [1, [-.7, 1.22, -.7]]], cabeca(A.gui, 0), k, 0, .1); return { exposure: 1.05 - esc * .7, sat: 1 - esc * .6, tint: '#FFF0D8', focus: 1.1, range: .6 }; }; }),
   // E61 — "Flash, foto": o visor da câmera, o flash, o negativo virando positivo.
   cenaE(T(73, 0), T(73, 2), { fov: 40 }, (c) => { const E = estudio(c); const A = familia(c);
-    return (t, k, cm) => { animaFamilia(A, t, 1); const f = t - T(73, 0); cam(cm, [-.3, 1.3, .55], [-.4, 1.05, -1.75], 0, 0, 0); return { exposure: 1.05 + tremor(f, .02, 2.5), flash: tremor(f, 0, 1), neg: f > .25 ? clamp(1 - (f - .25) / .9) : 0 }; }; }),
+    return (t, k, cm) => { animaFamilia(A, t, 1); const f = t - T(73, 0); cam(cm, [-.75, 1.3, .75], [-.8, 1.05, -1.75], 0, 0, 0); return { exposure: 1.05 + tremor(f, .02, 2.5), flash: tremor(f, 0, 1), neg: f > .25 ? clamp(1 - (f - .25) / .9) : 0 }; }; }),
   // E62 — "quatro gerações de uma família na mesma imagem": a foto revelada, moldura antiga, carimbo 2036.
   cenaE(T(73, 2), T(73, 10), { fov: 30 }, (c) => { mesaEscura(c, '#2A1E16'); const f = fotoPapel(.36, .24, 1024); f.rotation.x = -PI / 2; f.position.y = .002; c.add(f);
     return (t, k, cm) => { const r = clamp(k * 2.5); f.paint('r' + Math.round(r * 20), (x, w, h) => pFinalNeg(x, w, h, r)); cam(cm, [[0, [0, .2, .1]], [1, [0, .42, .2]]], [0, 0, 0], k, 0, .05); return { flash: k < .06 ? .5 : 0 }; }; }),

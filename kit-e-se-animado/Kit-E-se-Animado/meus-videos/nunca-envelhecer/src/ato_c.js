@@ -17,8 +17,8 @@ const lendo = (e, t, lv, aberto = 1, extra = {}) => { e.pose(soma(vivoS(t, 3, .3
 export const ATO_C = [
   // C1 — "O Guilherme foi lá no dia seguinte": câmera atrás dele, a mão empurra a porta de vidro.
   cena(T(22, 'O'), T(22, 'sino'), { fov: 40, bg: '#E8D8B8' }, (c) => { const S = sebo(c); const g = ator(c, GUI, .9, 7.0, Math.PI);
-    return (t, k, cm) => { const a = smooth(clamp((k - .35) * 2)); S.pf.rotation.y = -a * 1.3; const z = lerp(7.2, 5.6, smooth(k)); g.place(.9, z, 0, Math.PI); g.pose(soma(andar(t, { f: 1.4, amp: .7 }), { shR: [70 * (1 - a * .5), 10], elR: 20 })); rosto(g, null, t, 'preocupado');
-      cam(cm, [[0, [1.25, 1.35, 8.6]], [1, [1.1, 1.3, 7.2]]], [.9, 1.1, z - 1], k); return { exposure: 1.05 }; }; }),
+    return (t, k, cm) => { const a = smooth(clamp((k - .15) * 2.5)); S.pf.rotation.y = a * 1.3; const z = lerp(7.2, 5.6, smooth(k)); g.place(.9, z, 0, Math.PI); g.pose(soma(andar(t, { f: 1.4, amp: .7 }), { shR: [70 * (1 - a * .5), 10], elR: 20 })); rosto(g, null, t, 'preocupado');
+      cam(cm, [[0, [1.55, 1.75, 9.2]], [1, [1.4, 1.65, 7.9]]], [.9, 1.05, z - 1.6], k); return { exposure: 1.05 }; }; }),
   // C2 — "sino na porta": o sino balançando em close.
   cena(T(22, 'sino'), T(22, 'cheiro'), { fov: 24 }, (c) => { const S = sebo(c);
     return (t, k, cm) => { S.sino.rotation.z = Math.sin(t * 14) * .5 * (1 - k * .6); S.pf.rotation.y = -1.3; S.sino.updateMatrixWorld(true); const b = S.sino.getWorldPosition(new THREE.Vector3()); cam(cm, [[0, [b.x - .5, b.y - .45, b.z - 1.7]], [1, [b.x - .4, b.y - .38, b.z - 1.45]]], [b.x, b.y - .1, b.z], k, 0, .2); return { focus: 1, range: 1 }; }; }),

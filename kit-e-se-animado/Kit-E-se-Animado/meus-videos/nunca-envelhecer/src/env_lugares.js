@@ -81,7 +81,7 @@ export function estudio(c, o = {}) {
     for (const s of [-1, 1]) est.add(bx(.04, H - .05, .42, '#6A4A30', s * .62, (H - .05) / 2, 0)); for (let r = 0; r < 6; r++) { est.add(bx(1.24, .03, .42, '#7A5634', 0, .05 + r * .52, 0));
       for (let k = 0; k < 3; k++) { const cx = caixaPapelao(.36, .3 + R() * .12, .34, R() < .55 ? ET[Math.floor(R() * ET.length)] : '', col * 30 + r * 3 + k); cx.position.set(-.4 + k * .4, .065 + r * .52, 0); cx.rotation.y = (R() - .5) * .12; est.add(cx); caixas.push(cx); } } }
   // pilhas de caixas no chão
-  for (let i = 0; i < 7; i++) { const cx = caixaPapelao(.44, .32, .36, i === 2 ? 'NEGATIVOS' : '', 90 + i); cx.position.set(W / 2 - 1.1 - (i % 2) * .5, Math.floor(i / 2) * .33 * (i % 3 === 0 ? 1 : 0), 1.6 - Math.floor(i / 3) * .5); cx.rotation.y = R() - .5; g.add(cx); }
+  for (let i = 0; i < 7; i++) { const cx = caixaPapelao(.44, .32, .36, i === 2 ? 'NEGATIVOS' : '', 90 + i); cx.position.set(W / 2 - .65 - (i % 2) * .42, Math.floor(i / 2) * .33 * (i % 3 === 0 ? 1 : 0), 2.1 - Math.floor(i / 3) * .45); cx.rotation.y = R() - .5; cx.name = 'pilhaChao'; g.add(cx); }
   // bancada de revelação (parede esquerda): bandejas, mesa de luz, varal de negativos
   const banc = new THREE.Group(); banc.position.set(-W / 2 + .45, 0, .2); banc.rotation.y = Math.PI / 2; g.add(banc);
   banc.add(rb(2.2, .06, .7, '#5A4030', 0, .9, 0, { out: .006 })); banc.add(bx(2.1, .86, .6, '#4A3426', 0, .43, -.02));
