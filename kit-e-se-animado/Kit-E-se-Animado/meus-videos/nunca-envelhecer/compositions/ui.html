@@ -1,0 +1,1013 @@
+<template>
+<style>
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-black.ttf');font-weight:900}
+#root{position:absolute;inset:0}
+.capg{position:absolute;left:210px;width:1500px;top:900px;height:105px;display:flex;align-items:center;justify-content:center;gap:0 16px;flex-wrap:wrap;text-align:center;font:800 56px/1.05 Inter;letter-spacing:-.01em;text-shadow:0 3px 0 #000a,0 0 18px #000c,0 6px 26px #0008}
+.capg span{display:inline-block}
+.tag{position:absolute;left:60px;font:900 42px Fraunces;color:#FFE7B8;background:#2A1C12EB;border:3px solid #FFB43A99;border-radius:12px;padding:6px 24px;letter-spacing:.01em}
+.cap{position:absolute;left:0;width:1920px;text-align:center}
+.capi{display:inline-block;background:#120F1CEB;border:3px solid #FFB43A77;border-radius:16px;padding:26px 74px 30px;box-shadow:0 0 70px #FFB43A33}
+.capn{font:900 96px Fraunces;color:#FFB43A;text-shadow:0 0 26px #FFB43A77;line-height:1}
+.capt{font:700 46px 'IBM Plex Mono';letter-spacing:.12em;color:#F6E7CF;margin-top:12px}
+.fato,.lista,.graf{position:absolute;width:640px;background:#0E1422EE;border-left:9px solid #FFB43A;border-radius:16px;padding:18px 26px 20px;box-shadow:0 10px 30px #0007}
+.graf{width:auto}
+.fh{font:700 27px 'IBM Plex Mono';letter-spacing:.1em;color:#FFB43A}
+.fv{font:900 76px Fraunces;color:#fff;line-height:1.05;margin-top:6px}
+.ft{font:700 33px/1.22 Inter;color:#E8E3D8;margin-top:6px}
+.ff{font:600 20px 'IBM Plex Mono';color:#9AA3B2;margin-top:10px;letter-spacing:.04em}
+.fbr{display:flex;align-items:center;gap:12px;margin-top:12px}
+.fbl{width:230px;font:800 26px Inter;color:#fff;text-align:right}
+.fbt{flex:1;height:32px;background:#ffffff18;border-radius:13px;overflow:hidden}
+.fbb{height:100%;border-radius:13px}
+.fbv{width:140px;font:800 26px 'IBM Plex Mono';color:#FFB43A}
+.li{font:800 38px/1.2 Inter;color:#fff;margin-top:14px;display:flex;align-items:center;gap:16px}
+.lk{display:inline-block;width:52px;height:52px;border-radius:50%;background:#FFB43A;color:#1B1420;font:900 32px Fraunces;text-align:center;line-height:54px;flex:none}
+.pq{position:absolute;left:0;width:1920px;text-align:center}
+.pqi{display:inline-block;background:#0E1422EE;border:2px solid #FFB43A66;border-radius:18px;padding:12px 44px 12px}
+.pqn{font:900 92px Fraunces;color:#FFB43A;text-shadow:0 0 22px #FFB43A88;line-height:1.05}
+.pql{font:600 25px 'IBM Plex Mono';letter-spacing:.14em;color:#E2DCCD;margin-top:4px}
+.pill{position:absolute;left:0;width:1920px;text-align:center}
+.pill span{display:inline-block;background:#FFD45AF4;color:#1B1420;font:900 50px/1.1 Inter;letter-spacing:-.01em;padding:16px 44px;border-radius:48px;border:5px solid #1B1420;box-shadow:0 8px 0 #1B142088;max-width:1500px}
+.cart{position:absolute;right:40px;top:30px;width:360px;height:300px;background:#0E1422E6;border:3px solid #FFB43A88;border-radius:22px;text-align:center;box-shadow:0 10px 30px #0007}
+.ch{font:700 19px 'IBM Plex Mono';letter-spacing:.12em;color:#C9C2B2;margin-top:18px}
+.cb{font:900 46px Fraunces;color:#fff;margin-top:6px}
+.cbi{display:inline-block;width:54px;height:54px;border-radius:50%;background:#FFB43A;color:#1B1420;font:900 38px Inter;line-height:56px;vertical-align:4px}
+.cl{font:700 18px 'IBM Plex Mono';letter-spacing:.2em;color:#9AA3B2;margin-top:10px}
+.cn{font:900 56px Fraunces;color:#7DF0A0;margin-top:2px;text-shadow:0 0 18px #7DF0A055;white-space:nowrap}
+.cs{font:800 22px Inter;color:#FFB43A;letter-spacing:.04em;margin-top:2px}
+.ca{position:absolute;left:16px;bottom:10px;font:800 18px 'IBM Plex Mono';color:#FFB43A}
+.placar{position:absolute;left:610px;top:36px;width:700px;height:160px;background:#0E1422F0;border:3px solid #ffffff44;border-radius:18px;text-align:center}
+.pt{font:700 20px 'IBM Plex Mono';letter-spacing:.14em;color:#C9C2B2;margin-top:12px}
+.pr{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:4px}
+.pe{font:900 34px Inter;color:#fff;width:200px}
+.pg{font:900 72px Fraunces;color:#fff;display:inline-block;width:60px}
+.px{font:900 40px Inter;color:#9AA3B2}
+.pm{font:800 22px 'IBM Plex Mono';color:#FFB43A;margin-top:-4px}
+.lkw{position:absolute;left:0;width:1920px;height:420px}
+.lkb{position:absolute;left:760px;top:0;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,#1E2A44F4 0,#0E1422F0 70%);border:6px solid #3EA6FF;box-shadow:0 0 60px #3EA6FF66;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lks{width:210px;height:210px;margin-top:-10px}
+.lkt{font:900 40px Inter;color:#fff;letter-spacing:.01em;margin-top:2px;text-shadow:0 3px 0 #0008}
+.lkraios{position:absolute;left:50%;top:50%;width:0;height:0}
+.lkr{position:absolute;left:0;top:0;width:0;height:0}
+.lkr i{position:absolute;left:-7px;top:-290px;width:14px;height:70px;border-radius:7px;background:#FFD45A;transform-origin:50% 100%;opacity:0}
+.lkc{position:absolute;left:968px;top:150px;width:70px;height:94px;filter:drop-shadow(0 4px 6px #0008)}
+.pgw{position:absolute;left:0;width:1920px;text-align:center}
+.pgb{display:inline-block;max-width:1520px;background:#0E1422F0;border:4px solid #FFB43A;border-radius:24px;padding:20px 50px 26px;box-shadow:0 12px 40px #0008}
+.pgh{font:700 28px 'IBM Plex Mono';letter-spacing:.12em;color:#FFB43A}
+.pgq{font:900 66px/1.1 Fraunces;color:#fff;margin-top:8px}
+.pgl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px;margin-top:18px}
+.pgo{display:inline-block;font:800 30px Inter;color:#1B1420;background:#FFD45A;border-radius:30px;padding:8px 22px;border:3px solid #1B1420}
+.insw{position:absolute;left:0;width:1920px;height:200px}
+.insb{position:absolute;left:640px;width:640px;height:150px;display:flex;align-items:center;justify-content:center;gap:30px;background:#0E1422EE;border-radius:28px;border:3px solid #ffffff33}
+.insx{font:900 50px Inter;color:#fff;background:#E2202A;border-radius:16px;padding:16px 34px;letter-spacing:.01em}
+.inss{width:96px;height:96px}
+.gx{font:700 22px 'IBM Plex Mono';fill:#C9C2B2}
+.gv{font:900 30px Inter;fill:#fff}
+
+.dia{position:absolute;left:50px;top:40px;perspective:600px}
+.diab{display:flex;align-items:center;gap:14px;background:#0B0F18EE;border:3px solid #FFB43A;border-radius:18px;padding:10px 26px;box-shadow:0 10px 30px #0008}
+.diar{display:inline-block;font:900 44px Inter;color:#FFB43A}
+.diat{font:900 54px Inter;color:#fff;letter-spacing:.04em}
+.dias{font:800 40px Inter;color:#FFE7B8}
+.big{position:absolute;inset:0}
+.bigt{position:absolute;left:0;top:380px;width:1920px;text-align:center;font:900 160px Fraunces;color:#fff;text-shadow:0 10px 0 #000a,0 0 50px #000c}
+.vib{position:absolute;right:80px;width:520px}
+.vibb{display:flex;align-items:center;justify-content:center;gap:16px;background:#0B0F18EE;border:4px solid #FF5A5A;border-radius:26px;padding:18px 30px}
+.vibi{font-size:84px}.vibn{display:inline-block;font:900 110px Inter;color:#fff;min-width:140px;text-align:center}.vibx{font:900 70px Inter;color:#FF9A9A}
+.vhs{position:absolute;inset:0;pointer-events:none}
+.vhsl{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff00 0,#ffffff00 6px,#ffffff22 7px,#ffffff00 9px),linear-gradient(0deg,#ffffff00 0,#ffffff00 40%,#ffffff30 41%,#ffffff00 46%);mix-blend-mode:screen}
+.vhst{position:absolute;left:60px;top:150px;font:900 54px 'IBM Plex Mono';color:#fff;text-shadow:3px 0 0 #E2443A,-3px 0 0 #3EA6FF}
+.fic{position:absolute}
+.ficb{background:#0B0F18E6;border-left:10px solid;border-radius:14px;padding:14px 30px 12px}
+.fict{font:900 64px Inter;color:#fff;letter-spacing:.02em;line-height:1}
+.fics{font:800 34px 'IBM Plex Mono';letter-spacing:.12em;margin-top:6px}
+.selo{position:absolute}.selob{background:#0B0F18EE;border:3px solid #FFB43A;border-radius:16px;padding:10px 24px;font:900 52px Inter;color:#FFE7B8}
+.info{position:absolute;inset:0}
+.infobg{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#1A2236E8,#07090FF0)}
+.infot{position:absolute;left:0;top:300px;width:1920px;text-align:center;font:700 220px 'IBM Plex Mono';color:#fff}
+.infol{position:absolute;left:0;top:560px;width:1920px;text-align:center;font:900 90px Inter;color:#FFB43A}
+.infof{position:absolute;left:0;top:690px;width:1920px;text-align:center;font:600 34px Inter;color:#C9D2E8}
+.infoc{position:absolute;left:660px;top:280px;width:600px;height:300px}
+.notb{position:absolute;background:#F4F6FA;border-radius:18px;padding:12px 20px;font:700 30px Inter;color:#1A1E28;box-shadow:0 8px 24px #0008}
+.pin{position:absolute}.pinb{background:#FFF3B8;border:3px solid #2A2A30;border-radius:8px;padding:12px 26px;font:900 50px Inter;color:#2A2A30;box-shadow:6px 8px 0 #0006}
+.circ{position:absolute;width:700px;height:500px}.circ svg{width:100%;height:100%}
+.tres{position:absolute;display:flex;align-items:center;gap:6px;background:#0B0F18EE;border-radius:18px;padding:8px 26px}
+.trn{font:900 80px Inter;color:#fff;margin-right:14px}.trr{display:inline-block;font:900 90px Inter;color:#FF5A5A;transform-origin:50% 50%}
+.linha{position:absolute;left:0;top:536px;width:1920px;height:8px}.linb{width:100%;height:100%;background:#fff;box-shadow:0 0 30px #fff,0 0 60px #9FD8FF}
+.tmr{position:absolute}.tmrb{display:flex;align-items:center;gap:12px;background:#0B0F18EE;border:3px solid #ffffff44;border-radius:18px;padding:8px 24px}
+.tmri{font-size:50px}.tmrn{font:700 66px 'IBM Plex Mono';color:#fff}.tmrt{font:900 32px Inter;color:#FFD45A;margin-left:10px}
+.load{position:absolute;left:660px;top:120px;width:600px}.loadb{background:#0B0F18EE;border:3px solid #8FF0FF;border-radius:18px;padding:16px 24px}
+.loadt{font:800 36px 'IBM Plex Mono';color:#8FF0FF;margin-bottom:10px}.loadbar{height:22px;border-radius:11px;background:#ffffff18;overflow:hidden}.loadbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3EA6FF,#7DF0A0)}
+.preco{position:absolute}.precob{background:#FFF3B8;border:4px solid #C8302A;border-radius:12px;padding:14px 30px;font:900 70px Inter;color:#C8302A;box-shadow:6px 8px 0 #0006}
+.cnt30,.jog{position:absolute}.cntb{background:#0B0F18EE;border:3px solid #ffffff44;border-radius:18px;padding:10px 28px;font:900 58px Inter;color:#fff}
+.views{position:absolute;inset:0}.viewsb{position:absolute;right:80px;top:180px;background:#0B0F18EE;border:3px solid #F2546E;border-radius:18px;padding:12px 30px;text-align:center}
+.viewsn{display:inline-block;font:900 90px Inter;color:#fff}.viewsl{font:800 28px 'IBM Plex Mono';letter-spacing:.12em;color:#F7A8C8}
+.comb{position:absolute;left:0;background:#fff;border-radius:22px;padding:10px 24px;font:800 40px Inter;color:#1A1E28;box-shadow:0 6px 20px #0006;white-space:nowrap}
+.cham{position:absolute}.chamb{background:#0B0F18EE;border:3px solid #F7A8C8;border-radius:18px;padding:10px 26px;font:900 52px Inter;color:#fff}
+.mudo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.mudo span{font-size:260px;filter:drop-shadow(0 10px 30px #000)}
+.etq{position:absolute}.etqb{background:#FFFDF4;border:3px solid #2A2A30;border-radius:10px;padding:8px 26px;font:700 66px Caveat;color:#2E5EC8;box-shadow:5px 6px 0 #0005}
+.boss{position:absolute;width:600px}.bossb{background:linear-gradient(135deg,#2A0E14F0,#0B0F18F0);border:4px solid #FF5A5A;border-radius:18px;padding:16px 28px}
+.bossh{font:900 30px 'IBM Plex Mono';letter-spacing:.2em;color:#FF5A5A}.bossn{font:900 76px Inter;color:#fff;line-height:1.05}.bossl{font:800 34px Inter;color:#FFD0D0;margin-top:4px}
+.regra{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.regrab{display:flex;flex-direction:column;align-items:center;background:#0B0F18F0;border:4px solid #fff;border-radius:24px;padding:26px 60px;font:900 64px Inter;color:#fff;text-align:center}
+.regraeq{font-size:90px;color:#FF5A5A;line-height:1}
+.f6{position:absolute;left:1200px;top:300px}.f6 span{display:inline-block;background:#FFD45A;border-radius:50%;width:150px;height:150px;line-height:150px;text-align:center;font:900 80px Inter;color:#1A1E28;box-shadow:0 0 40px #FFD45A}
+.camp{position:absolute;left:0;top:130px;width:1920px;text-align:center}.camp span{display:inline-block;font:900 130px Fraunces;color:#FFD45A;text-shadow:0 6px 0 #8A5A10,0 0 40px #000c}
+.frase{position:absolute;left:0;top:110px;width:1920px;text-align:center}.frase span{display:inline-block;font:700 110px Caveat;color:#2E5EC8;background:#FFFDF4E8;border-radius:18px;padding:4px 40px;box-shadow:0 0 50px #FFD45A}
+.frase2{position:absolute;left:0;top:400px;width:1920px;text-align:center}.frase2 span{display:inline-block;font:900 86px Fraunces;color:#fff;text-shadow:0 6px 0 #000a,0 0 40px #000c;max-width:1600px}
+.perg{position:absolute;inset:0;background:#06070C}.pergb{position:absolute;left:0;top:330px;width:1920px;text-align:center}.pergq{font:900 96px Fraunces;color:#fff}.pergi{display:inline-block;font-size:130px;margin-top:20px}
+
+</style>
+<div id="root" data-composition-id="ui" data-width="1920" data-height="1080" data-layout-allow-overlap>
+<div id="cap0" class="clip capg" data-start="0.000" data-duration="1.159"><span style="color:#FFFFFF">E</span> <span style="color:#FFFFFF">se</span> <span style="color:#FFFFFF">você</span> <span style="color:#FFFFFF">nunca</span></div>
+<div id="cap1" class="clip capg" data-start="1.159" data-duration="1.641"><span style="color:#FFFFFF">mais</span> <span style="color:#FFFFFF">envelhecesse?</span></div>
+<div id="cap2" class="clip capg" data-start="2.800" data-duration="1.601"><span style="color:#FFFFFF">O</span> <span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">descobriu</span> <span style="color:#FFFFFF">isso</span></div>
+<div id="cap3" class="clip capg" data-start="4.401" data-duration="1.323"><span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">jeito</span> <span style="color:#FFFFFF">mais</span> <span style="color:#FFFFFF">estranho</span></div>
+<div id="cap4" class="clip capg" data-start="5.724" data-duration="0.627"><span style="color:#FFFFFF">possível,</span></div>
+<div id="cap5" class="clip capg" data-start="6.351" data-duration="1.114"><span style="color:#FFFFFF">dentro</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">caixa</span></div>
+<div id="cap6" class="clip capg" data-start="7.465" data-duration="0.975"><span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">fotos</span> <span style="color:#FFFFFF">velhas,</span></div>
+<div id="cap7" class="clip capg" data-start="8.440" data-duration="1.074"><span style="color:#FFFFFF">numa</span> <span style="color:#FFFFFF">foto</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">mil</span></div>
+<div id="cap8" class="clip capg" data-start="9.514" data-duration="0.413"><span style="color:#FFFFFF">novecentos</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">cinquenta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">oito,</span></div>
+<div id="cap9" class="clip capg" data-start="9.927" data-duration="1.685"><span style="color:#FFFFFF">onde</span> <span style="color:#FFFFFF">tinha</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">menino</span></div>
+<div id="cap10" class="clip capg" data-start="11.612" data-duration="1.289"><span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">cara</span> <span style="color:#FFFFFF">dele,</span></div>
+<div id="cap11" class="clip capg" data-start="12.901" data-duration="1.289"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">mesmo</span> <span style="color:#FFFFFF">cabelo,</span></div>
+<div id="cap12" class="clip capg" data-start="14.190" data-duration="1.278"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">mesmo</span> <span style="color:#FFFFFF">jeito</span> <span style="color:#FFFFFF">de</span></div>
+<div id="cap13" class="clip capg" data-start="15.468" data-duration="1.126"><span style="color:#FFFFFF">ficar</span> <span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">mão</span></div>
+<div id="cap14" class="clip capg" data-start="16.594" data-duration="0.657"><span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">bolso,</span></div>
+<div id="cap15" class="clip capg" data-start="17.251" data-duration="1.408"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">mesma</span> <span style="color:#FFFFFF">cicatriz</span></div>
+<div id="cap16" class="clip capg" data-start="18.659" data-duration="2.628"><span style="color:#FFFFFF">cortando</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">sobrancelha</span> <span style="color:#FFFFFF">esquerda,</span></div>
+<div id="cap17" class="clip capg" data-start="21.287" data-duration="0.564"><span style="color:#FFFFFF">sessenta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">oito</span> <span style="color:#FFFFFF">anos</span></div>
+<div id="cap18" class="clip capg" data-start="21.851" data-duration="1.787"><span style="color:#FFFFFF">antes</span> <span style="color:#FFFFFF">dele</span> <span style="color:#FFFFFF">nascer</span> <span style="color:#FFFFFF">E</span></div>
+<div id="cap19" class="clip capg" data-start="23.638" data-duration="1.630"><span style="color:#FFFFFF">quando</span> <span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">descobrir</span> <span style="color:#FFFFFF">quem</span></div>
+<div id="cap20" class="clip capg" data-start="25.268" data-duration="0.932"><span style="color:#FFFFFF">é</span> <span style="color:#FFFFFF">esse</span> <span style="color:#FFFFFF">menino,</span></div>
+<div id="cap21" class="clip capg" data-start="26.200" data-duration="1.320"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">família</span> <span style="color:#FFFFFF">dele</span> <span style="color:#FFFFFF">nunca</span></div>
+<div id="cap22" class="clip capg" data-start="27.520" data-duration="0.854"><span style="color:#FFFFFF">mais</span> <span style="color:#FFFFFF">vai</span> <span style="color:#FFFFFF">ser</span> <span style="color:#FFFFFF">a</span></div>
+<div id="cap23" class="clip capg" data-start="28.374" data-duration="0.966"><span style="color:#FFFFFF">mesma</span> <span style="color:#FFFFFF">Dois</span> <span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">e</span></div>
+<div id="cap24" class="clip capg" data-start="29.340" data-duration="0.500"><span style="color:#FFFFFF">vinte</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">seis,</span></div>
+<div id="cap25" class="clip capg" data-start="29.840" data-duration="1.415"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">tem</span> <span style="color:#FFFFFF">dezessete</span></div>
+<div id="cap26" class="clip capg" data-start="31.255" data-duration="1.132"><span style="color:#FFFFFF">anos</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">mora</span> <span style="color:#FFFFFF">com</span></div>
+<div id="cap27" class="clip capg" data-start="32.387" data-duration="1.698"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">avó,</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">Dona</span> <span style="color:#FFFFFF">Lourdes,</span></div>
+<div id="cap28" class="clip capg" data-start="34.085" data-duration="0.660"><span style="color:#FFFFFF">setenta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">dois</span> <span style="color:#FFFFFF">anos,</span></div>
+<div id="cap29" class="clip capg" data-start="34.745" data-duration="1.415"><span style="color:#FFFFFF">dona</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">estúdio</span></div>
+<div id="cap30" class="clip capg" data-start="36.160" data-duration="1.405"><span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">fotografia</span> <span style="color:#FFFFFF">antigo</span> <span style="color:#FFFFFF">no</span></div>
+<div id="cap31" class="clip capg" data-start="37.565" data-duration="2.390"><span style="color:#FFFFFF">centro,</span> <span style="color:#FFFFFF">daqueles</span> <span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">cortina</span> <span style="color:#FFFFFF">vermelha,</span></div>
+<div id="cap32" class="clip capg" data-start="39.955" data-duration="0.983"><span style="color:#FFFFFF">câmera</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">tripé</span> <span style="color:#FFFFFF">e</span></div>
+<div id="cap33" class="clip capg" data-start="40.938" data-duration="1.690"><span style="color:#FFFFFF">cheiro</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">revelador</span> <span style="color:#FFFFFF">no</span></div>
+<div id="cap34" class="clip capg" data-start="42.628" data-duration="0.292"><span style="color:#FFFFFF">ar</span></div>
+<div id="cap35" class="clip capg" data-start="42.920" data-duration="1.090"><span style="color:#fff">Esse</span> <span style="color:#fff">mês</span> <span style="color:#fff">você</span> <span style="color:#fff">vai</span></div>
+<div id="cap36" class="clip capg" data-start="44.010" data-duration="1.713"><span style="color:#fff">digitalizar</span> <span style="color:#fff">tudo</span> <span style="color:#fff">isso</span> <span style="color:#fff">aí,</span></div>
+<div id="cap37" class="clip capg" data-start="45.723" data-duration="1.324"><span style="color:#fff">cinquenta</span> <span style="color:#fff">anos</span> <span style="color:#fff">de</span> <span style="color:#fff">negativo,</span></div>
+<div id="cap38" class="clip capg" data-start="47.047" data-duration="1.012"><span style="color:#fff">se</span> <span style="color:#fff">achar</span> <span style="color:#fff">foto</span> <span style="color:#fff">de</span></div>
+<div id="cap39" class="clip capg" data-start="48.059" data-duration="1.401"><span style="color:#fff">casamento</span> <span style="color:#fff">torta,</span></div>
+<div id="cap40" class="clip capg" data-start="49.460" data-duration="0.700"><span style="color:#fff">não</span> <span style="color:#fff">ri</span></div>
+<div id="cap41" class="clip capg" data-start="50.160" data-duration="0.981"><span style="color:#FFFFFF">E</span> <span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">achou</span> <span style="color:#FFFFFF">de</span></div>
+<div id="cap42" class="clip capg" data-start="51.141" data-duration="2.141"><span style="color:#FFFFFF">tudo,</span> <span style="color:#FFFFFF">noiva</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">olho</span> <span style="color:#FFFFFF">fechado,</span></div>
+<div id="cap43" class="clip capg" data-start="53.282" data-duration="1.427"><span style="color:#FFFFFF">padre</span> <span style="color:#FFFFFF">espirrando,</span></div>
+<div id="cap44" class="clip capg" data-start="54.709" data-duration="2.051"><span style="color:#FFFFFF">bebê</span> <span style="color:#FFFFFF">chorando</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">batizado,</span></div>
+<div id="cap45" class="clip capg" data-start="56.760" data-duration="1.487"><span style="color:#FFFFFF">até</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">numa</span> <span style="color:#FFFFFF">caixa</span></div>
+<div id="cap46" class="clip capg" data-start="58.247" data-duration="1.388"><span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">etiqueta</span> <span style="color:#FFFFFF">São</span></div>
+<div id="cap47" class="clip capg" data-start="59.635" data-duration="0.826"><span style="color:#FFFFFF">João,</span> <span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">novecentos</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">cinquenta</span></div>
+<div id="cap48" class="clip capg" data-start="60.461" data-duration="2.148"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">oito,</span> <span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">colocou</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">negativo</span></div>
+<div id="cap49" class="clip capg" data-start="62.609" data-duration="0.991"><span style="color:#FFFFFF">contra</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">luz,</span></div>
+<div id="cap50" class="clip capg" data-start="63.600" data-duration="2.028"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">congelou</span> <span style="color:#FFFFFF">Festa</span> <span style="color:#FFFFFF">junina,</span></div>
+<div id="cap51" class="clip capg" data-start="65.628" data-duration="1.027"><span style="color:#FFFFFF">bandeirinha,</span></div>
+<div id="cap52" class="clip capg" data-start="66.655" data-duration="0.771"><span style="color:#FFFFFF">fogueira,</span></div>
+<div id="cap53" class="clip capg" data-start="67.426" data-duration="1.713"><span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">mulher</span> <span style="color:#FFFFFF">sorrindo</span> <span style="color:#FFFFFF">com</span></div>
+<div id="cap54" class="clip capg" data-start="69.139" data-duration="1.199"><span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">bebê</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">colo,</span></div>
+<div id="cap55" class="clip capg" data-start="70.338" data-duration="0.942"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">atrás</span> <span style="color:#FFFFFF">dela,</span></div>
+<div id="cap56" class="clip capg" data-start="71.280" data-duration="1.568"><span style="color:#FFFFFF">encostado</span> <span style="color:#FFFFFF">num</span> <span style="color:#FFFFFF">poste,</span></div>
+<div id="cap57" class="clip capg" data-start="72.848" data-duration="2.004"><span style="color:#FFFFFF">olhando</span> <span style="color:#FFFFFF">direto</span> <span style="color:#FFFFFF">pra</span> <span style="color:#FFFFFF">câmera,</span></div>
+<div id="cap58" class="clip capg" data-start="74.852" data-duration="0.348"><span style="color:#FFFFFF">ele</span></div>
+<div id="cap59" class="clip capg" data-start="75.200" data-duration="2.147"><span style="color:#9FD8FF">Vó,</span> <span style="color:#9FD8FF">vem</span> <span style="color:#9FD8FF">aqui</span> <span style="color:#9FD8FF">rapidinho</span></div>
+<div id="cap60" class="clip capg" data-start="77.347" data-duration="1.073"><span style="color:#fff">Essa</span> <span style="color:#fff">sou</span> <span style="color:#fff">eu,</span></div>
+<div id="cap61" class="clip capg" data-start="78.420" data-duration="1.395"><span style="color:#fff">no</span> <span style="color:#fff">colo</span> <span style="color:#fff">da</span> <span style="color:#fff">minha</span></div>
+<div id="cap62" class="clip capg" data-start="79.815" data-duration="1.825"><span style="color:#fff">mãe,</span> <span style="color:#fff">eu</span> <span style="color:#fff">tinha</span> <span style="color:#fff">quatro</span> <span style="color:#fff">anos</span></div>
+<div id="cap63" class="clip capg" data-start="81.640" data-duration="1.600"><span style="color:#9FD8FF">E</span> <span style="color:#9FD8FF">esse</span> <span style="color:#9FD8FF">menino</span> <span style="color:#9FD8FF">atrás?</span></div>
+<div id="cap64" class="clip capg" data-start="83.240" data-duration="1.313"><span style="color:#FFFFFF">Ela</span> <span style="color:#FFFFFF">olhou</span> <span style="color:#FFFFFF">por</span> <span style="color:#FFFFFF">muito</span></div>
+<div id="cap65" class="clip capg" data-start="84.553" data-duration="1.724"><span style="color:#FFFFFF">tempo,</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">depois</span> <span style="color:#FFFFFF">devolveu</span> <span style="color:#FFFFFF">o</span></div>
+<div id="cap66" class="clip capg" data-start="86.277" data-duration="1.723"><span style="color:#FFFFFF">negativo</span> <span style="color:#FFFFFF">rápido</span> <span style="color:#FFFFFF">demais</span></div>
+<div id="cap67" class="clip capg" data-start="88.000" data-duration="0.520"><span style="color:#fff">Sei</span> <span style="color:#fff">lá,</span></div>
+<div id="cap68" class="clip capg" data-start="88.520" data-duration="1.040"><span style="color:#fff">algum</span> <span style="color:#fff">vizinho,</span></div>
+<div id="cap69" class="clip capg" data-start="89.560" data-duration="1.560"><span style="color:#fff">vai,</span> <span style="color:#fff">termina</span> <span style="color:#fff">a</span> <span style="color:#fff">caixa</span></div>
+<div id="cap70" class="clip capg" data-start="91.120" data-duration="1.098"><span style="color:#FFFFFF">O</span> <span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">passou</span> <span style="color:#FFFFFF">a</span></div>
+<div id="cap71" class="clip capg" data-start="92.218" data-duration="1.616"><span style="color:#FFFFFF">mão</span> <span style="color:#FFFFFF">na</span> <span style="color:#FFFFFF">própria</span> <span style="color:#FFFFFF">sobrancelha,</span></div>
+<div id="cap72" class="clip capg" data-start="93.834" data-duration="1.228"><span style="color:#FFFFFF">na</span> <span style="color:#FFFFFF">cicatriz</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">ganhou</span></div>
+<div id="cap73" class="clip capg" data-start="95.062" data-duration="1.391"><span style="color:#FFFFFF">caindo</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">bicicleta</span> <span style="color:#FFFFFF">com</span></div>
+<div id="cap74" class="clip capg" data-start="96.453" data-duration="0.683"><span style="color:#FFFFFF">dez</span> <span style="color:#FFFFFF">anos,</span></div>
+<div id="cap75" class="clip capg" data-start="97.136" data-duration="1.366"><span style="color:#FFFFFF">guardou</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">foto</span> <span style="color:#FFFFFF">no</span></div>
+<div id="cap76" class="clip capg" data-start="98.502" data-duration="1.757"><span style="color:#FFFFFF">bolso,</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">contou</span> <span style="color:#FFFFFF">pra</span></div>
+<div id="cap77" class="clip capg" data-start="100.259" data-duration="1.075"><span style="color:#FFFFFF">ninguém</span> <span style="color:#FFFFFF">Dois</span> <span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">e</span></div>
+<div id="cap78" class="clip capg" data-start="101.334" data-duration="0.294"><span style="color:#FFFFFF">trinta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">um,</span></div>
+<div id="cap79" class="clip capg" data-start="101.628" data-duration="1.147"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">tem</span> <span style="color:#FFFFFF">vinte</span></div>
+<div id="cap80" class="clip capg" data-start="102.775" data-duration="0.448"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">dois</span> <span style="color:#FFFFFF">anos,</span></div>
+<div id="cap81" class="clip capg" data-start="103.223" data-duration="1.091"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">continua</span> <span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">a</span></div>
+<div id="cap82" class="clip capg" data-start="104.314" data-duration="0.839"><span style="color:#FFFFFF">mesma</span> <span style="color:#FFFFFF">cara,</span></div>
+<div id="cap83" class="clip capg" data-start="105.153" data-duration="1.259"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">mesma</span> <span style="color:#FFFFFF">espinha</span> <span style="color:#FFFFFF">no</span></div>
+<div id="cap84" class="clip capg" data-start="106.412" data-duration="0.588"><span style="color:#FFFFFF">queixo,</span></div>
+<div id="cap85" class="clip capg" data-start="107.000" data-duration="1.082"><span style="color:#FFFFFF">nenhum</span> <span style="color:#FFFFFF">fio</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">barba,</span></div>
+<div id="cap86" class="clip capg" data-start="108.082" data-duration="1.210"><span style="color:#FFFFFF">foi</span> <span style="color:#FFFFFF">barrado</span> <span style="color:#FFFFFF">na</span> <span style="color:#FFFFFF">própria</span></div>
+<div id="cap87" class="clip capg" data-start="109.292" data-duration="1.337"><span style="color:#FFFFFF">formatura</span> <span style="color:#FFFFFF">achando</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">era</span></div>
+<div id="cap88" class="clip capg" data-start="110.629" data-duration="0.509"><span style="color:#FFFFFF">penetra,</span></div>
+<div id="cap89" class="clip capg" data-start="111.138" data-duration="0.839"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">banco</span> <span style="color:#FFFFFF">travou</span> <span style="color:#FFFFFF">a</span></div>
+<div id="cap90" class="clip capg" data-start="111.977" data-duration="1.044"><span style="color:#FFFFFF">conta</span> <span style="color:#FFFFFF">achando</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">um</span></div>
+<div id="cap91" class="clip capg" data-start="113.021" data-duration="1.175"><span style="color:#FFFFFF">menor</span> <span style="color:#FFFFFF">tinha</span> <span style="color:#FFFFFF">roubado</span> <span style="color:#FFFFFF">o</span></div>
+<div id="cap92" class="clip capg" data-start="114.196" data-duration="1.305"><span style="color:#FFFFFF">documento</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">adulto,</span></div>
+<div id="cap93" class="clip capg" data-start="115.501" data-duration="0.522"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Tiago,</span></div>
+<div id="cap94" class="clip capg" data-start="116.023" data-duration="1.290"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">melhor</span> <span style="color:#FFFFFF">amigo</span> <span style="color:#FFFFFF">dele,</span></div>
+<div id="cap95" class="clip capg" data-start="117.313" data-duration="1.084"><span style="color:#FFFFFF">já</span> <span style="color:#FFFFFF">tinha</span> <span style="color:#FFFFFF">barba,</span></div>
+<div id="cap96" class="clip capg" data-start="118.397" data-duration="1.333"><span style="color:#FFFFFF">entrada</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">cabelo</span> <span style="color:#FFFFFF">e</span></div>
+<div id="cap97" class="clip capg" data-start="119.730" data-duration="1.206"><span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">filha</span> <span style="color:#FFFFFF">Foram</span> <span style="color:#FFFFFF">cinco</span></div>
+<div id="cap98" class="clip capg" data-start="120.936" data-duration="1.368"><span style="color:#FFFFFF">anos</span> <span style="color:#FFFFFF">até</span> <span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">entender</span></div>
+<div id="cap99" class="clip capg" data-start="122.304" data-duration="1.064"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">aquela</span> <span style="color:#FFFFFF">foto</span></div>
+<div id="cap100" class="clip capg" data-start="123.368" data-duration="0.912"><span style="color:#FFFFFF">queria</span> <span style="color:#FFFFFF">dizer</span></div>
+<div id="cap101" class="clip capg" data-start="124.280" data-duration="0.544"><span style="color:#A8F0B0">Mano,</span></div>
+<div id="cap102" class="clip capg" data-start="124.824" data-duration="0.653"><span style="color:#A8F0B0">sério,</span></div>
+<div id="cap103" class="clip capg" data-start="125.477" data-duration="1.523"><span style="color:#A8F0B0">qual</span> <span style="color:#A8F0B0">é</span> <span style="color:#A8F0B0">teu</span> <span style="color:#A8F0B0">creme?</span></div>
+<div id="cap104" class="clip capg" data-start="127.000" data-duration="1.530"><span style="color:#FFFFFF">Um</span> <span style="color:#FFFFFF">exame</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">sangue</span></div>
+<div id="cap105" class="clip capg" data-start="128.530" data-duration="0.713"><span style="color:#FFFFFF">depois,</span></div>
+<div id="cap106" class="clip capg" data-start="129.243" data-duration="1.632"><span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">médica</span> <span style="color:#FFFFFF">olhou</span> <span style="color:#FFFFFF">os</span></div>
+<div id="cap107" class="clip capg" data-start="130.875" data-duration="1.360"><span style="color:#FFFFFF">resultados</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">dois</span> <span style="color:#FFFFFF">mil</span></div>
+<div id="cap108" class="clip capg" data-start="132.235" data-duration="0.271"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">vinte</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">seis</span></div>
+<div id="cap109" class="clip capg" data-start="132.506" data-duration="0.442"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">dois</span> <span style="color:#FFFFFF">mil</span></div>
+<div id="cap110" class="clip capg" data-start="132.948" data-duration="0.272"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">trinta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">um</span></div>
+<div id="cap111" class="clip capg" data-start="133.220" data-duration="1.020"><span style="color:#FFFFFF">lado</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">lado,</span></div>
+<div id="cap112" class="clip capg" data-start="134.240" data-duration="1.091"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">disse</span> <span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">frase</span></div>
+<div id="cap113" class="clip capg" data-start="135.331" data-duration="1.168"><span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">nunca</span> <span style="color:#FFFFFF">mais</span></div>
+<div id="cap114" class="clip capg" data-start="136.499" data-duration="0.701"><span style="color:#FFFFFF">esqueceu</span></div>
+<div id="cap115" class="clip capg" data-start="137.200" data-duration="1.662"><span style="color:#fff">Seu</span> <span style="color:#fff">corpo</span> <span style="color:#fff">não</span> <span style="color:#fff">mudou</span></div>
+<div id="cap116" class="clip capg" data-start="138.862" data-duration="1.246"><span style="color:#fff">nada</span> <span style="color:#fff">em</span> <span style="color:#fff">cinco</span> <span style="color:#fff">anos,</span></div>
+<div id="cap117" class="clip capg" data-start="140.108" data-duration="1.350"><span style="color:#fff">nem</span> <span style="color:#fff">pra</span> <span style="color:#fff">melhor,</span></div>
+<div id="cap118" class="clip capg" data-start="141.458" data-duration="1.142"><span style="color:#fff">nem</span> <span style="color:#fff">pra</span> <span style="color:#fff">pior,</span></div>
+<div id="cap119" class="clip capg" data-start="142.600" data-duration="1.027"><span style="color:#fff">é</span> <span style="color:#fff">como</span> <span style="color:#fff">se</span> <span style="color:#fff">você</span></div>
+<div id="cap120" class="clip capg" data-start="143.627" data-duration="1.773"><span style="color:#fff">tivesse</span> <span style="color:#fff">sido</span> <span style="color:#fff">pausado</span></div>
+<div id="cap121" class="clip capg" data-start="145.400" data-duration="1.315"><span style="color:#FFFFFF">Naquela</span> <span style="color:#FFFFFF">noite,</span></div>
+<div id="cap122" class="clip capg" data-start="146.715" data-duration="1.315"><span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">tirou</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">foto</span></div>
+<div id="cap123" class="clip capg" data-start="148.030" data-duration="0.405"><span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">novecentos</span> <span style="color:#FFFFFF">e</span></div>
+<div id="cap124" class="clip capg" data-start="148.435" data-duration="1.011"><span style="color:#FFFFFF">cinquenta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">oito</span> <span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">bolso,</span></div>
+<div id="cap125" class="clip capg" data-start="149.446" data-duration="2.326"><span style="color:#FFFFFF">olhou</span> <span style="color:#FFFFFF">pro</span> <span style="color:#FFFFFF">menino</span> <span style="color:#FFFFFF">encostado</span></div>
+<div id="cap126" class="clip capg" data-start="151.772" data-duration="0.708"><span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">poste,</span></div>
+<div id="cap127" class="clip capg" data-start="152.480" data-duration="1.445"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">pela</span> <span style="color:#FFFFFF">primeira</span> <span style="color:#FFFFFF">vez,</span></div>
+<div id="cap128" class="clip capg" data-start="153.925" data-duration="1.355"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">pergunta</span> <span style="color:#FFFFFF">mudou,</span></div>
+<div id="cap129" class="clip capg" data-start="155.280" data-duration="1.326"><span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">era</span> <span style="color:#FFFFFF">mais</span> <span style="color:#FFFFFF">quem</span></div>
+<div id="cap130" class="clip capg" data-start="156.606" data-duration="1.129"><span style="color:#FFFFFF">é</span> <span style="color:#FFFFFF">esse</span> <span style="color:#FFFFFF">cara,</span></div>
+<div id="cap131" class="clip capg" data-start="157.735" data-duration="1.767"><span style="color:#FFFFFF">era</span> <span style="color:#FFFFFF">quantos</span> <span style="color:#FFFFFF">anos</span> <span style="color:#FFFFFF">esse</span></div>
+<div id="cap132" class="clip capg" data-start="159.502" data-duration="1.256"><span style="color:#FFFFFF">cara</span> <span style="color:#FFFFFF">tem</span> <span style="color:#FFFFFF">hoje</span> <span style="color:#FFFFFF">E</span></div>
+<div id="cap133" class="clip capg" data-start="160.758" data-duration="1.802"><span style="color:#FFFFFF">aí</span> <span style="color:#FFFFFF">começou</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">investigação,</span></div>
+<div id="cap134" class="clip capg" data-start="162.560" data-duration="1.382"><span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">voltou</span> <span style="color:#FFFFFF">pras</span> <span style="color:#FFFFFF">caixas</span></div>
+<div id="cap135" class="clip capg" data-start="163.942" data-duration="2.327"><span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">avó,</span> <span style="color:#FFFFFF">agora</span> <span style="color:#FFFFFF">procurando</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">propósito,</span></div>
+<div id="cap136" class="clip capg" data-start="166.269" data-duration="1.455"><span style="color:#FFFFFF">negativo</span> <span style="color:#FFFFFF">por</span> <span style="color:#FFFFFF">negativo,</span></div>
+<div id="cap137" class="clip capg" data-start="167.724" data-duration="1.371"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">achou</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">novo,</span></div>
+<div id="cap138" class="clip capg" data-start="169.095" data-duration="0.667"><span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">novecentos</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">sessenta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">quatro,</span></div>
+<div id="cap139" class="clip capg" data-start="169.762" data-duration="2.938"><span style="color:#FFFFFF">inauguração</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">praça,</span></div>
+<div id="cap140" class="clip capg" data-start="172.700" data-duration="1.869"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">mesmo</span> <span style="color:#FFFFFF">menino</span> <span style="color:#FFFFFF">lá</span></div>
+<div id="cap141" class="clip capg" data-start="174.569" data-duration="1.069"><span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">fundo,</span></div>
+<div id="cap142" class="clip capg" data-start="175.638" data-duration="0.667"><span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">novecentos</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">setenta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">nove,</span></div>
+<div id="cap143" class="clip capg" data-start="176.305" data-duration="1.785"><span style="color:#FFFFFF">desfile</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">sete</span> <span style="color:#FFFFFF">de</span></div>
+<div id="cap144" class="clip capg" data-start="178.090" data-duration="0.957"><span style="color:#FFFFFF">setembro,</span></div>
+<div id="cap145" class="clip capg" data-start="179.047" data-duration="1.488"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">mesmo</span> <span style="color:#FFFFFF">menino</span> <span style="color:#FFFFFF">na</span></div>
+<div id="cap146" class="clip capg" data-start="180.535" data-duration="0.957"><span style="color:#FFFFFF">multidão,</span></div>
+<div id="cap147" class="clip capg" data-start="181.492" data-duration="0.532"><span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">novecentos</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">noventa</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">cinco,</span></div>
+<div id="cap148" class="clip capg" data-start="182.024" data-duration="1.488"><span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">jogo</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">várzea,</span></div>
+<div id="cap149" class="clip capg" data-start="183.512" data-duration="1.488"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">mesmo</span> <span style="color:#FFFFFF">menino</span> <span style="color:#FFFFFF">no</span></div>
+<div id="cap150" class="clip capg" data-start="185.000" data-duration="1.049"><span style="color:#FFFFFF">alambrado,</span></div>
+<div id="cap151" class="clip capg" data-start="186.049" data-duration="1.469"><span style="color:#FFFFFF">sempre</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">canto,</span></div>
+<div id="cap152" class="clip capg" data-start="187.518" data-duration="2.098"><span style="color:#FFFFFF">sempre</span> <span style="color:#FFFFFF">meio</span> <span style="color:#FFFFFF">escondido,</span></div>
+<div id="cap153" class="clip capg" data-start="189.616" data-duration="1.259"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">sempre</span> <span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">dezessete</span></div>
+<div id="cap154" class="clip capg" data-start="190.875" data-duration="0.525"><span style="color:#FFFFFF">anos</span></div>
+<div id="cap155" class="clip capg" data-start="191.400" data-duration="1.629"><span style="color:#9FD8FF">Ele</span> <span style="color:#9FD8FF">não</span> <span style="color:#9FD8FF">envelhece,</span></div>
+<div id="cap156" class="clip capg" data-start="193.029" data-duration="0.931"><span style="color:#9FD8FF">igual</span> <span style="color:#9FD8FF">eu</span></div>
+<div id="cap157" class="clip capg" data-start="193.960" data-duration="0.847"><span style="color:#FFFFFF">Mas</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">foto</span> <span style="color:#FFFFFF">que</span></div>
+<div id="cap158" class="clip capg" data-start="194.807" data-duration="1.231"><span style="color:#FFFFFF">mudou</span> <span style="color:#FFFFFF">tudo</span> <span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">tava</span></div>
+<div id="cap159" class="clip capg" data-start="196.038" data-duration="0.770"><span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">estúdio,</span></div>
+<div id="cap160" class="clip capg" data-start="196.808" data-duration="1.924"><span style="color:#FFFFFF">tava</span> <span style="color:#FFFFFF">num</span> <span style="color:#FFFFFF">jornal</span> <span style="color:#FFFFFF">digitalizado</span></div>
+<div id="cap161" class="clip capg" data-start="198.732" data-duration="0.538"><span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">dois</span> <span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">oito,</span></div>
+<div id="cap162" class="clip capg" data-start="199.270" data-duration="1.386"><span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">incêndio</span> <span style="color:#FFFFFF">num</span> <span style="color:#FFFFFF">prédio</span></div>
+<div id="cap163" class="clip capg" data-start="200.656" data-duration="0.615"><span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">centro,</span></div>
+<div id="cap164" class="clip capg" data-start="201.271" data-duration="0.548"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">na</span> <span style="color:#FFFFFF">capa,</span></div>
+<div id="cap165" class="clip capg" data-start="201.819" data-duration="1.436"><span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">menino</span> <span style="color:#FFFFFF">carregando</span> <span style="color:#FFFFFF">uma</span></div>
+<div id="cap166" class="clip capg" data-start="203.255" data-duration="1.095"><span style="color:#FFFFFF">criança</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">colo</span> <span style="color:#FFFFFF">pra</span></div>
+<div id="cap167" class="clip capg" data-start="204.350" data-duration="0.954"><span style="color:#FFFFFF">fora</span> <span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">fumaça,</span></div>
+<div id="cap168" class="clip capg" data-start="205.304" data-duration="1.243"><span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">legenda</span> <span style="color:#FFFFFF">jovem</span></div>
+<div id="cap169" class="clip capg" data-start="206.547" data-duration="1.943"><span style="color:#FFFFFF">herói</span> <span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">identificado</span> <span style="color:#FFFFFF">fugiu</span></div>
+<div id="cap170" class="clip capg" data-start="208.490" data-duration="1.710"><span style="color:#FFFFFF">antes</span> <span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">imprensa</span> <span style="color:#FFFFFF">chegar</span></div>
+<div id="cap171" class="clip capg" data-start="210.200" data-duration="1.095"><span style="color:#FFFFFF">E</span> <span style="color:#FFFFFF">bem</span> <span style="color:#FFFFFF">atrás</span> <span style="color:#FFFFFF">dele,</span></div>
+<div id="cap172" class="clip capg" data-start="211.295" data-duration="0.783"><span style="color:#FFFFFF">na</span> <span style="color:#FFFFFF">esquina,</span></div>
+<div id="cap173" class="clip capg" data-start="212.078" data-duration="1.251"><span style="color:#FFFFFF">aparecia</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">placa</span> <span style="color:#FFFFFF">de</span></div>
+<div id="cap174" class="clip capg" data-start="213.329" data-duration="0.548"><span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">sebo,</span></div>
+<div id="cap175" class="clip capg" data-start="213.877" data-duration="1.174"><span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">loja</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">livros</span></div>
+<div id="cap176" class="clip capg" data-start="215.051" data-duration="1.392"><span style="color:#FFFFFF">usados</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">existe</span> <span style="color:#FFFFFF">até</span></div>
+<div id="cap177" class="clip capg" data-start="216.443" data-duration="1.384"><span style="color:#FFFFFF">hoje</span> <span style="color:#FFFFFF">O</span> <span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">foi</span></div>
+<div id="cap178" class="clip capg" data-start="217.827" data-duration="1.230"><span style="color:#FFFFFF">lá</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">dia</span> <span style="color:#FFFFFF">seguinte,</span></div>
+<div id="cap179" class="clip capg" data-start="219.057" data-duration="0.923"><span style="color:#FFFFFF">sino</span> <span style="color:#FFFFFF">na</span> <span style="color:#FFFFFF">porta,</span></div>
+<div id="cap180" class="clip capg" data-start="219.980" data-duration="1.563"><span style="color:#FFFFFF">cheiro</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">papel</span> <span style="color:#FFFFFF">velho,</span></div>
+<div id="cap181" class="clip capg" data-start="221.543" data-duration="1.501"><span style="color:#FFFFFF">estante</span> <span style="color:#FFFFFF">até</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">teto,</span></div>
+<div id="cap182" class="clip capg" data-start="223.044" data-duration="0.938"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">balcão,</span></div>
+<div id="cap183" class="clip capg" data-start="223.982" data-duration="1.408"><span style="color:#FFFFFF">lendo</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">livro</span> <span style="color:#FFFFFF">com</span></div>
+<div id="cap184" class="clip capg" data-start="225.390" data-duration="1.126"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">mão</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">bolso,</span></div>
+<div id="cap185" class="clip capg" data-start="226.516" data-duration="1.844"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">menino</span> <span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">foto</span></div>
+<div id="cap186" class="clip capg" data-start="228.360" data-duration="1.000"><span style="color:#fff">Sebo</span> <span style="color:#fff">fecha</span> <span style="color:#fff">às</span> <span style="color:#fff">seis</span></div>
+<div id="cap187" class="clip capg" data-start="229.360" data-duration="2.007"><span style="color:#9FD8FF">Eu</span> <span style="color:#9FD8FF">tenho</span> <span style="color:#9FD8FF">uma</span> <span style="color:#9FD8FF">foto</span></div>
+<div id="cap188" class="clip capg" data-start="231.367" data-duration="0.955"><span style="color:#9FD8FF">sua</span> <span style="color:#9FD8FF">de</span> <span style="color:#9FD8FF">mil</span> <span style="color:#9FD8FF">novecentos</span></div>
+<div id="cap189" class="clip capg" data-start="232.322" data-duration="0.478"><span style="color:#9FD8FF">e</span> <span style="color:#9FD8FF">cinquenta</span> <span style="color:#9FD8FF">e</span> <span style="color:#9FD8FF">oito</span></div>
+<div id="cap190" class="clip capg" data-start="232.800" data-duration="1.136"><span style="color:#FFFFFF">O</span> <span style="color:#FFFFFF">menino</span> <span style="color:#FFFFFF">fechou</span> <span style="color:#FFFFFF">o</span></div>
+<div id="cap191" class="clip capg" data-start="233.936" data-duration="1.055"><span style="color:#FFFFFF">livro</span> <span style="color:#FFFFFF">devagar,</span></div>
+<div id="cap192" class="clip capg" data-start="234.991" data-duration="1.137"><span style="color:#FFFFFF">levantou</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">olho,</span></div>
+<div id="cap193" class="clip capg" data-start="236.128" data-duration="1.055"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">viu</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">cicatriz</span></div>
+<div id="cap194" class="clip capg" data-start="237.183" data-duration="2.243"><span style="color:#FFFFFF">na</span> <span style="color:#FFFFFF">sobrancelha</span> <span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">Guilherme,</span></div>
+<div id="cap195" class="clip capg" data-start="239.426" data-duration="1.334"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">ficou</span> <span style="color:#FFFFFF">branco</span></div>
+<div id="cap196" class="clip capg" data-start="240.760" data-duration="1.000"><span style="color:#fff">Fecha</span> <span style="color:#fff">a</span> <span style="color:#fff">porta</span></div>
+<div id="cap197" class="clip capg" data-start="241.760" data-duration="1.744"><span style="color:#FFFFFF">O</span> <span style="color:#FFFFFF">nome</span> <span style="color:#FFFFFF">dele</span> <span style="color:#FFFFFF">era</span></div>
+<div id="cap198" class="clip capg" data-start="243.504" data-duration="0.872"><span style="color:#FFFFFF">Elias,</span></div>
+<div id="cap199" class="clip capg" data-start="244.376" data-duration="1.405"><span style="color:#FFFFFF">nasceu</span> <span style="color:#FFFFFF">em</span> <span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">novecentos</span></div>
+<div id="cap200" class="clip capg" data-start="245.781" data-duration="0.485"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">vinte</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">um,</span></div>
+<div id="cap201" class="clip capg" data-start="246.266" data-duration="2.907"><span style="color:#FFFFFF">parou</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">envelhecer</span> <span style="color:#FFFFFF">com</span></div>
+<div id="cap202" class="clip capg" data-start="249.173" data-duration="0.945"><span style="color:#FFFFFF">dezessete,</span> <span style="color:#FFFFFF">em</span> <span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">novecentos</span> <span style="color:#FFFFFF">e</span></div>
+<div id="cap203" class="clip capg" data-start="250.118" data-duration="1.962"><span style="color:#FFFFFF">trinta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">oito,</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">naquele</span> <span style="color:#FFFFFF">dia,</span></div>
+<div id="cap204" class="clip capg" data-start="252.080" data-duration="0.690"><span style="color:#FFFFFF">tinha</span> <span style="color:#FFFFFF">cento</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">dez</span></div>
+<div id="cap205" class="clip capg" data-start="252.770" data-duration="1.896"><span style="color:#FFFFFF">anos,</span> <span style="color:#FFFFFF">mais</span> <span style="color:#FFFFFF">velho</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">quase</span></div>
+<div id="cap206" class="clip capg" data-start="254.666" data-duration="1.725"><span style="color:#FFFFFF">qualquer</span> <span style="color:#FFFFFF">pessoa</span> <span style="color:#FFFFFF">viva</span> <span style="color:#FFFFFF">no</span></div>
+<div id="cap207" class="clip capg" data-start="256.391" data-duration="0.690"><span style="color:#FFFFFF">planeta,</span></div>
+<div id="cap208" class="clip capg" data-start="257.081" data-duration="1.379"><span style="color:#FFFFFF">perto</span> <span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">recorde</span> <span style="color:#FFFFFF">da</span></div>
+<div id="cap209" class="clip capg" data-start="258.460" data-duration="2.538"><span style="color:#FFFFFF">francesa</span> <span style="color:#FFFFFF">Jeanne</span> <span style="color:#FFFFFF">Calment,</span></div>
+<div id="cap210" class="clip capg" data-start="260.998" data-duration="0.588"><span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">cento</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">vinte</span></div>
+<div id="cap211" class="clip capg" data-start="261.586" data-duration="0.214"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">dois</span></div>
+<div id="cap212" class="clip capg" data-start="261.800" data-duration="1.350"><span style="color:#fff">Quantos</span> <span style="color:#fff">anos</span> <span style="color:#fff">você</span> <span style="color:#fff">tinha</span></div>
+<div id="cap213" class="clip capg" data-start="263.150" data-duration="0.810"><span style="color:#fff">quando</span> <span style="color:#fff">parou?</span></div>
+<div id="cap214" class="clip capg" data-start="263.960" data-duration="0.500"><span style="color:#9FD8FF">Dezessete</span></div>
+<div id="cap215" class="clip capg" data-start="264.460" data-duration="1.539"><span style="color:#fff">Então</span> <span style="color:#fff">presta</span> <span style="color:#fff">atenção,</span></div>
+<div id="cap216" class="clip capg" data-start="265.999" data-duration="1.632"><span style="color:#fff">porque</span> <span style="color:#fff">ninguém</span> <span style="color:#fff">me</span> <span style="color:#fff">ensinou</span></div>
+<div id="cap217" class="clip capg" data-start="267.631" data-duration="1.039"><span style="color:#fff">isso</span> <span style="color:#fff">e</span> <span style="color:#fff">eu</span> <span style="color:#fff">aprendi</span></div>
+<div id="cap218" class="clip capg" data-start="268.670" data-duration="0.890"><span style="color:#fff">do</span> <span style="color:#fff">pior</span> <span style="color:#fff">jeito,</span></div>
+<div id="cap219" class="clip capg" data-start="269.560" data-duration="2.000"><span style="color:#fff">são</span> <span style="color:#fff">três</span> <span style="color:#fff">regras,</span></div>
+<div id="cap220" class="clip capg" data-start="271.560" data-duration="1.491"><span style="color:#fff">nunca</span> <span style="color:#fff">fica</span> <span style="color:#fff">mais</span> <span style="color:#fff">de</span></div>
+<div id="cap221" class="clip capg" data-start="273.051" data-duration="1.193"><span style="color:#fff">sete</span> <span style="color:#fff">anos</span> <span style="color:#fff">no</span> <span style="color:#fff">mesmo</span></div>
+<div id="cap222" class="clip capg" data-start="274.244" data-duration="0.596"><span style="color:#fff">lugar,</span></div>
+<div id="cap223" class="clip capg" data-start="274.840" data-duration="1.749"><span style="color:#fff">nunca</span> <span style="color:#fff">deixa</span> <span style="color:#fff">ninguém</span> <span style="color:#fff">te</span></div>
+<div id="cap224" class="clip capg" data-start="276.589" data-duration="1.013"><span style="color:#fff">fotografar,</span></div>
+<div id="cap225" class="clip capg" data-start="277.602" data-duration="0.645"><span style="color:#fff">e</span> <span style="color:#fff">nunca,</span></div>
+<div id="cap226" class="clip capg" data-start="278.247" data-duration="1.473"><span style="color:#fff">nunca</span> <span style="color:#fff">ama</span> <span style="color:#fff">ninguém</span></div>
+<div id="cap227" class="clip capg" data-start="279.720" data-duration="1.520"><span style="color:#9FD8FF">E</span> <span style="color:#9FD8FF">você</span> <span style="color:#9FD8FF">quebrou</span> <span style="color:#9FD8FF">alguma?</span></div>
+<div id="cap228" class="clip capg" data-start="281.240" data-duration="1.200"><span style="color:#fff">A</span> <span style="color:#fff">terceira,</span></div>
+<div id="cap229" class="clip capg" data-start="282.440" data-duration="0.840"><span style="color:#fff">uma</span> <span style="color:#fff">vez,</span></div>
+<div id="cap230" class="clip capg" data-start="283.280" data-duration="1.440"><span style="color:#fff">e</span> <span style="color:#fff">custou</span> <span style="color:#fff">tudo</span></div>
+<div id="cap231" class="clip capg" data-start="284.720" data-duration="1.056"><span style="color:#FFFFFF">E</span> <span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">falou</span></div>
+<div id="cap232" class="clip capg" data-start="285.776" data-duration="1.584"><span style="color:#FFFFFF">mais</span> <span style="color:#FFFFFF">nada</span> <span style="color:#FFFFFF">sobre</span> <span style="color:#FFFFFF">isso,</span></div>
+<div id="cap233" class="clip capg" data-start="287.360" data-duration="1.247"><span style="color:#FFFFFF">mas</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">partir</span> <span style="color:#FFFFFF">daquele</span></div>
+<div id="cap234" class="clip capg" data-start="288.607" data-duration="1.613"><span style="color:#FFFFFF">dia,</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">voltou</span> <span style="color:#FFFFFF">no</span></div>
+<div id="cap235" class="clip capg" data-start="290.220" data-duration="1.100"><span style="color:#FFFFFF">sebo</span> <span style="color:#FFFFFF">toda</span> <span style="color:#FFFFFF">semana,</span></div>
+<div id="cap236" class="clip capg" data-start="291.320" data-duration="0.587"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Elias,</span></div>
+<div id="cap237" class="clip capg" data-start="291.907" data-duration="1.411"><span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">conversava</span> <span style="color:#FFFFFF">com</span></div>
+<div id="cap238" class="clip capg" data-start="293.318" data-duration="1.397"><span style="color:#FFFFFF">ninguém</span> <span style="color:#FFFFFF">há</span> <span style="color:#FFFFFF">sessenta</span> <span style="color:#FFFFFF">anos,</span></div>
+<div id="cap239" class="clip capg" data-start="294.715" data-duration="1.485"><span style="color:#FFFFFF">foi</span> <span style="color:#FFFFFF">ensinando</span> <span style="color:#FFFFFF">tudo,</span></div>
+<div id="cap240" class="clip capg" data-start="296.200" data-duration="1.723"><span style="color:#FFFFFF">como</span> <span style="color:#FFFFFF">trocar</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">documento,</span></div>
+<div id="cap241" class="clip capg" data-start="297.923" data-duration="1.879"><span style="color:#FFFFFF">como</span> <span style="color:#FFFFFF">inventar</span> <span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">história,</span></div>
+<div id="cap242" class="clip capg" data-start="299.802" data-duration="1.410"><span style="color:#FFFFFF">como</span> <span style="color:#FFFFFF">sumir</span> <span style="color:#FFFFFF">sem</span> <span style="color:#FFFFFF">deixar</span></div>
+<div id="cap243" class="clip capg" data-start="301.212" data-duration="0.898"><span style="color:#FFFFFF">rastro</span></div>
+<div id="cap244" class="clip capg" data-start="302.628" data-duration="0.712"><span style="color:#fff">O</span> <span style="color:#fff">pior</span> <span style="color:#fff">não</span> <span style="color:#fff">é</span></div>
+<div id="cap245" class="clip capg" data-start="303.340" data-duration="1.821"><span style="color:#fff">ver</span> <span style="color:#fff">todo</span> <span style="color:#fff">mundo</span> <span style="color:#fff">envelhecer,</span></div>
+<div id="cap246" class="clip capg" data-start="305.161" data-duration="1.424"><span style="color:#fff">é</span> <span style="color:#fff">quando</span> <span style="color:#fff">eles</span> <span style="color:#fff">começam</span></div>
+<div id="cap247" class="clip capg" data-start="306.585" data-duration="1.266"><span style="color:#fff">a</span> <span style="color:#fff">perceber</span> <span style="color:#fff">que</span> <span style="color:#fff">você</span></div>
+<div id="cap248" class="clip capg" data-start="307.851" data-duration="0.317"><span style="color:#fff">não</span></div>
+<div id="cap249" class="clip capg" data-start="308.168" data-duration="1.019"><span style="color:#FFFFFF">Só</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Guilherme</span></div>
+<div id="cap250" class="clip capg" data-start="309.187" data-duration="1.222"><span style="color:#FFFFFF">tinha</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">problema</span> <span style="color:#FFFFFF">que</span></div>
+<div id="cap251" class="clip capg" data-start="310.409" data-duration="1.019"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Elias</span> <span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">tinha,</span></div>
+<div id="cap252" class="clip capg" data-start="311.428" data-duration="1.620"><span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">queria</span> <span style="color:#FFFFFF">sumir,</span></div>
+<div id="cap253" class="clip capg" data-start="313.048" data-duration="1.170"><span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">tinha</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">avó,</span></div>
+<div id="cap254" class="clip capg" data-start="314.218" data-duration="1.080"><span style="color:#FFFFFF">tinha</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Tiago,</span></div>
+<div id="cap255" class="clip capg" data-start="315.298" data-duration="1.170"><span style="color:#FFFFFF">tinha</span> <span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">vida,</span></div>
+<div id="cap256" class="clip capg" data-start="316.468" data-duration="0.549"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">em</span> <span style="color:#FFFFFF">dois</span> <span style="color:#FFFFFF">mil</span></div>
+<div id="cap257" class="clip capg" data-start="317.017" data-duration="0.338"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">trinta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">seis,</span></div>
+<div id="cap258" class="clip capg" data-start="317.355" data-duration="2.218"><span style="color:#FFFFFF">essa</span> <span style="color:#FFFFFF">vida</span> <span style="color:#FFFFFF">explodiu</span> <span style="color:#FFFFFF">O</span></div>
+<div id="cap259" class="clip capg" data-start="319.573" data-duration="1.305"><span style="color:#FFFFFF">Tiago,</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">brincadeira,</span></div>
+<div id="cap260" class="clip capg" data-start="320.878" data-duration="1.239"><span style="color:#FFFFFF">postou</span> <span style="color:#FFFFFF">duas</span> <span style="color:#FFFFFF">fotos</span> <span style="color:#FFFFFF">lado</span></div>
+<div id="cap261" class="clip capg" data-start="322.117" data-duration="1.890"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">lado,</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">em</span> <span style="color:#FFFFFF">dois</span></div>
+<div id="cap262" class="clip capg" data-start="324.007" data-duration="0.315"><span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">vinte</span> <span style="color:#FFFFFF">e</span></div>
+<div id="cap263" class="clip capg" data-start="324.322" data-duration="0.533"><span style="color:#FFFFFF">seis</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">em</span> <span style="color:#FFFFFF">dois</span></div>
+<div id="cap264" class="clip capg" data-start="324.855" data-duration="0.493"><span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">trinta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">seis,</span></div>
+<div id="cap265" class="clip capg" data-start="325.348" data-duration="0.825"><span style="color:#FFFFFF">mesma</span> <span style="color:#FFFFFF">roupa,</span></div>
+<div id="cap266" class="clip capg" data-start="326.173" data-duration="0.825"><span style="color:#FFFFFF">mesmo</span> <span style="color:#FFFFFF">lugar,</span></div>
+<div id="cap267" class="clip capg" data-start="326.998" data-duration="0.750"><span style="color:#FFFFFF">mesma</span> <span style="color:#FFFFFF">cara,</span></div>
+<div id="cap268" class="clip capg" data-start="327.748" data-duration="1.039"><span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">legenda</span> <span style="color:#FFFFFF">meu</span></div>
+<div id="cap269" class="clip capg" data-start="328.787" data-duration="1.317"><span style="color:#FFFFFF">amigo</span> <span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">envelhece</span> <span style="color:#FFFFFF">há</span></div>
+<div id="cap270" class="clip capg" data-start="330.104" data-duration="0.970"><span style="color:#FFFFFF">dez</span> <span style="color:#FFFFFF">anos</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">ninguém</span></div>
+<div id="cap271" class="clip capg" data-start="331.074" data-duration="0.554"><span style="color:#FFFFFF">me</span> <span style="color:#FFFFFF">explica,</span></div>
+<div id="cap272" class="clip capg" data-start="331.628" data-duration="1.840"><span style="color:#FFFFFF">trinta</span> <span style="color:#FFFFFF">milhões</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">visualizações</span></div>
+<div id="cap273" class="clip capg" data-start="333.468" data-duration="0.920"><span style="color:#FFFFFF">em</span> <span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">semana</span></div>
+<div id="cap274" class="clip capg" data-start="334.388" data-duration="2.179"><span style="color:#fff">Foi</span> <span style="color:#fff">exatamente</span> <span style="color:#fff">assim</span> <span style="color:#fff">que</span></div>
+<div id="cap275" class="clip capg" data-start="336.567" data-duration="1.272"><span style="color:#fff">me</span> <span style="color:#fff">acharam</span> <span style="color:#fff">em</span> <span style="color:#fff">mil</span></div>
+<div id="cap276" class="clip capg" data-start="337.839" data-duration="0.389"><span style="color:#fff">novecentos</span> <span style="color:#fff">e</span> <span style="color:#fff">sessenta</span></div>
+<div id="cap277" class="clip capg" data-start="338.228" data-duration="1.160"><span style="color:#FFFFFF">E</span> <span style="color:#FFFFFF">acharam,</span></div>
+<div id="cap278" class="clip capg" data-start="339.388" data-duration="1.004"><span style="color:#FFFFFF">três</span> <span style="color:#FFFFFF">dias</span> <span style="color:#FFFFFF">depois,</span></div>
+<div id="cap279" class="clip capg" data-start="340.392" data-duration="1.137"><span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">carro</span> <span style="color:#FFFFFF">preto</span> <span style="color:#FFFFFF">parou</span></div>
+<div id="cap280" class="clip capg" data-start="341.529" data-duration="1.138"><span style="color:#FFFFFF">na</span> <span style="color:#FFFFFF">frente</span> <span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">estúdio</span></div>
+<div id="cap281" class="clip capg" data-start="342.667" data-duration="1.509"><span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">avó,</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">desceu</span> <span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">mulher</span></div>
+<div id="cap282" class="clip capg" data-start="344.176" data-duration="1.109"><span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">jaleco</span> <span style="color:#FFFFFF">por</span> <span style="color:#FFFFFF">baixo</span></div>
+<div id="cap283" class="clip capg" data-start="345.285" data-duration="0.623"><span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">casaco,</span></div>
+<div id="cap284" class="clip capg" data-start="345.908" data-duration="1.372"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">doutora</span> <span style="color:#FFFFFF">Helena</span> <span style="color:#FFFFFF">Viana,</span></div>
+<div id="cap285" class="clip capg" data-start="347.280" data-duration="1.589"><span style="color:#FFFFFF">dona</span> <span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">maior</span> <span style="color:#FFFFFF">laboratório</span></div>
+<div id="cap286" class="clip capg" data-start="348.869" data-duration="2.094"><span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">pesquisa</span> <span style="color:#FFFFFF">sobre</span> <span style="color:#FFFFFF">envelhecimento</span></div>
+<div id="cap287" class="clip capg" data-start="350.963" data-duration="0.505"><span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">país</span></div>
+<div id="cap288" class="clip capg" data-start="351.468" data-duration="1.041"><span style="color:#fff">Guilherme,</span></div>
+<div id="cap289" class="clip capg" data-start="352.509" data-duration="2.812"><span style="color:#fff">o</span> <span style="color:#fff">tubarão-da-Groenlândia</span> <span style="color:#fff">vive</span> <span style="color:#fff">quatrocentos</span></div>
+<div id="cap290" class="clip capg" data-start="355.321" data-duration="0.521"><span style="color:#fff">anos,</span></div>
+<div id="cap291" class="clip capg" data-start="355.842" data-duration="1.666"><span style="color:#fff">mas</span> <span style="color:#fff">ele</span> <span style="color:#fff">envelhece,</span></div>
+<div id="cap292" class="clip capg" data-start="357.508" data-duration="1.200"><span style="color:#fff">você</span> <span style="color:#fff">não,</span></div>
+<div id="cap293" class="clip capg" data-start="358.708" data-duration="1.383"><span style="color:#fff">dentro</span> <span style="color:#fff">do</span> <span style="color:#fff">seu</span> <span style="color:#fff">sangue</span></div>
+<div id="cap294" class="clip capg" data-start="360.091" data-duration="0.999"><span style="color:#fff">pode</span> <span style="color:#fff">estar</span> <span style="color:#fff">o</span> <span style="color:#fff">fim</span></div>
+<div id="cap295" class="clip capg" data-start="361.090" data-duration="1.843"><span style="color:#fff">da</span> <span style="color:#fff">velhice</span> <span style="color:#fff">pra</span> <span style="color:#fff">humanidade</span></div>
+<div id="cap296" class="clip capg" data-start="362.933" data-duration="0.615"><span style="color:#fff">inteira</span></div>
+<div id="cap297" class="clip capg" data-start="363.548" data-duration="1.466"><span style="color:#9FD8FF">E</span> <span style="color:#9FD8FF">o</span> <span style="color:#9FD8FF">que</span> <span style="color:#9FD8FF">você</span></div>
+<div id="cap298" class="clip capg" data-start="365.014" data-duration="0.814"><span style="color:#9FD8FF">quer?</span></div>
+<div id="cap299" class="clip capg" data-start="365.828" data-duration="0.939"><span style="color:#fff">Só</span> <span style="color:#fff">um</span> <span style="color:#fff">tubo</span> <span style="color:#fff">de</span></div>
+<div id="cap300" class="clip capg" data-start="366.767" data-duration="1.221"><span style="color:#fff">sangue</span> <span style="color:#fff">por</span> <span style="color:#fff">mês,</span></div>
+<div id="cap301" class="clip capg" data-start="367.988" data-duration="0.789"><span style="color:#fff">e</span> <span style="color:#fff">em</span> <span style="color:#fff">troca,</span></div>
+<div id="cap302" class="clip capg" data-start="368.777" data-duration="0.963"><span style="color:#fff">eu</span> <span style="color:#fff">pago</span> <span style="color:#fff">tudo</span> <span style="color:#fff">o</span></div>
+<div id="cap303" class="clip capg" data-start="369.740" data-duration="1.928"><span style="color:#fff">que</span> <span style="color:#fff">sua</span> <span style="color:#fff">família</span> <span style="color:#fff">precisar</span></div>
+<div id="cap304" class="clip capg" data-start="371.668" data-duration="1.198"><span style="color:#FFFFFF">E</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">família</span> <span style="color:#FFFFFF">dele</span></div>
+<div id="cap305" class="clip capg" data-start="372.866" data-duration="0.922"><span style="color:#FFFFFF">precisava,</span></div>
+<div id="cap306" class="clip capg" data-start="373.788" data-duration="1.782"><span style="color:#FFFFFF">porque</span> <span style="color:#FFFFFF">naquele</span> <span style="color:#FFFFFF">mesmo</span> <span style="color:#FFFFFF">ano,</span></div>
+<div id="cap307" class="clip capg" data-start="375.570" data-duration="1.053"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">Dona</span> <span style="color:#FFFFFF">Lourdes,</span></div>
+<div id="cap308" class="clip capg" data-start="376.623" data-duration="0.810"><span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">oitenta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">dois</span> <span style="color:#FFFFFF">anos,</span></div>
+<div id="cap309" class="clip capg" data-start="377.433" data-duration="2.025"><span style="color:#FFFFFF">tinha</span> <span style="color:#FFFFFF">descoberto</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">problema</span></div>
+<div id="cap310" class="clip capg" data-start="379.458" data-duration="0.810"><span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">coração,</span></div>
+<div id="cap311" class="clip capg" data-start="380.268" data-duration="1.346"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">tratamento</span> <span style="color:#FFFFFF">custava</span></div>
+<div id="cap312" class="clip capg" data-start="381.614" data-duration="1.204"><span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">dinheiro</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">eles</span></div>
+<div id="cap313" class="clip capg" data-start="382.818" data-duration="0.934"><span style="color:#FFFFFF">nunca</span> <span style="color:#FFFFFF">iam</span> <span style="color:#FFFFFF">ter</span> <span style="color:#FFFFFF">O</span></div>
+<div id="cap314" class="clip capg" data-start="383.752" data-duration="1.436"><span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">aceitou,</span></div>
+<div id="cap315" class="clip capg" data-start="385.188" data-duration="1.520"><span style="color:#FFFFFF">sem</span> <span style="color:#FFFFFF">contar</span> <span style="color:#FFFFFF">pro</span> <span style="color:#FFFFFF">Elias</span></div>
+<div id="cap316" class="clip capg" data-start="386.708" data-duration="1.069"><span style="color:#FFFFFF">Foram</span> <span style="color:#FFFFFF">três</span> <span style="color:#FFFFFF">meses</span> <span style="color:#FFFFFF">de</span></div>
+<div id="cap317" class="clip capg" data-start="387.777" data-duration="1.404"><span style="color:#FFFFFF">exame,</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">laboratório</span> <span style="color:#FFFFFF">da</span></div>
+<div id="cap318" class="clip capg" data-start="389.181" data-duration="1.069"><span style="color:#FFFFFF">Helena</span> <span style="color:#FFFFFF">fez</span> <span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">coisa</span></div>
+<div id="cap319" class="clip capg" data-start="390.250" data-duration="1.337"><span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">ninguém</span> <span style="color:#FFFFFF">tinha</span> <span style="color:#FFFFFF">feito</span></div>
+<div id="cap320" class="clip capg" data-start="391.587" data-duration="1.146"><span style="color:#FFFFFF">antes,</span> <span style="color:#FFFFFF">pegou</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">DNA</span> <span style="color:#FFFFFF">do</span></div>
+<div id="cap321" class="clip capg" data-start="392.733" data-duration="1.287"><span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">cruzou</span> <span style="color:#FFFFFF">com</span></div>
+<div id="cap322" class="clip capg" data-start="394.020" data-duration="1.219"><span style="color:#FFFFFF">todos</span> <span style="color:#FFFFFF">os</span> <span style="color:#FFFFFF">registros</span> <span style="color:#FFFFFF">de</span></div>
+<div id="cap323" class="clip capg" data-start="395.239" data-duration="1.016"><span style="color:#FFFFFF">hospital</span> <span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">país,</span></div>
+<div id="cap324" class="clip capg" data-start="396.255" data-duration="1.770"><span style="color:#FFFFFF">procurando</span> <span style="color:#FFFFFF">alguém</span> <span style="color:#FFFFFF">parecido</span> <span style="color:#FFFFFF">E</span></div>
+<div id="cap325" class="clip capg" data-start="398.025" data-duration="1.619"><span style="color:#FFFFFF">achou,</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">único</span> <span style="color:#FFFFFF">registro,</span></div>
+<div id="cap326" class="clip capg" data-start="399.644" data-duration="1.465"><span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">menino</span> <span style="color:#FFFFFF">atendido</span> <span style="color:#FFFFFF">com</span></div>
+<div id="cap327" class="clip capg" data-start="401.109" data-duration="1.774"><span style="color:#FFFFFF">queimadura</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">braço</span> <span style="color:#FFFFFF">depois</span></div>
+<div id="cap328" class="clip capg" data-start="402.883" data-duration="1.079"><span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">incêndio</span> <span style="color:#FFFFFF">em</span></div>
+<div id="cap329" class="clip capg" data-start="403.962" data-duration="1.335"><span style="color:#FFFFFF">dois</span> <span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">oito,</span> <span style="color:#FFFFFF">sem</span> <span style="color:#FFFFFF">documento,</span></div>
+<div id="cap330" class="clip capg" data-start="405.297" data-duration="1.422"><span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">fugiu</span> <span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">hospital</span></div>
+<div id="cap331" class="clip capg" data-start="406.719" data-duration="0.949"><span style="color:#FFFFFF">antes</span> <span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">alta,</span></div>
+<div id="cap332" class="clip capg" data-start="407.668" data-duration="0.867"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">DNA</span> <span style="color:#FFFFFF">batia,</span></div>
+<div id="cap333" class="clip capg" data-start="408.535" data-duration="0.953"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">batia</span> <span style="color:#FFFFFF">só</span></div>
+<div id="cap334" class="clip capg" data-start="409.488" data-duration="1.213"><span style="color:#FFFFFF">como</span> <span style="color:#FFFFFF">alguém</span> <span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">a</span></div>
+<div id="cap335" class="clip capg" data-start="410.701" data-duration="1.214"><span style="color:#FFFFFF">mesma</span> <span style="color:#FFFFFF">condição,</span></div>
+<div id="cap336" class="clip capg" data-start="411.915" data-duration="1.473"><span style="color:#FFFFFF">batia</span> <span style="color:#FFFFFF">como</span> <span style="color:#FFFFFF">família</span></div>
+<div id="cap337" class="clip capg" data-start="413.388" data-duration="1.457"><span style="color:#fff">Você</span> <span style="color:#fff">sabia</span> <span style="color:#fff">que</span> <span style="color:#fff">tem</span></div>
+<div id="cap338" class="clip capg" data-start="414.845" data-duration="1.263"><span style="color:#fff">um</span> <span style="color:#fff">bisavô</span> <span style="color:#fff">vivo?</span></div>
+<div id="cap339" class="clip capg" data-start="416.108" data-duration="1.406"><span style="color:#FFFFFF">O</span> <span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">saiu</span> <span style="color:#FFFFFF">correndo</span></div>
+<div id="cap340" class="clip capg" data-start="417.514" data-duration="0.895"><span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">laboratório,</span></div>
+<div id="cap341" class="clip capg" data-start="418.409" data-duration="1.150"><span style="color:#FFFFFF">atravessou</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">centro,</span></div>
+<div id="cap342" class="clip capg" data-start="419.559" data-duration="0.767"><span style="color:#FFFFFF">chegou</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">sebo,</span></div>
+<div id="cap343" class="clip capg" data-start="420.326" data-duration="1.023"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">encontrou</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">porta</span></div>
+<div id="cap344" class="clip capg" data-start="421.349" data-duration="0.639"><span style="color:#FFFFFF">arrombada,</span></div>
+<div id="cap345" class="clip capg" data-start="421.988" data-duration="1.451"><span style="color:#FFFFFF">livros</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">chão,</span></div>
+<div id="cap346" class="clip capg" data-start="423.439" data-duration="1.451"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">cadeira</span> <span style="color:#FFFFFF">caída,</span></div>
+<div id="cap347" class="clip capg" data-start="424.890" data-duration="1.116"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">balcão,</span></div>
+<div id="cap348" class="clip capg" data-start="426.006" data-duration="0.874"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">foto</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">mil</span></div>
+<div id="cap349" class="clip capg" data-start="426.880" data-duration="0.465"><span style="color:#FFFFFF">novecentos</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">cinquenta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">oito,</span></div>
+<div id="cap350" class="clip capg" data-start="427.345" data-duration="1.795"><span style="color:#FFFFFF">rasgada</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">meio</span> <span style="color:#FFFFFF">Mas</span></div>
+<div id="cap351" class="clip capg" data-start="429.140" data-duration="1.471"><span style="color:#FFFFFF">foi</span> <span style="color:#FFFFFF">rasgada</span> <span style="color:#FFFFFF">num</span> <span style="color:#FFFFFF">lugar</span></div>
+<div id="cap352" class="clip capg" data-start="430.611" data-duration="0.696"><span style="color:#FFFFFF">estranho,</span></div>
+<div id="cap353" class="clip capg" data-start="431.307" data-duration="1.394"><span style="color:#FFFFFF">separando</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">menino</span> <span style="color:#FFFFFF">do</span></div>
+<div id="cap354" class="clip capg" data-start="432.701" data-duration="1.316"><span style="color:#FFFFFF">poste,</span> <span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">mulher</span> <span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">a</span></div>
+<div id="cap355" class="clip capg" data-start="434.017" data-duration="0.851"><span style="color:#FFFFFF">bebê</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">colo,</span></div>
+<div id="cap356" class="clip capg" data-start="434.868" data-duration="0.832"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">verso,</span></div>
+<div id="cap357" class="clip capg" data-start="435.700" data-duration="1.386"><span style="color:#FFFFFF">escrito</span> <span style="color:#FFFFFF">à</span> <span style="color:#FFFFFF">caneta,</span></div>
+<div id="cap358" class="clip capg" data-start="437.086" data-duration="1.571"><span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">letra</span> <span style="color:#FFFFFF">antiga</span></div>
+<div id="cap359" class="clip capg" data-start="438.657" data-duration="0.832"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">tremida,</span></div>
+<div id="cap360" class="clip capg" data-start="439.489" data-duration="0.739"><span style="color:#FFFFFF">Lourdes,</span></div>
+<div id="cap361" class="clip capg" data-start="440.228" data-duration="0.588"><span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">novecentos</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">cinquenta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">oito,</span></div>
+<div id="cap362" class="clip capg" data-start="440.816" data-duration="1.410"><span style="color:#FFFFFF">me</span> <span style="color:#FFFFFF">perdoa</span> <span style="color:#FFFFFF">E</span> <span style="color:#FFFFFF">aí</span></div>
+<div id="cap363" class="clip capg" data-start="442.226" data-duration="1.528"><span style="color:#FFFFFF">tudo</span> <span style="color:#FFFFFF">encaixou,</span></div>
+<div id="cap364" class="clip capg" data-start="443.754" data-duration="1.175"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">regra</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">o</span></div>
+<div id="cap365" class="clip capg" data-start="444.929" data-duration="1.293"><span style="color:#FFFFFF">Elias</span> <span style="color:#FFFFFF">quebrou,</span></div>
+<div id="cap366" class="clip capg" data-start="446.222" data-duration="1.528"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">mulher</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">ele</span></div>
+<div id="cap367" class="clip capg" data-start="447.750" data-duration="0.588"><span style="color:#FFFFFF">amou,</span></div>
+<div id="cap368" class="clip capg" data-start="448.338" data-duration="1.410"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">bebê</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">colo,</span></div>
+<div id="cap369" class="clip capg" data-start="449.748" data-duration="1.216"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">avó</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">devolveu</span></div>
+<div id="cap370" class="clip capg" data-start="450.964" data-duration="1.784"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">negativo</span> <span style="color:#FFFFFF">rápido</span> <span style="color:#FFFFFF">demais,</span></div>
+<div id="cap371" class="clip capg" data-start="452.748" data-duration="1.440"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">menino</span> <span style="color:#FFFFFF">encostado</span> <span style="color:#FFFFFF">no</span></div>
+<div id="cap372" class="clip capg" data-start="454.188" data-duration="0.960"><span style="color:#FFFFFF">poste</span> <span style="color:#FFFFFF">era</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">pai</span></div>
+<div id="cap373" class="clip capg" data-start="455.148" data-duration="1.343"><span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">Dona</span> <span style="color:#FFFFFF">Lourdes</span> <span style="color:#FFFFFF">Ele</span></div>
+<div id="cap374" class="clip capg" data-start="456.491" data-duration="1.263"><span style="color:#FFFFFF">voltou</span> <span style="color:#FFFFFF">pro</span> <span style="color:#FFFFFF">estúdio</span> <span style="color:#FFFFFF">e</span></div>
+<div id="cap375" class="clip capg" data-start="457.754" data-duration="0.891"><span style="color:#FFFFFF">jogou</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">foto</span> <span style="color:#FFFFFF">na</span></div>
+<div id="cap376" class="clip capg" data-start="458.645" data-duration="0.743"><span style="color:#FFFFFF">mesa</span> <span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">avó</span></div>
+<div id="cap377" class="clip capg" data-start="459.388" data-duration="1.880"><span style="color:#9FD8FF">Vó,</span> <span style="color:#9FD8FF">você</span> <span style="color:#9FD8FF">sabia</span></div>
+<div id="cap378" class="clip capg" data-start="461.268" data-duration="1.147"><span style="color:#fff">Eu</span> <span style="color:#fff">tinha</span> <span style="color:#fff">seis</span> <span style="color:#fff">anos</span></div>
+<div id="cap379" class="clip capg" data-start="462.415" data-duration="1.453"><span style="color:#fff">quando</span> <span style="color:#fff">ele</span> <span style="color:#fff">foi</span> <span style="color:#fff">embora,</span></div>
+<div id="cap380" class="clip capg" data-start="463.868" data-duration="1.377"><span style="color:#fff">minha</span> <span style="color:#fff">mãe</span> <span style="color:#fff">queimou</span> <span style="color:#fff">todas</span></div>
+<div id="cap381" class="clip capg" data-start="465.245" data-duration="0.827"><span style="color:#fff">as</span> <span style="color:#fff">fotos</span> <span style="color:#fff">dele,</span></div>
+<div id="cap382" class="clip capg" data-start="466.072" data-duration="1.170"><span style="color:#fff">falava</span> <span style="color:#fff">que</span> <span style="color:#fff">ele</span> <span style="color:#fff">tinha</span></div>
+<div id="cap383" class="clip capg" data-start="467.242" data-duration="0.895"><span style="color:#fff">ficado</span> <span style="color:#fff">doente,</span></div>
+<div id="cap384" class="clip capg" data-start="468.137" data-duration="1.171"><span style="color:#fff">que</span> <span style="color:#fff">não</span> <span style="color:#fff">podia</span> <span style="color:#fff">ficar,</span></div>
+<div id="cap385" class="clip capg" data-start="469.308" data-duration="0.888"><span style="color:#fff">e</span> <span style="color:#fff">quando</span> <span style="color:#fff">eu</span> <span style="color:#fff">vi</span></div>
+<div id="cap386" class="clip capg" data-start="470.196" data-duration="1.109"><span style="color:#fff">aquele</span> <span style="color:#fff">negativo,</span></div>
+<div id="cap387" class="clip capg" data-start="471.305" data-duration="1.036"><span style="color:#fff">eu</span> <span style="color:#fff">achei</span> <span style="color:#fff">que</span> <span style="color:#fff">tava</span></div>
+<div id="cap388" class="clip capg" data-start="472.341" data-duration="0.962"><span style="color:#fff">ficando</span> <span style="color:#fff">louca,</span></div>
+<div id="cap389" class="clip capg" data-start="473.303" data-duration="1.110"><span style="color:#fff">porque</span> <span style="color:#fff">o</span> <span style="color:#fff">menino</span> <span style="color:#fff">no</span></div>
+<div id="cap390" class="clip capg" data-start="474.413" data-duration="1.035"><span style="color:#fff">poste</span> <span style="color:#fff">tinha</span> <span style="color:#fff">a</span> <span style="color:#fff">cara</span></div>
+<div id="cap391" class="clip capg" data-start="475.448" data-duration="0.740"><span style="color:#fff">do</span> <span style="color:#fff">meu</span> <span style="color:#fff">neto</span></div>
+<div id="cap392" class="clip capg" data-start="476.188" data-duration="0.509"><span style="color:#FFFFFF">Em</span> <span style="color:#FFFFFF">mil</span> <span style="color:#FFFFFF">novecentos</span> <span style="color:#FFFFFF">e</span></div>
+<div id="cap393" class="clip capg" data-start="476.697" data-duration="1.970"><span style="color:#FFFFFF">sessenta,</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">médico</span> <span style="color:#FFFFFF">desconfiou</span> <span style="color:#FFFFFF">que</span></div>
+<div id="cap394" class="clip capg" data-start="478.667" data-duration="1.505"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Elias</span> <span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">envelhecia</span></div>
+<div id="cap395" class="clip capg" data-start="480.172" data-duration="1.771"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">avisou</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">laboratório</span></div>
+<div id="cap396" class="clip capg" data-start="481.943" data-duration="0.885"><span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">governo,</span></div>
+<div id="cap397" class="clip capg" data-start="482.828" data-duration="0.869"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">fugiu</span> <span style="color:#FFFFFF">na</span></div>
+<div id="cap398" class="clip capg" data-start="483.697" data-duration="0.869"><span style="color:#FFFFFF">mesma</span> <span style="color:#FFFFFF">noite,</span></div>
+<div id="cap399" class="clip capg" data-start="484.566" data-duration="1.501"><span style="color:#FFFFFF">pra</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">ninguém</span> <span style="color:#FFFFFF">viesse</span></div>
+<div id="cap400" class="clip capg" data-start="486.067" data-duration="1.106"><span style="color:#FFFFFF">atrás</span> <span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">esposa</span> <span style="color:#FFFFFF">e</span></div>
+<div id="cap401" class="clip capg" data-start="487.173" data-duration="0.632"><span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">filha,</span></div>
+<div id="cap402" class="clip capg" data-start="487.805" data-duration="1.343"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">nunca</span> <span style="color:#FFFFFF">mais</span> <span style="color:#FFFFFF">voltou,</span></div>
+<div id="cap403" class="clip capg" data-start="489.148" data-duration="1.466"><span style="color:#FFFFFF">mas</span> <span style="color:#FFFFFF">ficou</span> <span style="color:#FFFFFF">na</span> <span style="color:#FFFFFF">cidade</span></div>
+<div id="cap404" class="clip capg" data-start="490.614" data-duration="0.916"><span style="color:#FFFFFF">por</span> <span style="color:#FFFFFF">setenta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">seis</span> <span style="color:#FFFFFF">anos,</span></div>
+<div id="cap405" class="clip capg" data-start="491.530" data-duration="0.733"><span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">canto,</span></div>
+<div id="cap406" class="clip capg" data-start="492.263" data-duration="1.741"><span style="color:#FFFFFF">aparecendo</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">fundo</span> <span style="color:#FFFFFF">de</span></div>
+<div id="cap407" class="clip capg" data-start="494.004" data-duration="1.833"><span style="color:#FFFFFF">foto,</span> <span style="color:#FFFFFF">olhando</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">longe</span> <span style="color:#FFFFFF">a</span></div>
+<div id="cap408" class="clip capg" data-start="495.837" data-duration="1.191"><span style="color:#FFFFFF">filha</span> <span style="color:#FFFFFF">crescer</span></div>
+<div id="cap409" class="clip capg" data-start="497.028" data-duration="2.360"><span style="color:#fff">Onde</span> <span style="color:#fff">ele</span> <span style="color:#fff">tá</span> <span style="color:#fff">agora?</span></div>
+<div id="cap410" class="clip capg" data-start="499.388" data-duration="1.294"><span style="color:#FFFFFF">O</span> <span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">já</span> <span style="color:#FFFFFF">sabia</span></div>
+<div id="cap411" class="clip capg" data-start="500.682" data-duration="1.592"><span style="color:#FFFFFF">onde</span> <span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">estava</span> <span style="color:#FFFFFF">Naquela</span></div>
+<div id="cap412" class="clip capg" data-start="502.274" data-duration="2.102"><span style="color:#FFFFFF">noite,</span> <span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">entrou</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">laboratório</span></div>
+<div id="cap413" class="clip capg" data-start="504.376" data-duration="0.601"><span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">Helena,</span></div>
+<div id="cap414" class="clip capg" data-start="504.977" data-duration="0.976"><span style="color:#FFFFFF">sem</span> <span style="color:#FFFFFF">ser</span> <span style="color:#FFFFFF">chamado,</span></div>
+<div id="cap415" class="clip capg" data-start="505.953" data-duration="1.201"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">encontrou</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Elias</span></div>
+<div id="cap416" class="clip capg" data-start="507.154" data-duration="1.201"><span style="color:#FFFFFF">numa</span> <span style="color:#FFFFFF">sala</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">vidro,</span></div>
+<div id="cap417" class="clip capg" data-start="508.355" data-duration="1.277"><span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">agulha</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">braço,</span></div>
+<div id="cap418" class="clip capg" data-start="509.632" data-duration="1.276"><span style="color:#FFFFFF">cercado</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">máquina</span></div>
+<div id="cap419" class="clip capg" data-start="510.908" data-duration="0.907"><span style="color:#fff">Ele</span> <span style="color:#fff">tem</span> <span style="color:#fff">cento</span> <span style="color:#fff">e</span></div>
+<div id="cap420" class="clip capg" data-start="511.815" data-duration="0.680"><span style="color:#fff">quinze</span> <span style="color:#fff">anos,</span></div>
+<div id="cap421" class="clip capg" data-start="512.495" data-duration="1.133"><span style="color:#fff">Guilherme,</span></div>
+<div id="cap422" class="clip capg" data-start="513.628" data-duration="1.520"><span style="color:#fff">ele</span> <span style="color:#fff">é</span> <span style="color:#fff">a</span> <span style="color:#fff">prova,</span></div>
+<div id="cap423" class="clip capg" data-start="515.148" data-duration="1.068"><span style="color:#fff">eu</span> <span style="color:#fff">não</span> <span style="color:#fff">vou</span> <span style="color:#fff">deixar</span></div>
+<div id="cap424" class="clip capg" data-start="516.216" data-duration="1.372"><span style="color:#fff">isso</span> <span style="color:#fff">escapar</span> <span style="color:#fff">de</span> <span style="color:#fff">novo</span></div>
+<div id="cap425" class="clip capg" data-start="517.588" data-duration="0.706"><span style="color:#9FD8FF">Solta</span> <span style="color:#9FD8FF">ele,</span></div>
+<div id="cap426" class="clip capg" data-start="518.294" data-duration="0.863"><span style="color:#9FD8FF">que</span> <span style="color:#9FD8FF">eu</span> <span style="color:#9FD8FF">fico</span> <span style="color:#9FD8FF">no</span></div>
+<div id="cap427" class="clip capg" data-start="519.157" data-duration="0.471"><span style="color:#9FD8FF">lugar</span></div>
+<div id="cap428" class="clip capg" data-start="519.628" data-duration="1.400"><span style="color:#fff">Não,</span> <span style="color:#fff">Guilherme,</span></div>
+<div id="cap429" class="clip capg" data-start="521.028" data-duration="0.800"><span style="color:#fff">foge,</span></div>
+<div id="cap430" class="clip capg" data-start="521.828" data-duration="1.160"><span style="color:#fff">essa</span> <span style="color:#fff">é</span> <span style="color:#fff">a</span> <span style="color:#fff">regra</span></div>
+<div id="cap431" class="clip capg" data-start="522.988" data-duration="1.749"><span style="color:#9FD8FF">Você</span> <span style="color:#9FD8FF">seguiu</span> <span style="color:#9FD8FF">tua</span> <span style="color:#9FD8FF">regra</span></div>
+<div id="cap432" class="clip capg" data-start="524.737" data-duration="0.971"><span style="color:#9FD8FF">por</span> <span style="color:#9FD8FF">setenta</span> <span style="color:#9FD8FF">e</span> <span style="color:#9FD8FF">seis</span> <span style="color:#9FD8FF">anos,</span></div>
+<div id="cap433" class="clip capg" data-start="525.708" data-duration="0.975"><span style="color:#9FD8FF">e</span> <span style="color:#9FD8FF">olha</span> <span style="color:#9FD8FF">onde</span> <span style="color:#9FD8FF">você</span></div>
+<div id="cap434" class="clip capg" data-start="526.683" data-duration="0.225"><span style="color:#9FD8FF">tá</span></div>
+<div id="cap435" class="clip capg" data-start="526.908" data-duration="1.190"><span style="color:#FFFFFF">Aí</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">virou</span></div>
+<div id="cap436" class="clip capg" data-start="528.098" data-duration="1.050"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">celular</span> <span style="color:#FFFFFF">pra</span> <span style="color:#FFFFFF">ela,</span></div>
+<div id="cap437" class="clip capg" data-start="529.148" data-duration="0.920"><span style="color:#FFFFFF">ao</span> <span style="color:#FFFFFF">vivo,</span></div>
+<div id="cap438" class="clip capg" data-start="530.068" data-duration="1.288"><span style="color:#FFFFFF">trinta</span> <span style="color:#FFFFFF">milhões</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">pessoas</span></div>
+<div id="cap439" class="clip capg" data-start="531.356" data-duration="1.074"><span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">já</span> <span style="color:#FFFFFF">conheciam</span> <span style="color:#FFFFFF">a</span></div>
+<div id="cap440" class="clip capg" data-start="532.430" data-duration="1.790"><span style="color:#FFFFFF">cara</span> <span style="color:#FFFFFF">dele</span> <span style="color:#FFFFFF">assistindo</span> <span style="color:#FFFFFF">naquele</span></div>
+<div id="cap441" class="clip capg" data-start="534.220" data-duration="0.930"><span style="color:#FFFFFF">exato</span> <span style="color:#FFFFFF">momento,</span></div>
+<div id="cap442" class="clip capg" data-start="535.150" data-duration="0.787"><span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Tiago</span> <span style="color:#FFFFFF">do</span></div>
+<div id="cap443" class="clip capg" data-start="535.937" data-duration="1.360"><span style="color:#FFFFFF">lado</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">fora</span> <span style="color:#FFFFFF">segurando</span></div>
+<div id="cap444" class="clip capg" data-start="537.297" data-duration="0.931"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">transmissão</span></div>
+<div id="cap445" class="clip capg" data-start="538.228" data-duration="1.280"><span style="color:#9FD8FF">Você</span> <span style="color:#9FD8FF">quer</span> <span style="color:#9FD8FF">meu</span> <span style="color:#9FD8FF">sangue,</span></div>
+<div id="cap446" class="clip capg" data-start="539.508" data-duration="1.000"><span style="color:#9FD8FF">você</span> <span style="color:#9FD8FF">vai</span> <span style="color:#9FD8FF">ter,</span></div>
+<div id="cap447" class="clip capg" data-start="540.508" data-duration="0.946"><span style="color:#9FD8FF">um</span> <span style="color:#9FD8FF">tubo</span> <span style="color:#9FD8FF">por</span> <span style="color:#9FD8FF">mês</span></div>
+<div id="cap448" class="clip capg" data-start="541.454" data-duration="1.184"><span style="color:#9FD8FF">pro</span> <span style="color:#9FD8FF">resto</span> <span style="color:#9FD8FF">da</span> <span style="color:#9FD8FF">vida,</span></div>
+<div id="cap449" class="clip capg" data-start="542.638" data-duration="0.631"><span style="color:#9FD8FF">de</span> <span style="color:#9FD8FF">graça,</span></div>
+<div id="cap450" class="clip capg" data-start="543.269" data-duration="0.867"><span style="color:#9FD8FF">com</span> <span style="color:#9FD8FF">meu</span> <span style="color:#9FD8FF">nome,</span></div>
+<div id="cap451" class="clip capg" data-start="544.136" data-duration="1.341"><span style="color:#9FD8FF">pra</span> <span style="color:#9FD8FF">ciência</span> <span style="color:#9FD8FF">do</span> <span style="color:#9FD8FF">mundo</span></div>
+<div id="cap452" class="clip capg" data-start="545.477" data-duration="0.631"><span style="color:#9FD8FF">inteiro,</span></div>
+<div id="cap453" class="clip capg" data-start="546.108" data-duration="1.600"><span style="color:#9FD8FF">mas</span> <span style="color:#9FD8FF">com</span> <span style="color:#9FD8FF">uma</span> <span style="color:#9FD8FF">condição,</span></div>
+<div id="cap454" class="clip capg" data-start="547.708" data-duration="1.233"><span style="color:#9FD8FF">ele</span> <span style="color:#9FD8FF">sai</span> <span style="color:#9FD8FF">daqui</span> <span style="color:#9FD8FF">hoje,</span></div>
+<div id="cap455" class="clip capg" data-start="548.941" data-duration="1.311"><span style="color:#9FD8FF">e</span> <span style="color:#9FD8FF">ninguém</span> <span style="color:#9FD8FF">nunca</span> <span style="color:#9FD8FF">mais</span></div>
+<div id="cap456" class="clip capg" data-start="550.252" data-duration="1.696"><span style="color:#9FD8FF">encosta</span> <span style="color:#9FD8FF">na</span> <span style="color:#9FD8FF">minha</span> <span style="color:#9FD8FF">família</span></div>
+<div id="cap457" class="clip capg" data-start="551.948" data-duration="1.044"><span style="color:#FFFFFF">A</span> <span style="color:#FFFFFF">Helena</span> <span style="color:#FFFFFF">olhou</span> <span style="color:#FFFFFF">pra</span></div>
+<div id="cap458" class="clip capg" data-start="552.992" data-duration="2.436"><span style="color:#FFFFFF">câmera,</span> <span style="color:#FFFFFF">olhou</span> <span style="color:#FFFFFF">pros</span> <span style="color:#FFFFFF">comentários</span> <span style="color:#FFFFFF">subindo,</span></div>
+<div id="cap459" class="clip capg" data-start="555.428" data-duration="1.280"><span style="color:#FFFFFF">olhou</span> <span style="color:#FFFFFF">pro</span> <span style="color:#FFFFFF">vidro,</span></div>
+<div id="cap460" class="clip capg" data-start="556.708" data-duration="1.280"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">abriu</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">porta</span></div>
+<div id="cap461" class="clip capg" data-start="557.988" data-duration="1.288"><span style="color:#FFFFFF">No</span> <span style="color:#FFFFFF">dia</span> <span style="color:#FFFFFF">seguinte,</span></div>
+<div id="cap462" class="clip capg" data-start="559.276" data-duration="1.012"><span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">menino</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">cento</span></div>
+<div id="cap463" class="clip capg" data-start="560.288" data-duration="0.920"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">quinze</span> <span style="color:#FFFFFF">anos</span> <span style="color:#FFFFFF">com</span></div>
+<div id="cap464" class="clip capg" data-start="561.208" data-duration="1.380"><span style="color:#FFFFFF">cara</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">dezessete</span> <span style="color:#FFFFFF">entrou</span></div>
+<div id="cap465" class="clip capg" data-start="562.588" data-duration="1.932"><span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">estúdio</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">fotografia</span></div>
+<div id="cap466" class="clip capg" data-start="564.520" data-duration="1.748"><span style="color:#FFFFFF">mais</span> <span style="color:#FFFFFF">antigo</span> <span style="color:#FFFFFF">do</span> <span style="color:#FFFFFF">centro,</span></div>
+<div id="cap467" class="clip capg" data-start="566.268" data-duration="1.156"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">ficou</span> <span style="color:#FFFFFF">parado</span> <span style="color:#FFFFFF">na</span></div>
+<div id="cap468" class="clip capg" data-start="567.424" data-duration="1.239"><span style="color:#FFFFFF">porta,</span> <span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">mão</span> <span style="color:#FFFFFF">no</span></div>
+<div id="cap469" class="clip capg" data-start="568.663" data-duration="1.734"><span style="color:#FFFFFF">bolso,</span> <span style="color:#FFFFFF">sem</span> <span style="color:#FFFFFF">coragem</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">dar</span></div>
+<div id="cap470" class="clip capg" data-start="570.397" data-duration="1.080"><span style="color:#FFFFFF">mais</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">passo</span> <span style="color:#FFFFFF">E</span></div>
+<div id="cap471" class="clip capg" data-start="571.477" data-duration="1.130"><span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">senhora</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">oitenta</span></div>
+<div id="cap472" class="clip capg" data-start="572.607" data-duration="0.565"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">dois</span> <span style="color:#FFFFFF">anos,</span></div>
+<div id="cap473" class="clip capg" data-start="573.172" data-duration="0.892"><span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">bengala,</span></div>
+<div id="cap474" class="clip capg" data-start="574.064" data-duration="2.319"><span style="color:#FFFFFF">atravessou</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">estúdio</span> <span style="color:#FFFFFF">devagar,</span></div>
+<div id="cap475" class="clip capg" data-start="576.383" data-duration="1.605"><span style="color:#FFFFFF">parou</span> <span style="color:#FFFFFF">na</span> <span style="color:#FFFFFF">frente</span> <span style="color:#FFFFFF">dele,</span></div>
+<div id="cap476" class="clip capg" data-start="577.988" data-duration="0.933"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">passou</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">dedo</span></div>
+<div id="cap477" class="clip capg" data-start="578.921" data-duration="1.867"><span style="color:#FFFFFF">na</span> <span style="color:#FFFFFF">cicatriz</span> <span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">sobrancelha</span></div>
+<div id="cap478" class="clip capg" data-start="580.788" data-duration="1.558"><span style="color:#fff">Minha</span> <span style="color:#fff">mãe</span> <span style="color:#fff">dizia</span> <span style="color:#fff">que</span></div>
+<div id="cap479" class="clip capg" data-start="582.346" data-duration="1.364"><span style="color:#fff">meu</span> <span style="color:#fff">pai</span> <span style="color:#fff">tinha</span> <span style="color:#fff">uma</span></div>
+<div id="cap480" class="clip capg" data-start="583.710" data-duration="1.558"><span style="color:#fff">cicatriz</span> <span style="color:#fff">bem</span> <span style="color:#fff">aqui</span></div>
+<div id="cap481" class="clip capg" data-start="585.268" data-duration="1.032"><span style="color:#fff">Me</span> <span style="color:#fff">perdoa,</span></div>
+<div id="cap482" class="clip capg" data-start="586.300" data-duration="0.688"><span style="color:#fff">filha</span></div>
+<div id="cap483" class="clip capg" data-start="586.988" data-duration="1.719"><span style="color:#FFFFFF">Ela</span> <span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">falou</span> <span style="color:#FFFFFF">nada,</span></div>
+<div id="cap484" class="clip capg" data-start="588.707" data-duration="1.241"><span style="color:#FFFFFF">só</span> <span style="color:#FFFFFF">abraçou</span> <span style="color:#FFFFFF">ele,</span></div>
+<div id="cap485" class="clip capg" data-start="589.948" data-duration="1.200"><span style="color:#FFFFFF">uma</span> <span style="color:#FFFFFF">idosa</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">oitenta</span></div>
+<div id="cap486" class="clip capg" data-start="591.148" data-duration="1.725"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">dois</span> <span style="color:#FFFFFF">anos</span> <span style="color:#FFFFFF">abraçando</span></div>
+<div id="cap487" class="clip capg" data-start="592.873" data-duration="1.463"><span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">menino</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">dezessete,</span></div>
+<div id="cap488" class="clip capg" data-start="594.336" data-duration="1.575"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">chamando</span> <span style="color:#FFFFFF">ele</span> <span style="color:#FFFFFF">de</span></div>
+<div id="cap489" class="clip capg" data-start="595.911" data-duration="2.024"><span style="color:#FFFFFF">pai</span> <span style="color:#FFFFFF">pela</span> <span style="color:#FFFFFF">primeira</span> <span style="color:#FFFFFF">vez</span></div>
+<div id="cap490" class="clip capg" data-start="597.935" data-duration="0.451"><span style="color:#FFFFFF">em</span> <span style="color:#FFFFFF">setenta</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">seis</span></div>
+<div id="cap491" class="clip capg" data-start="598.386" data-duration="1.540"><span style="color:#FFFFFF">anos</span> <span style="color:#FFFFFF">Naquela</span> <span style="color:#FFFFFF">tarde,</span></div>
+<div id="cap492" class="clip capg" data-start="599.926" data-duration="1.355"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">Dona</span> <span style="color:#FFFFFF">Lourdes</span> <span style="color:#FFFFFF">montou</span></div>
+<div id="cap493" class="clip capg" data-start="601.281" data-duration="0.527"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">tripé,</span></div>
+<div id="cap494" class="clip capg" data-start="601.808" data-duration="1.581"><span style="color:#FFFFFF">puxou</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">cortina</span> <span style="color:#FFFFFF">vermelha,</span></div>
+<div id="cap495" class="clip capg" data-start="603.389" data-duration="1.204"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">chamou</span> <span style="color:#FFFFFF">todo</span> <span style="color:#FFFFFF">mundo</span></div>
+<div id="cap496" class="clip capg" data-start="604.593" data-duration="1.355"><span style="color:#FFFFFF">pra</span> <span style="color:#FFFFFF">frente</span> <span style="color:#FFFFFF">da</span> <span style="color:#FFFFFF">câmera</span></div>
+<div id="cap497" class="clip capg" data-start="605.948" data-duration="1.632"><span style="color:#fff">Eu</span> <span style="color:#fff">não</span> <span style="color:#fff">tiro</span> <span style="color:#fff">foto</span></div>
+<div id="cap498" class="clip capg" data-start="607.580" data-duration="1.130"><span style="color:#fff">há</span> <span style="color:#fff">setenta</span> <span style="color:#fff">anos,</span></div>
+<div id="cap499" class="clip capg" data-start="608.710" data-duration="1.758"><span style="color:#fff">é</span> <span style="color:#fff">uma</span> <span style="color:#fff">das</span> <span style="color:#fff">regras</span></div>
+<div id="cap500" class="clip capg" data-start="610.468" data-duration="1.350"><span style="color:#9FD8FF">Eu</span> <span style="color:#9FD8FF">tenho</span> <span style="color:#9FD8FF">regras</span> <span style="color:#9FD8FF">novas</span></div>
+<div id="cap501" class="clip capg" data-start="611.818" data-duration="2.130"><span style="color:#9FD8FF">agora,</span> <span style="color:#9FD8FF">a</span> <span style="color:#9FD8FF">primeira</span> <span style="color:#9FD8FF">é</span> <span style="color:#9FD8FF">ficar</span></div>
+<div id="cap502" class="clip capg" data-start="613.948" data-duration="1.510"><span style="color:#FFFFFF">E</span> <span style="color:#FFFFFF">pela</span> <span style="color:#FFFFFF">primeira</span> <span style="color:#FFFFFF">vez</span></div>
+<div id="cap503" class="clip capg" data-start="615.458" data-duration="1.422"><span style="color:#FFFFFF">em</span> <span style="color:#FFFFFF">quase</span> <span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">século,</span></div>
+<div id="cap504" class="clip capg" data-start="616.880" data-duration="1.243"><span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Elias</span> <span style="color:#FFFFFF">não</span> <span style="color:#FFFFFF">ficou</span></div>
+<div id="cap505" class="clip capg" data-start="618.123" data-duration="0.711"><span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">canto,</span></div>
+<div id="cap506" class="clip capg" data-start="618.834" data-duration="0.977"><span style="color:#FFFFFF">nem</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">fundo,</span></div>
+<div id="cap507" class="clip capg" data-start="619.811" data-duration="1.777"><span style="color:#FFFFFF">nem</span> <span style="color:#FFFFFF">encostado</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">poste,</span></div>
+<div id="cap508" class="clip capg" data-start="621.588" data-duration="1.400"><span style="color:#FFFFFF">ficou</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">meio,</span></div>
+<div id="cap509" class="clip capg" data-start="622.988" data-duration="1.347"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">Guilherme</span> <span style="color:#FFFFFF">entendeu</span></div>
+<div id="cap510" class="clip capg" data-start="624.335" data-duration="1.489"><span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">nunca</span> <span style="color:#FFFFFF">envelhecer</span> <span style="color:#FFFFFF">não</span></div>
+<div id="cap511" class="clip capg" data-start="625.824" data-duration="0.993"><span style="color:#FFFFFF">te</span> <span style="color:#FFFFFF">obriga</span> <span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">fugir</span></div>
+<div id="cap512" class="clip capg" data-start="626.817" data-duration="0.851"><span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">todo</span> <span style="color:#FFFFFF">mundo,</span></div>
+<div id="cap513" class="clip capg" data-start="627.668" data-duration="1.390"><span style="color:#FFFFFF">a</span> <span style="color:#FFFFFF">única</span> <span style="color:#FFFFFF">coisa</span> <span style="color:#FFFFFF">que</span></div>
+<div id="cap514" class="clip capg" data-start="629.058" data-duration="0.993"><span style="color:#FFFFFF">te</span> <span style="color:#FFFFFF">obriga</span> <span style="color:#FFFFFF">é</span> <span style="color:#FFFFFF">o</span></div>
+<div id="cap515" class="clip capg" data-start="630.051" data-duration="1.566"><span style="color:#FFFFFF">medo</span> <span style="color:#FFFFFF">Flash,</span></div>
+<div id="cap516" class="clip capg" data-start="631.617" data-duration="0.891"><span style="color:#FFFFFF">foto,</span></div>
+<div id="cap517" class="clip capg" data-start="632.508" data-duration="1.406"><span style="color:#FFFFFF">quatro</span> <span style="color:#FFFFFF">gerações</span> <span style="color:#FFFFFF">de</span> <span style="color:#FFFFFF">uma</span></div>
+<div id="cap518" class="clip capg" data-start="633.914" data-duration="1.554"><span style="color:#FFFFFF">família</span> <span style="color:#FFFFFF">na</span> <span style="color:#FFFFFF">mesma</span> <span style="color:#FFFFFF">imagem,</span></div>
+<div id="cap519" class="clip capg" data-start="635.468" data-duration="1.415"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">dois</span> <span style="color:#FFFFFF">meninos</span> <span style="color:#FFFFFF">de</span></div>
+<div id="cap520" class="clip capg" data-start="636.883" data-duration="1.010"><span style="color:#FFFFFF">dezessete</span> <span style="color:#FFFFFF">anos</span> <span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">a</span></div>
+<div id="cap521" class="clip capg" data-start="637.893" data-duration="1.415"><span style="color:#FFFFFF">mesma</span> <span style="color:#FFFFFF">cicatriz,</span></div>
+<div id="cap522" class="clip capg" data-start="639.308" data-duration="1.161"><span style="color:#FFFFFF">um</span> <span style="color:#FFFFFF">com</span> <span style="color:#FFFFFF">dezessete</span> <span style="color:#FFFFFF">de</span></div>
+<div id="cap523" class="clip capg" data-start="640.469" data-duration="1.033"><span style="color:#FFFFFF">verdade,</span></div>
+<div id="cap524" class="clip capg" data-start="641.502" data-duration="1.290"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">o</span> <span style="color:#FFFFFF">outro</span> <span style="color:#FFFFFF">com</span></div>
+<div id="cap525" class="clip capg" data-start="642.792" data-duration="0.604"><span style="color:#FFFFFF">cento</span> <span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">quinze</span> <span style="color:#FFFFFF">E</span></div>
+<div id="cap526" class="clip capg" data-start="643.396" data-duration="2.564"><span style="color:#FFFFFF">você,</span> <span style="color:#FFFFFF">se</span> <span style="color:#FFFFFF">nunca</span> <span style="color:#FFFFFF">mais</span> <span style="color:#FFFFFF">envelhecesse,</span></div>
+<div id="cap527" class="clip capg" data-start="645.960" data-duration="1.149"><span style="color:#FFFFFF">você</span> <span style="color:#FFFFFF">ia</span> <span style="color:#FFFFFF">fugir</span> <span style="color:#FFFFFF">de</span></div>
+<div id="cap528" class="clip capg" data-start="647.109" data-duration="1.149"><span style="color:#FFFFFF">todo</span> <span style="color:#FFFFFF">mundo</span> <span style="color:#FFFFFF">ou</span> <span style="color:#FFFFFF">ia</span></div>
+<div id="cap529" class="clip capg" data-start="648.258" data-duration="0.530"><span style="color:#FFFFFF">ficar?</span></div>
+<div id="cap530" class="clip capg" data-start="648.788" data-duration="1.560"><span style="color:#FFFFFF">Escreve</span> <span style="color:#FFFFFF">aqui</span> <span style="color:#FFFFFF">nos</span> <span style="color:#FFFFFF">comentários</span></div>
+<div id="cap531" class="clip capg" data-start="650.348" data-duration="0.960"><span style="color:#FFFFFF">E</span> <span style="color:#FFFFFF">me</span> <span style="color:#FFFFFF">conta</span> <span style="color:#FFFFFF">qual</span></div>
+<div id="cap532" class="clip capg" data-start="651.308" data-duration="0.880"><span style="color:#FFFFFF">e</span> <span style="color:#FFFFFF">se</span> <span style="color:#FFFFFF">você</span> <span style="color:#FFFFFF">quer</span></div>
+<div id="cap533" class="clip capg" data-start="652.188" data-duration="0.880"><span style="color:#FFFFFF">ver</span> <span style="color:#FFFFFF">no</span> <span style="color:#FFFFFF">canal,</span></div>
+<div id="cap534" class="clip capg" data-start="653.068" data-duration="0.973"><span style="color:#FFFFFF">se</span> <span style="color:#FFFFFF">inscreve</span> <span style="color:#FFFFFF">que</span> <span style="color:#FFFFFF">o</span></div>
+<div id="cap535" class="clip capg" data-start="654.041" data-duration="1.042"><span style="color:#FFFFFF">próximo</span> <span style="color:#FFFFFF">pode</span> <span style="color:#FFFFFF">ser</span> <span style="color:#FFFFFF">a</span></div>
+<div id="cap536" class="clip capg" data-start="655.083" data-duration="0.975"><span style="color:#FFFFFF">sua</span> <span style="color:#FFFFFF">ideia</span></div>
+<div id="el0" class="clip lkw" data-start="31.5" data-duration="2.900" style="top:160px"><div class="lkb" id="el0_b"><div class="lkraios"><div class="lkr" id="el0_r0" style="transform:rotate(0deg)"><i></i></div><div class="lkr" id="el0_r1" style="transform:rotate(30deg)"><i></i></div><div class="lkr" id="el0_r2" style="transform:rotate(60deg)"><i></i></div><div class="lkr" id="el0_r3" style="transform:rotate(90deg)"><i></i></div><div class="lkr" id="el0_r4" style="transform:rotate(120deg)"><i></i></div><div class="lkr" id="el0_r5" style="transform:rotate(150deg)"><i></i></div><div class="lkr" id="el0_r6" style="transform:rotate(180deg)"><i></i></div><div class="lkr" id="el0_r7" style="transform:rotate(210deg)"><i></i></div><div class="lkr" id="el0_r8" style="transform:rotate(240deg)"><i></i></div><div class="lkr" id="el0_r9" style="transform:rotate(270deg)"><i></i></div><div class="lkr" id="el0_r10" style="transform:rotate(300deg)"><i></i></div><div class="lkr" id="el0_r11" style="transform:rotate(330deg)"><i></i></div></div><svg class="lks" viewBox="0 0 120 120"><path id="el0_m" d="M18 54h18v50H18zM42 104V56l22-40c10 0 14 8 12 18l-5 16h28c8 0 13 7 11 14l-9 32c-2 6-7 8-12 8z" fill="#FFFFFF" stroke="#1B1420" stroke-width="7" stroke-linejoin="round"/></svg><div class="lkt" id="el0_t">DEIXA SEU LIKE</div></div><svg class="lkc" id="el0_c" viewBox="0 0 60 80"><path d="M6 4l44 36-20 3 12 26-10 5-12-26-14 14z" fill="#fff" stroke="#1B1420" stroke-width="5" stroke-linejoin="round"/></svg></div>
+<div id="el1" class="clip insw" data-start="740.2" data-duration="6.600" style="top:120px"><div class="insb" id="el1_b"><span id="el1_x" class="insx">INSCREVER-SE</span><svg id="el1_s" class="inss" viewBox="0 0 100 100"><path d="M50 10c-16 0-26 12-26 28v18l-10 14h72L76 56V38c0-16-10-28-26-28z" fill="#FFD45A" stroke="#1B1420" stroke-width="7" stroke-linejoin="round"/><circle cx="50" cy="82" r="9" fill="#FFD45A" stroke="#1B1420" stroke-width="6"/></svg></div><svg class="lkc" id="el1_c" viewBox="0 0 60 80" style="left:880px;top:78px"><path d="M6 4l44 36-20 3 12 26-10 5-12-26-14 14z" fill="#fff" stroke="#1B1420" stroke-width="5" stroke-linejoin="round"/></svg></div>
+<div id="dia0" class="clip dia" data-start="35.96" data-duration="4.20" style=""><div class="diab"><span class="diar">◷</span><span class="diat">DIA 0</span></div></div>
+<div id="dia1" class="clip dia" data-start="128.96" data-duration="4.20" style=""><div class="diab"><span class="diar">◷</span><span class="diat">DIA 1</span></div></div>
+<div id="dia2" class="clip dia" data-start="234.68" data-duration="4.20" style=""><div class="diab"><span class="diar">◷</span><span class="diat">DIA 2</span></div></div>
+<div id="dia3" class="clip dia" data-start="318.38" data-duration="4.20" style=""><div class="diab"><span class="diar">◷</span><span class="diat">DIA 3</span></div></div>
+<div id="dia4" class="clip dia" data-start="367.28" data-duration="4.20" style=""><div class="diab"><span class="diar">◷</span><span class="diat">DIA 4</span></div></div>
+<div id="dia5" class="clip dia" data-start="443.52" data-duration="4.20" style=""><div class="diab"><span class="diar">◷</span><span class="diat">DIA 5</span></div></div>
+<div id="dia6" class="clip dia" data-start="492.32" data-duration="4.20" style=""><div class="diab"><span class="diar">◷</span><span class="diat">DIA 6</span></div></div>
+<div id="dia7" class="clip dia" data-start="530.8" data-duration="4.20" style=""><div class="diab"><span class="diar">◷</span><span class="diat">DIA 7</span><span class="dias">– 10:00</span></div></div>
+<div id="big8" class="clip big" data-start="5.2" data-duration="3.40" style=""><span class="bigt" style="font-size:230px">7 DIAS</span></div>
+<div id="vib9" class="clip vib" data-start="13.9" data-duration="2.60" style="top:420px"><div class="vibb"><span class="vibi">📳</span><span class="vibn" id="vn9">0</span><span class="vibx">×</span></div></div>
+<div id="vib10" class="clip vib" data-start="562.2" data-duration="4.70" style="top:60px"><div class="vibb"><span class="vibi">📳</span><span class="vibn" id="vn10">0</span><span class="vibx">×</span></div></div>
+<div id="big11" class="clip big" data-start="19" data-duration="4.40" style=""><span class="bigt" style="color:#FF5A5A;font-size:120px;top:120px">14 LIGAÇÕES</span></div>
+<div id="big12" class="clip big" data-start="24.2" data-duration="3.50" style=""><span class="bigt" style="color:#7DF0A0;font-size:120px;top:120px">1 DESENHO</span></div>
+<div id="big13" class="clip big" data-start="28.4" data-duration="2.90" style=""><span class="bigt" style="color:#FFD45A;font-size:120px;top:120px">20 MINUTOS</span></div>
+<div id="vhs14" class="clip vhs" data-start="34.44" data-duration="1.52" style=""><div class="vhsl"></div><div class="vhst">◀◀ 7 DIAS ATRÁS</div></div>
+<div id="fic15" class="clip fic" data-start="37.3" data-duration="1.80" style="left:80px;top:640px"><div class="ficb" style="border-color:#9FD8FF"><div class="fict">GUILHERME</div><div class="fics" style="color:#9FD8FF">17 ANOS</div></div></div>
+<div id="fic16" class="clip fic" data-start="40" data-duration="2.85" style="right:80px;top:640px"><div class="ficb" style="border-color:#F7A8C8"><div class="fict">DONA ROSE</div><div class="fics" style="color:#F7A8C8">MÃE</div></div></div>
+<div id="fic17" class="clip fic" data-start="44.6" data-duration="5.00" style="left:80px;top:640px"><div class="ficb" style="border-color:#FFE27A"><div class="fict">DAVI</div><div class="fics" style="color:#FFE27A">8 ANOS</div></div></div>
+<div id="selo18" class="clip selo" data-start="67" data-duration="4.60" style="left:80px;top:170px"><div class="selob">⏱ 40 MIN</div></div>
+<div id="info19" class="clip info" data-start="75" data-duration="7.40" style=""><div class="infobg"></div><div class="notb" id="nt0" style="left:180px;top:200px">🔔 Tiago: kkk</div><div class="notb" id="nt1" style="left:1320px;top:180px">🔔 Nova curtida</div><div class="notb" id="nt2" style="left:260px;top:520px">🔔 Vídeo novo!</div><div class="notb" id="nt3" style="left:1420px;top:480px">🔔 Grupo da sala</div><div class="notb" id="nt4" style="left:140px;top:360px">🔔 3 mensagens</div><div class="notb" id="nt5" style="left:1280px;top:640px">🔔 Oferta!</div><div class="notb" id="nt6" style="left:360px;top:700px">🔔 Tiago: olha</div><div class="notb" id="nt7" style="left:1500px;top:330px">🔔 Alguém te marcou</div><div class="notb" id="nt8" style="left:220px;top:820px">🔔 Story novo</div><div class="notb" id="nt9" style="left:1380px;top:820px">🔔 Lembrete</div><div class="infot" id="it">00:00</div><div class="infol">11 MINUTOS</div><div class="infof">Estudo de Gloria Mark (Universidade da Califórnia)</div><svg class="infoc" id="ic" viewBox="0 0 600 300"><path d="M300 150 L210 40 M300 150 L420 30 M300 150 L520 190 M300 150 L360 290 M300 150 L120 250 M300 150 L60 120" stroke="#fff" stroke-width="5" fill="none"/></svg></div>
+<div id="circ20" class="clip circ" data-start="101.45" data-duration="2.00" style="left:610px;top:290px"><svg viewBox="0 0 700 500"><ellipse id="ce" cx="350" cy="250" rx="300" ry="200" fill="none" stroke="#FF4A4A" stroke-width="12" stroke-dasharray="1600" stroke-dashoffset="1600" stroke-linecap="round"/></svg></div>
+<div id="pin21" class="clip pin" data-start="101.6" data-duration="1.85" style="left:1240px;top:120px"><div class="pinb">📌 GUARDA ISSO</div></div>
+<div id="tres22" class="clip tres" data-start="112.6" data-duration="1.70" style="right:120px;top:140px"><span class="trn">3x</span><span class="trr" id="r0">/</span><span class="trr" id="r1">/</span><span class="trr" id="r2">/</span></div>
+<div id="linha23" class="clip linha" data-start="128.25" data-duration="0.71" style=""><div class="linb"></div></div>
+<div id="tmr24" class="clip tmr" data-start="142.2" data-duration="4.80" style="left:1460px;top:180px"><div class="tmrb"><span class="tmri">⏱</span><span id="tm24" class="tmrn">0:00</span></div></div>
+<div id="load25" class="clip load" data-start="176.9" data-duration="3.30" style=""><div class="loadb"><div class="loadt" id="lt">CARREGANDO...</div><div class="loadbar"><i id="li"></i></div></div></div>
+<div id="preco26" class="clip preco" data-start="208.4" data-duration="2.50" style="left:1240px;top:-200px"><div class="precob">R$ 4,00</div></div>
+<div id="cnt3027" class="clip cnt30" data-start="216.2" data-duration="8.70" style="right:80px;top:180px"><div class="cntb"><span id="c30">1/30</span></div></div>
+<div id="pin28" class="clip pin" data-start="233.5" data-duration="1.16" style="left:1200px;top:120px"><div class="pinb">📌 LEMBRA DISSO</div></div>
+<div id="views29" class="clip views" data-start="254.3" data-duration="8.40" style=""><div class="viewsb"><div class="viewsn" id="vw">1 mil</div><div class="viewsl">VISUALIZAÇÕES</div></div><div class="comb" id="cm0" style="top:300px">ensina pfv</div><div class="comb" id="cm1" style="top:420px">toca Legião</div><div class="comb" id="cm2" style="top:540px">é montagem</div><div class="comb" id="cm3" style="top:360px">como assim</div><div class="comb" id="cm4" style="top:480px">mano???</div><div class="comb" id="cm5" style="top:600px">quero aula</div><div class="comb" id="cm6" style="top:330px">TALENTO</div><div class="comb" id="cm7" style="top:450px">faz mais</div></div>
+<div id="cham30" class="clip cham" data-start="269.3" data-duration="9.10" style="left:80px;top:180px"><div class="chamb">🗣 CHAMOU <span id="ch">1</span>x</div></div>
+<div id="mudo31" class="clip mudo" data-start="289" data-duration="1.60" style=""><span>🔇</span></div>
+<div id="selo32" class="clip selo" data-start="295" data-duration="8.50" style="left:80px;top:170px"><div class="selob">⏱ 10 MIN</div></div>
+<div id="etq33" class="clip etq" data-start="347.4" data-duration="1.75" style="left:1150px;top:230px"><div class="etqb" style="transform:rotate(-4deg)">língua pra fora ✎</div></div>
+<div id="etq34" class="clip etq" data-start="349.3" data-duration="1.55" style="left:1150px;top:230px"><div class="etqb" style="transform:rotate(3deg)">olho fechado ✎</div></div>
+<div id="etq35" class="clip etq" data-start="350.95" data-duration="1.90" style="left:1150px;top:230px"><div class="etqb" style="transform:rotate(-2deg)">narrando ✎</div></div>
+<div id="etq36" class="clip etq" data-start="353.95" data-duration="2.25" style="left:1150px;top:230px"><div class="etqb" style="transform:rotate(4deg)">olhando pra ele ✎</div></div>
+<div id="tmr37" class="clip tmr" data-start="361.1" data-duration="6.10" style="left:1460px;top:180px"><div class="tmrb"><span class="tmri">⏱</span><span id="tm37" class="tmrn">0:00</span><span class="tmrt">GUARDA</span></div></div>
+<div id="pin38" class="clip pin" data-start="362.8" data-duration="4.40" style="left:1140px;top:320px"><div class="pinb">📌 20 MINUTOS</div></div>
+<div id="boss39" class="clip boss" data-start="383" data-duration="5.30" style="right:80px;top:170px"><div class="bossb"><div class="bossh">⚔ CHEFÃO</div><div class="bossn">CAIO</div><div class="bossl">4 ANOS DE TREINO</div><div class="bossl">CAMPEÃO DO CLUBE</div></div></div>
+<div id="jog40" class="clip jog" data-start="391.4" data-duration="5.40" style="left:80px;top:180px"><div class="cntb">♟ <span id="jg">1</span> JOGADAS</div></div>
+<div id="regra41" class="clip regra" data-start="434.9" data-duration="8.50" style=""><div class="regrab"><span>FOCO EM UMA COISA</span><span class="regraeq">=</span><span>O RESTO DEIXA DE EXISTIR</span></div></div>
+<div id="jog42" class="clip jog" data-start="445" data-duration="11.00" style="right:80px;top:180px"><div class="cntb">PARTIDAS: <span id="pt">1</span></div></div>
+<div id="f643" class="clip f6" data-start="519.3" data-duration="1.20" style=""><span>f6</span></div>
+<div id="boss44" class="clip boss" data-start="544.2" data-duration="4.30" style="right:80px;top:170px"><div class="bossb"><div class="bossh">⚔ CHEFÃO</div><div class="bossn">ADVERSÁRIO</div><div class="bossl">19 ANOS</div><div class="bossl">INVICTO EM FINAIS</div></div></div>
+<div id="jog45" class="clip jog" data-start="575.1" data-duration="3.70" style="left:80px;top:180px"><div class="cntb">♟ <span id="j41">35</span> JOGADAS</div></div>
+<div id="camp46" class="clip camp" data-start="580.3" data-duration="4.20" style=""><span>CAMPEÃO ESTADUAL</span></div>
+<div id="frase47" class="clip frase" data-start="672.35" data-duration="2.15" style=""><span>O MELHOR DIA DA MINHA VIDA</span></div>
+<div id="frase248" class="clip frase2" data-start="707.3" data-duration="3.20" style=""><span>FOCO É ESCOLHER ONDE COLOCAR SUA VIDA</span></div>
+<div id="perg49" class="clip perg" data-start="737.4" data-duration="2.70" style=""><div class="pergb"><div class="pergq">No que você focaria 100% hoje?</div><div class="pergi">💬</div></div></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.set({},{},747);
+tl.fromTo("#el0_b",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.45,ease:"back.out(2.2)"},31.5);tl.to("#el0_b",{scale:1.04,duration:.5,repeat:3,yoyo:true,ease:"sine.inOut"},31.95);
+tl.fromTo("#el0_c",{opacity:0,x:260,y:200},{opacity:1,x:0,y:0,duration:.7,ease:"power2.out"},32.800000000000004);tl.to("#el0_c",{scale:.8,duration:.08,yoyo:true,repeat:1},33.6);tl.to("#el0_c",{opacity:0,duration:.3},34.2);
+tl.to("#el0_m",{attr:{fill:"#3EA6FF"},duration:.1},33.6);tl.fromTo("#el0_b",{scale:.86},{scale:1.12,duration:.25,ease:"back.out(3)"},33.6);tl.to("#el0_b",{scale:1,duration:.3},33.85);tl.set("#el0_t",{textContent:"VALEU!"},33.6);
+tl.fromTo("#el0 .lkr i",{scaleY:0,opacity:1},{scaleY:1,opacity:0,duration:.6,ease:"power2.out"},33.6);tl.to("#el0_b",{opacity:0,scale:.7,duration:.3},34.1);
+tl.fromTo("#el1_b",{opacity:0,y:-30},{opacity:1,y:0,duration:.4,ease:"back.out(2)"},740.2);tl.to("#el1_b",{opacity:0,y:-20,duration:.3},746.5);
+tl.fromTo("#el1_c",{opacity:0,x:240,y:160},{opacity:1,x:0,y:0,duration:.55,ease:"power2.out"},741.65);tl.to("#el1_c",{scale:.8,duration:.08,yoyo:true,repeat:1},742.25);tl.set("#el1_x",{textContent:"INSCRITO ✓"},742.25);tl.to("#el1_x",{backgroundColor:"#5A5F6A",duration:.15},742.25);tl.to("#el1_c",{x:255,y:-5,duration:.4,ease:"power2.inOut"},742.75);tl.to("#el1_c",{scale:.8,duration:.08,yoyo:true,repeat:1},743.2);tl.to("#el1_c",{opacity:0,duration:.3},743.7);
+tl.fromTo("#el1_s",{rotation:0,transformOrigin:"50% 10%"},{rotation:22,duration:.09,repeat:9,yoyo:true,ease:"sine.inOut"},743.2);tl.to("#el1_s",{rotation:0,duration:.1},744.1);
+tl.fromTo("#dia0 .diab",{opacity:0,rotationX:-90,transformOrigin:"50% 0%"},{opacity:1,rotationX:0,duration:.4,ease:"back.out(2)"},35.96);tl.fromTo("#dia0 .diar",{rotation:-90},{rotation:0,duration:.5,ease:"back.out(3)"},35.96);
+tl.to("#dia0 .diab",{opacity:0,duration:0.3},39.86);
+tl.fromTo("#dia1 .diab",{opacity:0,rotationX:-90,transformOrigin:"50% 0%"},{opacity:1,rotationX:0,duration:.4,ease:"back.out(2)"},128.96);tl.fromTo("#dia1 .diar",{rotation:-90},{rotation:0,duration:.5,ease:"back.out(3)"},128.96);
+tl.to("#dia1 .diab",{opacity:0,duration:0.3},132.86);
+tl.fromTo("#dia2 .diab",{opacity:0,rotationX:-90,transformOrigin:"50% 0%"},{opacity:1,rotationX:0,duration:.4,ease:"back.out(2)"},234.68);tl.fromTo("#dia2 .diar",{rotation:-90},{rotation:0,duration:.5,ease:"back.out(3)"},234.68);
+tl.to("#dia2 .diab",{opacity:0,duration:0.3},238.58);
+tl.fromTo("#dia3 .diab",{opacity:0,rotationX:-90,transformOrigin:"50% 0%"},{opacity:1,rotationX:0,duration:.4,ease:"back.out(2)"},318.38);tl.fromTo("#dia3 .diar",{rotation:-90},{rotation:0,duration:.5,ease:"back.out(3)"},318.38);
+tl.to("#dia3 .diab",{opacity:0,duration:0.3},322.28);
+tl.fromTo("#dia4 .diab",{opacity:0,rotationX:-90,transformOrigin:"50% 0%"},{opacity:1,rotationX:0,duration:.4,ease:"back.out(2)"},367.28);tl.fromTo("#dia4 .diar",{rotation:-90},{rotation:0,duration:.5,ease:"back.out(3)"},367.28);
+tl.to("#dia4 .diab",{opacity:0,duration:0.3},371.18);
+tl.fromTo("#dia5 .diab",{opacity:0,rotationX:-90,transformOrigin:"50% 0%"},{opacity:1,rotationX:0,duration:.4,ease:"back.out(2)"},443.52);tl.fromTo("#dia5 .diar",{rotation:-90},{rotation:0,duration:.5,ease:"back.out(3)"},443.52);
+tl.to("#dia5 .diab",{opacity:0,duration:0.3},447.42);
+tl.fromTo("#dia6 .diab",{opacity:0,rotationX:-90,transformOrigin:"50% 0%"},{opacity:1,rotationX:0,duration:.4,ease:"back.out(2)"},492.32);tl.fromTo("#dia6 .diar",{rotation:-90},{rotation:0,duration:.5,ease:"back.out(3)"},492.32);
+tl.to("#dia6 .diab",{opacity:0,duration:0.3},496.22);
+tl.fromTo("#dia7 .diab",{opacity:0,rotationX:-90,transformOrigin:"50% 0%"},{opacity:1,rotationX:0,duration:.4,ease:"back.out(2)"},530.8);tl.fromTo("#dia7 .diar",{rotation:-90},{rotation:0,duration:.5,ease:"back.out(3)"},530.8);
+tl.to("#dia7 .diab",{opacity:0,duration:0.3},534.70);
+tl.fromTo("#big8 .bigt",{scale:2.4,opacity:0},{scale:1,opacity:1,duration:.22,ease:"power4.in"},5.2);tl.to("#big8 .bigt",{keyframes:[{x:-14,duration:.04},{x:12,duration:.04},{x:-6,duration:.04},{x:0,duration:.04}]},5.42);
+tl.to("#big8 .bigt",{opacity:0,duration:0.3},8.30);
+tl.fromTo("#vib9 .vibb",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},13.9);
+tl.set("#vn9",{textContent:"1"},13.96);tl.fromTo("#vib9 .vibb",{x:-10},{x:0,duration:.25,ease:"elastic.out(3,.2)"},13.96);tl.fromTo("#vn9",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},13.96);
+tl.set("#vn9",{textContent:"3"},14.5);tl.fromTo("#vib9 .vibb",{x:-10},{x:0,duration:.25,ease:"elastic.out(3,.2)"},14.5);tl.fromTo("#vn9",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},14.5);
+tl.set("#vn9",{textContent:"5"},14.9);tl.fromTo("#vib9 .vibb",{x:-10},{x:0,duration:.25,ease:"elastic.out(3,.2)"},14.9);tl.fromTo("#vn9",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},14.9);
+tl.set("#vn9",{textContent:"7"},15.2);tl.fromTo("#vib9 .vibb",{x:-10},{x:0,duration:.25,ease:"elastic.out(3,.2)"},15.2);tl.fromTo("#vn9",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},15.2);
+tl.set("#vn9",{textContent:"10"},15.45);tl.fromTo("#vib9 .vibb",{x:-10},{x:0,duration:.25,ease:"elastic.out(3,.2)"},15.45);tl.fromTo("#vn9",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},15.45);
+tl.set("#vn9",{textContent:"12"},15.66);tl.fromTo("#vib9 .vibb",{x:-10},{x:0,duration:.25,ease:"elastic.out(3,.2)"},15.66);tl.fromTo("#vn9",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},15.66);
+tl.set("#vn9",{textContent:"14"},15.86);tl.fromTo("#vib9 .vibb",{x:-10},{x:0,duration:.25,ease:"elastic.out(3,.2)"},15.86);tl.fromTo("#vn9",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},15.86);
+tl.to("#vib9 .vibb",{opacity:0,duration:0.3},16.20);
+tl.fromTo("#vib10 .vibb",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},562.2);
+tl.set("#vn10",{textContent:"1"},562.3);tl.fromTo("#vib10 .vibb",{x:-10},{x:0,duration:.25,ease:"elastic.out(3,.2)"},562.3);tl.fromTo("#vn10",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},562.3);
+tl.set("#vn10",{textContent:"2"},562.84);tl.fromTo("#vib10 .vibb",{x:-10},{x:0,duration:.25,ease:"elastic.out(3,.2)"},562.84);tl.fromTo("#vn10",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},562.84);
+tl.set("#vn10",{textContent:"5"},563.2);tl.fromTo("#vib10 .vibb",{x:-10},{x:0,duration:.25,ease:"elastic.out(3,.2)"},563.2);tl.fromTo("#vn10",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},563.2);
+tl.set("#vn10",{textContent:"10"},563.65);tl.fromTo("#vib10 .vibb",{x:-10},{x:0,duration:.25,ease:"elastic.out(3,.2)"},563.65);tl.fromTo("#vn10",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},563.65);
+tl.set("#vn10",{textContent:"14"},563.92);tl.fromTo("#vib10 .vibb",{x:-10},{x:0,duration:.25,ease:"elastic.out(3,.2)"},563.92);tl.fromTo("#vn10",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},563.92);
+tl.to("#vib10 .vibb",{opacity:0,duration:0.3},566.60);
+tl.fromTo("#big11 .bigt",{opacity:0,scale:1.4,filter:"blur(12px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.25},19);tl.to("#big11 .bigt",{opacity:.6,duration:.08,repeat:3,yoyo:true},19.4);
+tl.to("#big11 .bigt",{opacity:0,duration:0.3},23.10);
+tl.fromTo("#big12 .bigt",{opacity:0,scale:1.4,filter:"blur(12px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.25},24.2);tl.to("#big12 .bigt",{opacity:.6,duration:.08,repeat:3,yoyo:true},24.599999999999998);
+tl.to("#big12 .bigt",{opacity:0,duration:0.3},27.40);
+tl.fromTo("#big13 .bigt",{opacity:0,scale:1.4,filter:"blur(12px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.25},28.4);tl.to("#big13 .bigt",{opacity:.6,duration:.08,repeat:3,yoyo:true},28.799999999999997);
+tl.to("#big13 .bigt",{opacity:0,duration:0.3},31.00);
+tl.fromTo("#vhs14",{opacity:0},{opacity:1,duration:.1},34.44);tl.fromTo("#vhs14 .vhsl",{backgroundPositionY:"0px"},{backgroundPositionY:"600px",duration:1.5,ease:"none"},34.44);
+tl.to("#vhs14",{opacity:0,duration:0.15},35.81);
+tl.fromTo("#fic15 .ficb",{opacity:0,x:-60},{opacity:1,x:0,duration:.35,ease:"power3.out"},37.3);
+tl.to("#fic15 .ficb",{opacity:0,duration:0.3},38.80);
+tl.fromTo("#fic16 .ficb",{opacity:0,x:60},{opacity:1,x:0,duration:.35,ease:"power3.out"},40);
+tl.to("#fic16 .ficb",{opacity:0,duration:0.3},42.55);
+tl.fromTo("#fic17 .ficb",{opacity:0,x:-60},{opacity:1,x:0,duration:.35,ease:"power3.out"},44.6);
+tl.to("#fic17 .ficb",{opacity:0,duration:0.3},49.30);
+tl.fromTo("#selo18 .selob",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.3,ease:"back.out(3)"},67);
+tl.to("#selo18 .selob",{opacity:0,duration:0.3},71.30);
+tl.fromTo("#info19",{opacity:0},{opacity:1,duration:.35},75);
+tl.set("#it",{textContent:"00:00"},75.30);
+tl.set("#it",{textContent:"00:22"},75.44);
+tl.set("#it",{textContent:"00:44"},75.58);
+tl.set("#it",{textContent:"01:06"},75.72);
+tl.set("#it",{textContent:"01:28"},75.86);
+tl.set("#it",{textContent:"01:50"},76.00);
+tl.set("#it",{textContent:"02:12"},76.14);
+tl.set("#it",{textContent:"02:34"},76.28);
+tl.set("#it",{textContent:"02:56"},76.42);
+tl.set("#it",{textContent:"03:18"},76.56);
+tl.set("#it",{textContent:"03:40"},76.70);
+tl.set("#it",{textContent:"04:02"},76.84);
+tl.set("#it",{textContent:"04:24"},76.98);
+tl.set("#it",{textContent:"04:46"},77.12);
+tl.set("#it",{textContent:"05:08"},77.26);
+tl.set("#it",{textContent:"05:30"},77.40);
+tl.set("#it",{textContent:"05:52"},77.54);
+tl.set("#it",{textContent:"06:14"},77.68);
+tl.set("#it",{textContent:"06:36"},77.82);
+tl.set("#it",{textContent:"06:58"},77.96);
+tl.set("#it",{textContent:"07:20"},78.10);
+tl.set("#it",{textContent:"07:42"},78.24);
+tl.set("#it",{textContent:"08:04"},78.38);
+tl.set("#it",{textContent:"08:26"},78.52);
+tl.set("#it",{textContent:"08:48"},78.66);
+tl.set("#it",{textContent:"09:10"},78.80);
+tl.set("#it",{textContent:"09:32"},78.94);
+tl.set("#it",{textContent:"09:54"},79.08);
+tl.set("#it",{textContent:"10:16"},79.22);
+tl.set("#it",{textContent:"10:38"},79.36);
+tl.set("#it",{textContent:"11:00"},79.50);
+tl.fromTo("#nt0",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.25,ease:"back.out(3)"},75.60);
+tl.fromTo("#nt1",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.25,ease:"back.out(3)"},75.92);
+tl.fromTo("#nt2",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.25,ease:"back.out(3)"},76.24);
+tl.fromTo("#nt3",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.25,ease:"back.out(3)"},76.56);
+tl.fromTo("#nt4",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.25,ease:"back.out(3)"},76.88);
+tl.fromTo("#nt5",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.25,ease:"back.out(3)"},77.20);
+tl.fromTo("#nt6",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.25,ease:"back.out(3)"},77.52);
+tl.fromTo("#nt7",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.25,ease:"back.out(3)"},77.84);
+tl.fromTo("#nt8",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.25,ease:"back.out(3)"},78.16);
+tl.fromTo("#nt9",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.25,ease:"back.out(3)"},78.48);
+tl.fromTo("#ic",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.15},79.6);tl.to("#it",{color:"#FF5A5A",keyframes:[{x:-12,duration:.05},{x:10,duration:.05},{x:0,duration:.05}]},79.6);tl.fromTo(".infol",{opacity:0,y:30},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},79.75);tl.fromTo(".infof",{opacity:0},{opacity:1,duration:.4},80.1);
+tl.to("#info19",{opacity:0,duration:0.35},82.05);
+tl.to("#ce",{attr:{"stroke-dashoffset":0},duration:.5,ease:"power2.out"},101.45);
+tl.to("#circ20",{opacity:0,duration:0.3},103.15);
+tl.fromTo("#pin21 .pinb",{opacity:0,rotation:-12,scale:.4},{opacity:1,rotation:-4,scale:1,duration:.35,ease:"back.out(3)"},101.6);
+tl.to("#pin21 .pinb",{opacity:0,duration:0.3},103.15);
+tl.fromTo("#tres22",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.25,ease:"back.out(3)"},112.6);
+tl.fromTo("#r0",{opacity:0,scaleY:0},{opacity:1,scaleY:1,duration:.12},113.00);
+tl.fromTo("#r1",{opacity:0,scaleY:0},{opacity:1,scaleY:1,duration:.12},113.25);
+tl.fromTo("#r2",{opacity:0,scaleY:0},{opacity:1,scaleY:1,duration:.12},113.50);
+tl.to("#tres22",{opacity:0,duration:0.3},114.00);
+tl.fromTo("#linha23 .linb",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:.35,ease:"power3.in"},128.25);tl.to("#linha23 .linb",{opacity:0,duration:.2},128.76000000000002);
+tl.fromTo("#tmr24 .tmrb",{opacity:0,y:-20},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},142.2);
+tl.set("#tm24",{textContent:"0:00"},142.50);
+tl.set("#tm24",{textContent:"0:05"},142.65);
+tl.set("#tm24",{textContent:"0:10"},142.80);
+tl.set("#tm24",{textContent:"0:15"},142.95);
+tl.set("#tm24",{textContent:"0:20"},143.10);
+tl.set("#tm24",{textContent:"0:25"},143.25);
+tl.set("#tm24",{textContent:"0:30"},143.40);
+tl.set("#tm24",{textContent:"0:35"},143.55);
+tl.set("#tm24",{textContent:"0:40"},143.70);
+tl.set("#tm24",{textContent:"0:45"},143.85);
+tl.set("#tm24",{textContent:"0:50"},144.00);
+tl.set("#tm24",{textContent:"0:55"},144.15);
+tl.set("#tm24",{textContent:"1:00"},144.30);
+tl.set("#tm24",{textContent:"1:05"},144.45);
+tl.set("#tm24",{textContent:"1:10"},144.60);
+tl.set("#tm24",{textContent:"1:15"},144.75);
+tl.set("#tm24",{textContent:"1:20"},144.90);
+tl.set("#tm24",{textContent:"1:25"},145.05);
+tl.set("#tm24",{textContent:"1:30"},145.20);
+tl.set("#tm24",{textContent:"1:35"},145.35);
+tl.set("#tm24",{textContent:"1:40"},145.50);
+tl.set("#tm24",{textContent:"1:45"},145.65);
+tl.set("#tm24",{textContent:"1:50"},145.80);
+tl.set("#tm24",{textContent:"1:55"},145.95);
+tl.set("#tm24",{textContent:"2:00"},146.10);
+tl.fromTo("#tmr24 .tmrb",{scale:1.25},{scale:1,duration:.35,ease:"back.out(3)"},146.15);tl.to("#tm24",{color:"#7DF0A0",duration:.2},146.15);
+tl.to("#tmr24 .tmrb",{opacity:0,duration:0.3},146.70);
+tl.fromTo("#load25 .loadb",{opacity:0,y:-20},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},176.9);
+tl.to("#li",{width:"100%",duration:2.4,ease:"power1.in"},177.1);tl.set("#lt",{textContent:"DOWNLOAD COMPLETO ✓"},179.5);tl.to("#lt",{color:"#7DF0A0",duration:.2},179.5);
+tl.to("#load25 .loadb",{opacity:0,duration:0.3},179.90);
+tl.fromTo("#preco26 .precob",{y:0,rotation:-30},{y:520,rotation:-8,duration:.55,ease:"bounce.out"},208.4);
+tl.to("#preco26 .precob",{opacity:0,duration:0.3},210.60);
+tl.fromTo("#cnt3027 .cntb",{opacity:0,y:-20},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},216.2);
+tl.set("#c30",{textContent:"1/30"},216.40);
+tl.set("#c30",{textContent:"2/30"},216.66);
+tl.set("#c30",{textContent:"3/30"},216.92);
+tl.set("#c30",{textContent:"4/30"},217.18);
+tl.set("#c30",{textContent:"5/30"},217.44);
+tl.set("#c30",{textContent:"6/30"},217.70);
+tl.set("#c30",{textContent:"7/30"},217.96);
+tl.set("#c30",{textContent:"8/30"},218.22);
+tl.set("#c30",{textContent:"9/30"},218.48);
+tl.set("#c30",{textContent:"10/30"},218.74);
+tl.set("#c30",{textContent:"11/30"},219.00);
+tl.set("#c30",{textContent:"12/30"},219.26);
+tl.set("#c30",{textContent:"13/30"},219.52);
+tl.set("#c30",{textContent:"14/30"},219.78);
+tl.set("#c30",{textContent:"15/30"},220.04);
+tl.set("#c30",{textContent:"16/30"},220.30);
+tl.set("#c30",{textContent:"17/30"},220.56);
+tl.set("#c30",{textContent:"18/30"},220.82);
+tl.set("#c30",{textContent:"19/30"},221.08);
+tl.set("#c30",{textContent:"20/30"},221.34);
+tl.set("#c30",{textContent:"21/30"},221.60);
+tl.set("#c30",{textContent:"22/30"},221.86);
+tl.set("#c30",{textContent:"23/30"},222.12);
+tl.set("#c30",{textContent:"24/30"},222.38);
+tl.set("#c30",{textContent:"25/30"},222.64);
+tl.set("#c30",{textContent:"26/30"},222.90);
+tl.set("#c30",{textContent:"27/30"},223.16);
+tl.set("#c30",{textContent:"28/30"},223.42);
+tl.set("#c30",{textContent:"29/30"},223.68);
+tl.set("#c30",{textContent:"30/30 ✓"},223.94);
+tl.to("#c30",{color:"#7DF0A0",duration:.2},223.94);
+tl.to("#cnt3027 .cntb",{opacity:0,duration:0.3},224.60);
+tl.fromTo("#pin28 .pinb",{opacity:0,rotation:-12,scale:.4},{opacity:1,rotation:-4,scale:1,duration:.35,ease:"back.out(3)"},233.5);
+tl.to("#pin28 .pinb",{opacity:0,duration:0.3},234.36);
+tl.fromTo("#views29 .viewsb",{opacity:0,y:-20},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},254.3);
+tl.set("#vw",{textContent:"1 mil"},254.3);tl.fromTo("#vw",{scale:1.3},{scale:1,duration:.25,ease:"back.out(3)"},254.3);
+tl.set("#vw",{textContent:"12 mil"},255.3);tl.fromTo("#vw",{scale:1.3},{scale:1,duration:.25,ease:"back.out(3)"},255.3);
+tl.set("#vw",{textContent:"50 mil"},256);tl.fromTo("#vw",{scale:1.3},{scale:1,duration:.25,ease:"back.out(3)"},256);
+tl.set("#vw",{textContent:"120 mil"},256.8);tl.fromTo("#vw",{scale:1.3},{scale:1,duration:.25,ease:"back.out(3)"},256.8);
+tl.set("#vw",{textContent:"200 mil"},257.3);tl.fromTo("#vw",{scale:1.3},{scale:1,duration:.25,ease:"back.out(3)"},257.3);
+tl.fromTo("#cm0",{x:1900,opacity:1},{x:-500,opacity:1,duration:3.2,ease:"none"},258.30);
+tl.fromTo("#cm1",{x:1900,opacity:1},{x:-500,opacity:1,duration:3.2,ease:"none"},258.75);
+tl.fromTo("#cm2",{x:1900,opacity:1},{x:-500,opacity:1,duration:3.2,ease:"none"},259.20);
+tl.fromTo("#cm3",{x:1900,opacity:1},{x:-500,opacity:1,duration:3.2,ease:"none"},259.65);
+tl.fromTo("#cm4",{x:1900,opacity:1},{x:-500,opacity:1,duration:3.2,ease:"none"},260.10);
+tl.fromTo("#cm5",{x:1900,opacity:1},{x:-500,opacity:1,duration:3.2,ease:"none"},260.55);
+tl.fromTo("#cm6",{x:1900,opacity:1},{x:-500,opacity:1,duration:3.2,ease:"none"},261.00);
+tl.fromTo("#cm7",{x:1900,opacity:1},{x:-500,opacity:1,duration:3.2,ease:"none"},261.45);
+tl.to("#views29",{opacity:0,duration:0.3},262.40);
+tl.fromTo("#cham30 .chamb",{opacity:0,y:-20},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},269.3);
+tl.set("#ch",{textContent:"1"},270.27);tl.fromTo("#ch",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},270.27);
+tl.set("#ch",{textContent:"2"},271.13);tl.fromTo("#ch",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},271.13);
+tl.set("#ch",{textContent:"5"},271.74);tl.fromTo("#ch",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},271.74);
+tl.set("#ch",{textContent:"6"},275.55);tl.fromTo("#ch",{scale:1.6,color:"#FF5A5A"},{scale:1,color:"#FFFFFF",duration:.3},275.55);
+tl.to("#cham30 .chamb",{opacity:0,duration:0.3},278.10);
+tl.fromTo("#mudo31 span",{opacity:0,scale:2.5},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},289);
+tl.to("#mudo31 span",{opacity:0,duration:0.3},290.30);
+tl.fromTo("#selo32 .selob",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.3,ease:"back.out(3)"},295);
+tl.to("#selo32 .selob",{opacity:0,duration:0.3},303.20);
+tl.fromTo("#etq33 .etqb",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:"back.out(3)"},347.4);
+tl.to("#etq33 .etqb",{opacity:0,duration:0.3},348.85);
+tl.fromTo("#etq34 .etqb",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:"back.out(3)"},349.3);
+tl.to("#etq34 .etqb",{opacity:0,duration:0.3},350.55);
+tl.fromTo("#etq35 .etqb",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:"back.out(3)"},350.95);
+tl.to("#etq35 .etqb",{opacity:0,duration:0.3},352.55);
+tl.fromTo("#etq36 .etqb",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.3,ease:"back.out(3)"},353.95);
+tl.to("#etq36 .etqb",{opacity:0,duration:0.3},355.90);
+tl.fromTo("#tmr37 .tmrb",{opacity:0,y:-20},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},361.1);
+tl.set("#tm37",{textContent:"0:00"},361.40);
+tl.set("#tm37",{textContent:"0:50"},361.60);
+tl.set("#tm37",{textContent:"1:40"},361.81);
+tl.set("#tm37",{textContent:"2:30"},362.01);
+tl.set("#tm37",{textContent:"3:20"},362.22);
+tl.set("#tm37",{textContent:"4:10"},362.42);
+tl.set("#tm37",{textContent:"5:00"},362.63);
+tl.set("#tm37",{textContent:"5:50"},362.83);
+tl.set("#tm37",{textContent:"6:40"},363.03);
+tl.set("#tm37",{textContent:"7:30"},363.24);
+tl.set("#tm37",{textContent:"8:20"},363.44);
+tl.set("#tm37",{textContent:"9:10"},363.65);
+tl.set("#tm37",{textContent:"10:00"},363.85);
+tl.set("#tm37",{textContent:"10:50"},364.05);
+tl.set("#tm37",{textContent:"11:40"},364.26);
+tl.set("#tm37",{textContent:"12:30"},364.46);
+tl.set("#tm37",{textContent:"13:20"},364.67);
+tl.set("#tm37",{textContent:"14:10"},364.87);
+tl.set("#tm37",{textContent:"15:00"},365.07);
+tl.set("#tm37",{textContent:"15:50"},365.28);
+tl.set("#tm37",{textContent:"16:40"},365.48);
+tl.set("#tm37",{textContent:"17:30"},365.69);
+tl.set("#tm37",{textContent:"18:20"},365.89);
+tl.set("#tm37",{textContent:"19:10"},366.10);
+tl.set("#tm37",{textContent:"20:00"},366.30);
+tl.fromTo("#tmr37 .tmrb",{scale:1.25},{scale:1,duration:.35,ease:"back.out(3)"},366.35);tl.to("#tm37",{color:"#7DF0A0",duration:.2},366.35);
+tl.to("#tmr37 .tmrb",{opacity:0,duration:0.3},366.90);
+tl.fromTo("#pin38 .pinb",{opacity:0,rotation:-12,scale:.4},{opacity:1,rotation:-4,scale:1,duration:.35,ease:"back.out(3)"},362.8);
+tl.to("#pin38 .pinb",{opacity:0,duration:0.3},366.90);
+tl.fromTo("#boss39 .bossb",{opacity:0,x:120,skewX:-12},{opacity:1,x:0,skewX:0,duration:.4,ease:"power3.out"},383);
+tl.to("#boss39 .bossb",{opacity:0,duration:0.3},388.00);
+tl.fromTo("#jog40 .cntb",{opacity:0,y:-20},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},391.4);
+tl.set("#jg",{textContent:"1"},391.50);
+tl.set("#jg",{textContent:"2"},391.70);
+tl.set("#jg",{textContent:"3"},391.89);
+tl.set("#jg",{textContent:"4"},392.08);
+tl.set("#jg",{textContent:"5"},392.26);
+tl.set("#jg",{textContent:"6"},392.44);
+tl.set("#jg",{textContent:"7"},392.61);
+tl.set("#jg",{textContent:"8"},392.78);
+tl.set("#jg",{textContent:"9"},392.95);
+tl.set("#jg",{textContent:"10"},393.11);
+tl.set("#jg",{textContent:"11"},393.26);
+tl.set("#jg",{textContent:"12"},393.41);
+tl.set("#jg",{textContent:"13"},393.55);
+tl.set("#jg",{textContent:"14"},393.69);
+tl.set("#jg",{textContent:"15"},393.83);
+tl.set("#jg",{textContent:"16"},393.96);
+tl.set("#jg",{textContent:"17"},394.09);
+tl.set("#jg",{textContent:"18"},394.21);
+tl.set("#jg",{textContent:"19"},394.32);
+tl.set("#jg",{textContent:"20"},394.43);
+tl.set("#jg",{textContent:"21"},394.54);
+tl.set("#jg",{textContent:"22"},394.64);
+tl.set("#jg",{textContent:"23"},394.74);
+tl.to("#jg",{color:"#FF5A5A",duration:.2},396);
+tl.to("#jog40 .cntb",{opacity:0,duration:0.3},396.50);
+tl.fromTo("#regra41 .regrab",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.45,ease:"back.out(2)"},434.9);
+tl.to("#regra41 .regrab",{opacity:0,duration:0.3},443.10);
+tl.fromTo("#jog42 .cntb",{opacity:0,y:-20},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},445);
+tl.set("#pt",{textContent:"1"},445.2);tl.fromTo("#pt",{scale:1.4},{scale:1,duration:.25},445.2);
+tl.set("#pt",{textContent:"20"},446.5);tl.fromTo("#pt",{scale:1.4},{scale:1,duration:.25},446.5);
+tl.set("#pt",{textContent:"100"},447.48);tl.fromTo("#pt",{scale:1.4},{scale:1,duration:.25},447.48);
+tl.set("#pt",{textContent:"150"},447.72);tl.fromTo("#pt",{scale:1.4},{scale:1,duration:.25},447.72);
+tl.set("#pt",{textContent:"200"},447.95);tl.fromTo("#pt",{scale:1.4},{scale:1,duration:.25},447.95);
+tl.set("#pt",{textContent:"213"},452);tl.fromTo("#pt",{scale:1.4},{scale:1,duration:.25},452);
+tl.to("#jog42 .cntb",{opacity:0,duration:0.3},455.70);
+tl.fromTo("#f643 span",{opacity:0,scale:2},{opacity:1,scale:1,duration:.2,ease:"back.out(3)"},519.3);
+tl.to("#f643 span",{opacity:0,duration:0.3},520.20);
+tl.fromTo("#boss44 .bossb",{opacity:0,x:120,skewX:-12},{opacity:1,x:0,skewX:0,duration:.4,ease:"power3.out"},544.2);
+tl.to("#boss44 .bossb",{opacity:0,duration:0.3},548.20);
+tl.fromTo("#jog45 .cntb",{opacity:0,y:-20},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},575.1);
+tl.set("#j41",{textContent:"38"},575.2);
+tl.set("#j41",{textContent:"40"},575.6);
+tl.set("#j41",{textContent:"41"},576.05);
+tl.to("#jog45 .cntb",{opacity:0,duration:0.3},578.50);
+tl.fromTo("#camp46 span",{opacity:0,scale:2.2,letterSpacing:"40px"},{opacity:1,scale:1,letterSpacing:"6px",duration:.5,ease:"power4.out"},580.3);
+tl.to("#camp46 span",{opacity:0,duration:0.3},584.20);
+tl.fromTo("#frase47 span",{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:"back.out(2)"},672.35);
+tl.to("#frase47 span",{opacity:0,duration:0.3},674.20);
+tl.fromTo("#frase248 span",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:.9},707.3);
+tl.to("#frase248 span",{opacity:0,duration:0.6},709.90);
+tl.fromTo("#perg49",{opacity:0},{opacity:1,duration:.4},737.4);tl.fromTo("#perg49 .pergi",{scale:1},{scale:1.25,duration:.4,repeat:4,yoyo:true},737.6999999999999);
+tl.to("#perg49",{opacity:0,duration:0.3},739.80);
+window.__timelines["ui"]=tl;
+</script>
+</template>
