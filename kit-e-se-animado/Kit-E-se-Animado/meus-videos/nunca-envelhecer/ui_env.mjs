@@ -107,7 +107,7 @@ export function envUI(W) {
   ficha(T(22, 29), T.fim(23) + .3, '???', ['APARÊNCIA: 17', 'IDADE REAL: ???'], { pisca: true, cor: '#FF5A5A' });
   { const i = impacto(T(25, 10), T.fim(25) + .3, 'ESPELHO?', { size: 120, top: 120 }); J.push(`tl.to("#${i} .impt",{opacity:.25,duration:.18,repeat:9,yoyo:true},${f2(T(25, 10) + .5)});`); }
   ficha(T(27, 4), T(27, 28) + .3, 'ELIAS', ['NASCIDO EM 1921', 'PAROU EM 1938', 'APARÊNCIA: 17', 'IDADE REAL: 110'], { cor: '#9FD8FF' });
-  impacto(T(27, 29), T.fim(27) + .5, '110 ANOS', { size: 180, sub: 'Jeanne Calment — pessoa mais velha com idade comprovada: 122 anos' });
+  impacto(T(27, 29), T(27, 'recorde') - .2, '110 ANOS', { size: 180 });
   { const a = T(30, 17), b = T.fim(30) + .5; const regras = [['REGRA 1', 'NUNCA FIQUE MAIS DE 7 ANOS', T(30, 17)], ['REGRA 2', 'NUNCA SEJA FOTOGRAFADO', T(30, 26)], ['REGRA 3', 'NUNCA AME NINGUÉM', T(30, 32)]];
     const i = clip('reg', a, b, regras.map(([r, t], k) => `<div class="regl" id="rg${n}_${k}"><b>${r}</b> — ${t}</div>`).join(''), 'left:60px;top:170px'); const k0 = n - 1;
     regras.forEach(([, , t], k) => { SFX.push([t, 'tum']); J.push(`tl.fromTo("#rg${k0}_${k}",{opacity:0,x:-60},{opacity:1,x:0,duration:.25,ease:"back.out(2)"},${f2(t)});`); tremida(`#rg${k0}_${k}`, t + .25, 10); });

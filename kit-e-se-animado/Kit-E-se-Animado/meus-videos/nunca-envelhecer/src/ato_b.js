@@ -47,11 +47,11 @@ export const ATO_B = [
       g.pose(bolso(t, 2)); rosto(g, null, t, 'surpreso', { look: [.5, 0] }); cam(cm, [[0, [.9, 1.3, 3.2]], [1, [.9, 1.25, 2.8]]], [.9, 1.0, .9], k); return {}; }; }),
   cena(T(12, 'barba', 2), T(13, 'Foram'), { fov: 34 }, (c) => { const E = estudio(c); const ti = ator(c, TIAGO31, 1.3, .9, -Math.PI / 2 + .4); const g = ator(c, GUI, .5, .9, Math.PI / 2 - .4); const bb = bebe('#F7B8D0'); c.add(bb);
     return (t, k, cm) => { ti.pose(soma(parado(t, 3), { shL: [50, 22], elL: 85 })); rosto(ti, null, t, 'feliz', { look: [-.4, 0] }); naMao(bb, ti, 'L', [.02, -.02, .08], false); bb.rotation.set(0, -Math.PI / 2 + .7, .1); g.pose(bolso(t, 2)); rosto(g, null, t, 'tedio', { look: [.4, 0] });
-      const q = t > T(12, 'filha') - .1; cam(cm, q ? [[0, [1.1, 1.0, 1.7]], [1, [1.15, .95, 1.55]]] : [[0, [.9, 1.2, 2.6]], [1, [.9, 1.15, 2.3]]], q ? [1.35, .82, .95] : [.9, 1.05, .9], k); return {}; }; }),
+      const q = t > T(12, 'filha') - .1; cam(cm, q ? [[0, [1.15, 1.2, 2.75]], [1, [1.2, 1.16, 2.5]]] : [[0, [.9, 1.2, 2.6]], [1, [.9, 1.15, 2.3]]], q ? [1.15, 1.08, .95] : [.9, 1.05, .9], k); return {}; }; }),
   // B7 — Tiago: "Mano, sério, qual é teu creme?": aperta a bochecha do Guilherme.
-  cena(T(14, 'Mano,'), T(15, 'Um'), { fov: 30 }, (c) => { const E = estudio(c); const ti = ator(c, TIAGO31, 1.2, .9, -Math.PI / 2 + .4); const g = ator(c, GUI, .58, .9, Math.PI / 2 - .4);
+  cena(T(14, 'Mano,'), T(15, 'Um'), { fov: 34 }, (c) => { const E = estudio(c); const ti = ator(c, TIAGO31, 1.38, .9, -Math.PI / 2 + .4); const g = ator(c, GUI, .42, .9, Math.PI / 2 - .4);
     return (t, k, cm) => { const a = smooth(clamp(k * 3)); ti.pose(soma(vivoS(t, 3, .5), { shR: [60 + a * 30, 10 - a * 10], elR: 40 + a * 20, lean: 6 })); rosto(ti, 'tiago', t, 'rindo', { look: [-.5, 0] }); g.pose(soma(bolso(t, 2), { headZ: a * 8 })); rosto(g, null, t, 'bravo', { look: [.3, 0] });
-      cam(cm, [[0, [.9, 1.15, 1.9]], [1, [.9, 1.12, 1.7]]], [.9, 1.08, .9], k); return {}; }; }),
+      cam(cm, [[0, [.9, 1.2, 2.75]], [1, [.9, 1.16, 2.5]]], [.9, 1.1, .9], k); return {}; }; }),
   // B8 — "Um exame de sangue depois": agulha entrando no braço (sem exagero).
   cena(T(15, 'Um'), T(15, 'uma'), { fov: 26 }, (c) => { const C = consultorio(c); const g = ator(c, GUI, 0, .75, Math.PI); sentar(g, 0, .85, Math.PI); const m = ator(c, MEDICA, .55, .25, -Math.PI / 2 - .4); const ser = new THREE.Group(); ser.add(cyl(.012, .012, .1, '#E8F0F4', 0, 0, 0, { rot: [0, 0, Math.PI / 2], seg: 8 })); ser.add(cyl(.002, .002, .04, '#C8C8D0', -.07, 0, 0, { rot: [0, 0, Math.PI / 2], seg: 4 })); c.add(ser);
     return (t, k, cm) => { g.pose({ shR: [70, 30], elR: 10, hipL: [80, 0], hipR: [80, 0], knL: 85, knR: 85 }); rosto(g, null, t, 'medo', { look: [.6, -.3] }); m.pose(soma(vivoS(t, 1, .3), { shR: [60, 10], elR: 60, lean: 16 })); rosto(m, null, t, 'neutro', { look: [0, -.5] });
