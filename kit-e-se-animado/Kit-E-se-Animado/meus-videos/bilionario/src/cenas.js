@@ -4,4 +4,5 @@ import { ATO_C } from './bil_c.js';
 import { ATO_D } from './bil_d.js';
 import { ATO_E } from './bil_e.js';
 import { ATO_F } from './bil_f.js';
-export const CENAS = [...ATO_A, ...ATO_B, ...ATO_C, ...ATO_D, ...ATO_E, ...ATO_F];
+import { ATO_G } from './bil_g.js';
+export const CENAS = [...ATO_A, ...ATO_B, ...ATO_C, ...ATO_D, ...ATO_E, ...ATO_F, ...ATO_G];
