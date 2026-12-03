@@ -1,0 +1,17 @@
+{
+ "duracao": 680,
+ "palavrasPorLegenda": 4,
+ "corVoz": {
+  "n": "#FFFFFF",
+  "g": "#9FD8FF",
+  "sm": "#FFE27A",
+  "p": "#C8D0DC",
+  "m": "#F7A8C8",
+  "t": "#A8F0B0",
+  "r": "#FF9A8A",
+  "d": "#C8B4FF",
+  "j": "#FFC48A"
+ },
+ "destaques": [],
+ "elementos": []
+}
