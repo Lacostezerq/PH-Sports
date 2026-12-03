@@ -49,7 +49,7 @@ export const ATO_E = [
     { zoom: .08, fx: { bloom: .4, bloomT: .6, vig: .6 } }),
   // E2 — "a campainha da mansão tocou": a mansão de madrugada, luz azul, sirene chegando, a polícia andando até a porta.
   cena(T(33, 9), T(33, 14), { fov: 42 }, (c) => { const B = batida(c, { semGui: true });
-    return (t, k, cm) => { B.F.sirene(t, smooth(clamp(k * 2))); const u = easeIO(k); B.d.place(.3, lerp(3.2, .5, u), 0, Math.PI); B.d.pose(andar(t, { f: 1.4 })); rosto(B.d, null, t, 'bravo');
+    return (t, k, cm) => { B.F.sirene(t, smooth(clamp(k * 2))); const u = easeIO(k); B.F.portao.position.x = -5 * smooth(clamp(k * 4)); B.d.place(.3, lerp(3.2, .5, u), 0, Math.PI); B.d.pose(andar(t, { f: 1.4 })); rosto(B.d, null, t, 'bravo');
       B.P.forEach((p, i) => { p.place(i ? 1.5 : -.9, lerp(3.9, 1.2, u), 0, Math.PI); p.pose(andar(t + i * .4, { f: 1.4 })); rosto(p, null, t, 'bravo'); });
       cam(cm, [[0, [-4.6, 2.6, 9.4]], [1, [-3.2, 2.1, 7.6]]], [[0, [0, 2.4, -2]], [1, [0, 1.6, -1]]], u); return { exposure: .95, vig: .55 }; }; }),
   // E3 — "e não era entrega": close no botão da campainha, o dedo de luva apertando, sirene refletindo.

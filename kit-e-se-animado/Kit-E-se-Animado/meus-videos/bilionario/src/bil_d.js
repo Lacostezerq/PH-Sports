@@ -35,7 +35,7 @@ export const ATO_D = [
     return (t, k, cm) => { g.pose(soma(vivo(t, 1, .5), { shR: [40, 20], elR: 90 })); rosto(g, null, t, 'surpreso', { look: [Math.sin(t * 2) * .5, 0] }); animaImprensa(R, t);
       cam(cm, [[0, [-.4, 1.6, 5.4]], [1, [-.2, 1.5, 4.6]]], [0, 1.25, 1.8], easeIO(k)); return { flash: flashes(t) * .5 }; }; }),
   // D2 — "entrevista": close, os microfones entrando no quadro.
-  cena(T(22, 3), T(22, 5), { fov: 34 }, (c) => { const E = entradaMercado(c); const g = ator(c, GUI_FAMA, 0, 1.8, 0); const R = imprensa(c, 0, 1.8, 4, .95, [-1.3, 1.3, -1.8, 1.8]);
+  cena(T(22, 3), T(22, 5), { fov: 34 }, (c) => { const E = entradaMercado(c); const g = ator(c, GUI_FAMA, 0, 1.8, 0); const R = imprensa(c, 0, 1.8, 4, 1.15, [-1.15, 1.15, -1.9, 1.9]);
     return (t, k, cm) => { g.pose(soma(vivo(t, 1, .5), { shR: [40, 20], elR: 90 })); rosto(g, null, t, 'feliz', { look: [.3, 0], mouth: { open: .3 } }); animaImprensa(R, t);
       camK(cm, g, k, { d: [2.3, 2.0], a: [-12, 6], y: [0, 0] }); return { flash: flashes(t, 4) * .4 }; }; }),
   // D3 — "programa de TV": no sofá do programa da tarde, plateia batendo palma.
@@ -87,7 +87,7 @@ export const ATO_D = [
   cena(T(24, 32), T(25, 0), { fov: 34 }, (c) => { const S = velo(c); return (t, k, cm) => { S.anima(t); const in_ = smooth(clamp(k * 1.6)); S.r.place(lerp(-.45, -.3, in_), -1.6, 0, Math.PI / 2 - .4); S.r.pose(soma(vivo(t, 5, .3), { lean: 9 * in_, headZ: -8 * in_ })); rosto(S.r, null, t, 'bravo', { look: [.5, 0] }); S.g.pose(vivo(t, 1, .3)); rosto(S.g, null, t, 'preocupado', { look: [-.4, 0] });
     cam2(cm, S.r, S.g, k, { d: [2.6, 2.3], a: [180, 170], y: [0, 0] }); return { ...CINZA, vig: .7 }; }; }),
   // D17 — Ricardo: "Eu não sei o que você fez com o meu pai, moleque..." (close no escuro, sussurrando).
-  cena(T(25, 0), T(25, 12), { fov: 32 }, (c) => { const S = velo(c); return (t, k, cm) => { S.anima(t); S.r.place(-.18, -1.6, 0, Math.PI / 2 - .4); fala(S.r, 'r', t, 'bravo', soma(vivoS(t, 5, .2), { lean: 14, headZ: -10, look: [.5, 0] })); S.g.pose(vivo(t, 1, .3)); rosto(S.g, null, t, 'medo', { look: [-.4, 0] });
+  cena(T(25, 0), T(25, 12), { fov: 32 }, (c) => { const S = velo(c); return (t, k, cm) => { S.anima(t); S.r.place(-.42, -1.6, 0, Math.PI / 2 - .4); fala(S.r, 'r', t, 'bravo', soma(vivoS(t, 5, .2), { lean: 8, headZ: -10, look: [.5, 0] })); S.g.pose(vivo(t, 1, .3)); rosto(S.g, null, t, 'medo', { look: [-.4, 0] });
     camK(cm, S.r, k, { d: [2.1, 1.85], a: [-40, -30], y: [0, 0] }); return { ...CINZA, vig: .85, exposure: .85 }; }; }),
   // D18 — "...mas eu vou descobrir": ele se afasta, o Guilherme fica no primeiro plano.
   cena(T(25, 12), T(26, 0), { fov: 36 }, (c) => { const S = velo(c); return (t, k, cm) => { S.anima(t); const z = lerp(-1.6, 1.4, easeIO(clamp(k * 1.2))); S.r.place(-.1, z, 0, Math.PI * 0 + .05); S.r.pose(k > .05 ? andar(t, { f: 1.2 }) : vivo(t, 5, .3)); fala(S.r, 'r', t, 'bravo', k > .05 ? andar(t, { f: 1.2 }) : {}); S.g.pose(vivo(t, 1, .3)); rosto(S.g, null, t, 'medo', { look: [-.2, 0] });

@@ -88,7 +88,7 @@ export const ATO_G = [
       cam(cm, [[0, [.6, .9, 1.6]], [1, [.45, .85, 1.2]]], [0, .7, -1.1], easeIO(k)); return { ...GR }; }; }),
   // G15 — "todo mundo que chegava perto de mim queria alguma coisa": várias mãos estendidas na direção do Armando.
   cena(T(59, 44), T(60, 0), { fov: 40 }, (c) => { const E = escritorioAdv(c); const a = ator(c, ARMANDO98, 0, .6, Math.PI); const P = [0, 1, 2, 3, 4, 5].map((i) => { const ang = -1.2 + i * .48; return { p: ator(c, pessoa(50 + i), Math.sin(ang) * 1.6, .6 + Math.cos(ang) * 1.6 - .2, ang + Math.PI), ang }; });
-    return (t, k, cm) => { a.pose(soma(vivo(t, 2, .3), { shR: [20, 20], elR: 60, shL: [20, 20], elL: 60 })); rosto(a, null, t, 'triste', { look: [0, -.2] }); const d = lerp(1.7, 1.05, easeIO(k));
+    return (t, k, cm) => { a.pose(soma(vivo(t, 2, .3), { shR: [20, 20], elR: 60, shL: [20, 20], elL: 60 })); rosto(a, null, t, 'triste', { look: [0, -.2] }); const d = lerp(1.8, 1.35, easeIO(k));
       P.forEach(({ p, ang }, i) => { p.place(Math.sin(ang) * d, .6 + Math.cos(ang) * d, 0, ang + Math.PI); p.pose(soma(vivo(t, 20 + i, .3), { shR: [88 + Math.sin(t * 3 + i) * 6, -4], elR: 6, shL: [i % 2 ? 80 : 20, 0], elL: i % 2 ? 6 : 30, lean: 10 })); rosto(p, null, t, i % 3 ? 'feliz' : 'rindo'); });
       cam(cm, [[0, [-1.1, 2.9, -1.6]], [1, [1.1, 2.7, -1.7]]], [0, 1.0, .5], easeIO(k)); return { ...GR }; }; }),
 

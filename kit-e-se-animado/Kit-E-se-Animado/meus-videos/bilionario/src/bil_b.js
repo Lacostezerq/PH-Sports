@@ -27,7 +27,7 @@ export const ATO_B = [
       E.porta(.5 + .5 * Math.sin(t * 2)); cam(cm, [[0, [2.5, 1.4, 11]], [1, [1.5, 3.2, 9.5]]], [[0, [0, 1.6, 0]], [1, [0, 3.9, -.2]]], easeIO(k)); return { sat: 1.1 }; }; }),
   // B3 — "mora com a mãe, a Dona Cláudia, que é diarista": a mãe entra em casa com a bolsa e o pano no ombro.
   cena(T(5, 12), T(5, 22), { fov: 40 }, (c) => { const H = casaAntiga(c); const m = ator(c, MAE, -3.6, 1.3, Math.PI / 2); const g = ator(c, GUI, .6, 1.25, -Math.PI / 2);
-    return (t, k, cm) => { const a = T(5, 12); const kp = rp(t, a, .5); H.abrePorta(kp); const kw = clamp((t - a - .4) / 2.0); m.place(lerp(-3.6, -2.1, easeOut(kw)), 1.3, 0, Math.PI / 2);
+    return (t, k, cm) => { const a = T(5, 12); const kp = rp(t, a, .5); H.abrePorta(kp); const kw = clamp((t - a - .4) / 2.0); m.place(lerp(-3.6, -2.5, easeOut(kw)), 1.3, 0, Math.PI / 2);
       m.pose(kw > 0 && kw < 1 ? soma(andar(t, { f: 1.7 }), { shL: [-5, 14], elL: 70 }) : soma(vivo(t, 3, .5), { shL: [-5, 14], elL: 70 })); rosto(m, null, t, 'feliz', { look: [.5, 0] });
       g.pose(soma(vivo(t, 1, .5), G.aceno.shR ? { shR: [120 + Math.sin(t * 7) * 15, 30], elR: 40 } : {})); rosto(g, null, t, 'feliz', { look: [-.5, 0] }); H.goteira(t);
       cam(cm, [[0, [-1.2, 1.5, 4.2]], [1, [-1.4, 1.45, 3.7]]], [[0, [-2.2, 1.1, 1]], [1, [-1.8, 1.1, 1]]], easeIO(k)); return {}; }; }),
