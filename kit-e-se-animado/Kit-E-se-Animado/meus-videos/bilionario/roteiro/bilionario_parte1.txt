@@ -1,0 +1,440 @@
+E SE VOCÊ FICASSE BILIONÁRIO? — ROTEIRO VISUAL COMPLETO
+PARTE 1 de 2 (Guia geral + Abertura até a busca da polícia)
+
+==================================================
+GUIA GERAL
+==================================================
+
+PERSONAGENS (visual fixo)
+- GUILHERME: 19 anos. Início: colete verde de repositor com crachá "GUILHERME — REPOSIÇÃO", camiseta branca, calça preta, tênis gasto. Fase rico: roupa de marca, corrente, relógio dourado enorme. Final: volta pro colete.
+- DONA CLÁUDIA (mãe): 45 anos, cabelo preso com elástico, camiseta larga e chinelo, sempre com um pano de prato no ombro.
+- SEU MANÉ / ARMANDO VITORINO: 80 anos. Disfarce: jaqueta jeans surrada, boné desbotado, barba branca curta, sacolinha de plástico na mão. Na foto da revista de 1998: terno, sem boné, mesmo rosto mais novo. Marca: uma pinta embaixo do olho esquerdo (aparece nos dois visuais, é a pista).
+- TIAGO: 20 anos, colega repositor da seção de bebidas, boné virado, sempre comendo alguma coisa.
+- DR. PAULO (advogado): terno cinza impecável, pasta de couro, óculos finos.
+- RICARDO VITORINO: 45 anos, terno preto caro, cabelo grisalho nas laterais, cara fechada. Usa o mesmo relógio do pai.
+- DELEGADA: 50 anos, colete da polícia por cima da camisa, cabelo curto, firme.
+- SEU JORGE (gerente): 60 anos, camisa social com bolso cheio de caneta, bigode, óculos na ponta do nariz.
+
+OBJETOS QUE SE REPETEM (são as pistas e os símbolos)
+- A BANANA: sempre a "menos preta". Aparece em todos os atos.
+- O ENVELOPE: cera vermelha com a letra "A", escrito "SÓ ABRA DAQUI A UM ANO".
+- A GOTEIRA: em cima da TV da casa antiga. Marca o "antes" e o "fundo do poço".
+- O CORREDOR 7: placa verde pendurada "7 — ENLATADOS / MOLHOS".
+- O RELÓGIO CARO: em cima do envelope na gaveta (o dinheiro abafando o que importa).
+
+TRILHAS
+- T1 Mistério: piano grave e sino de caixa registradora distante, lento. Envelope, segredos.
+- T2 Cotidiano: violão leve e assobio. Mercado, casa antiga.
+- T3 Riqueza: trap/hip-hop brilhante com moedas e caixa registradora no ritmo. Montagem de gastos.
+- T4 Tensão: drone grave com pulsação, cordas em staccato. Ricardo, polícia, investigação.
+- T5 Emoção: piano e cordas, crescendo. Câmeras, carta, final.
+- Regra: a trilha sempre fica abaixo da voz. Corta seco nas viradas.
+
+EFEITOS FIXOS
+- CONTADOR DE DINHEIRO: número verde digital no canto, rolando como bomba de gasolina. Som: "trrrrr" de contador + "plim".
+- FICHA DE PERSONAGEM: ficha estilo crachá/documento surgindo do lado. Som: "tic tic tic".
+- CARD DE TEMPO: "SEMANA 1", "MÊS 8", "1 ANO DEPOIS" carimbado no centro, depois vai pro canto. Som: clique de carimbo.
+- LUPA VERMELHA: círculo desenhado à mão no detalhe importante. Som: risco de caneta.
+- GRAVAÇÃO DE CÂMERA: imagens do mercado em estilo câmera de segurança: preto e branco levemente esverdeado, data e hora no canto, granulado, linhas horizontais. Som: chiado baixo.
+- TEXTO IMPACTO: frases grandes, brancas com contorno preto, entrando com tremida. Som: "tum" grave.
+- VERDE x CINZA: quando o dinheiro domina a cena, as cores ficam saturadas e douradas. Quando ele perde tudo, tudo fica dessaturado e frio.
+
+REGRA DE RETENÇÃO: nenhuma imagem parada mais de 3 segundos. A cada 30–40 segundos, uma quebra: texto impacto, corte seco, freeze, zoom rápido ou silêncio.
+
+==================================================
+ABERTURA
+==================================================
+
+NARRADOR: [intenso] E se você ficasse bilionário? O Guilherme ficou numa terça-feira, às dez e quinze da manhã, ajoelhado no corredor sete de um supermercado, arrumando lata de milho, quando um homem de terno entrou, parou do lado dele e falou o nome dele inteiro, [pausa curta] o dono da rede de mercados onde ele trabalhava, um homem que ele nunca tinha visto na vida, tinha morrido e deixado tudo pra ele
+
+VISUAL:
+- Abre com close em uma lata de milho sendo encaixada na prateleira, perfeitamente alinhada.
+- Câmera sobe: placa verde "7 — ENLATADOS / MOLHOS". Relógio digital do mercado: "TER 10:15".
+- Guilherme ajoelhado, de colete, cantarolando.
+- Em "um homem de terno entrou": sapato social preto brilhante entrando no quadro em câmera lenta, batendo no piso.
+- A sombra do homem cobre o Guilherme. Ele olha pra cima.
+- Em "falou o nome dele inteiro": o crachá do Guilherme em close, LUPA VERMELHA no nome.
+- Em "tinha morrido e deixado tudo pra ele": a lata de milho escorrega da mão do Guilherme em câmera lenta e cai rolando pelo corredor. Freeze na lata no ar.
+SOM: T2 baixa no começo → corta seco no sapato. Passos ecoando. "Tum" grave no freeze.
+TELA: "TER — 10:15" no relógio. TEXTO IMPACTO no freeze: "DEIXOU TUDO PRA ELE".
+PRENDER: começa no momento da virada.
+
+---
+
+DR. PAULO: [formal, sério] Guilherme, o senhor Armando Vitorino deixou pro senhor quatro bilhões e trezentos milhões de reais, e isso aqui
+
+VISUAL:
+- Dr. Paulo abre a pasta de couro devagar. FICHA: "DR. PAULO — ADVOGADO DA FAMÍLIA VITORINO".
+- Em "quatro bilhões e trezentos milhões": CONTADOR DE DINHEIRO dispara do zero até R$ 4.300.000.000,00, rolando rápido, e trava.
+- Guilherme de boca aberta, ainda ajoelhado.
+- Em "e isso aqui": a mão do advogado tira algo da pasta.
+SOM: "trrrrr" do contador + "PLIM" no fim.
+TELA: "R$ 4.300.000.000,00" gigante.
+
+---
+
+NARRADOR: [misterioso] E entregou um envelope lacrado com cera vermelha, e escrito na frente, com letra de caneta tinteiro, só abra daqui a um ano
+
+VISUAL:
+- Close extremo no envelope: papel amarelado, cera vermelha com um "A" carimbado.
+- A escrita aparece sendo desenhada traço por traço: "SÓ ABRA DAQUI A UM ANO".
+- A mão do Guilherme pega o envelope tremendo.
+SOM: T1 entra. Caneta tinteiro riscando papel.
+TELA: LUPA VERMELHA no lacre.
+PRENDER: o primeiro mistério do vídeo.
+
+---
+
+NARRADOR: [sério] Nesse ano, o Guilherme vai virar o homem mais famoso do país, vai ser acusado de um crime, vai perder quase tudo, e só no último dia vai descobrir por que um bilionário escolheu justamente ele
+
+VISUAL: quatro flashes rápidos, um por promessa:
+- "Mais famoso do país": capa de revista com o rosto dele, flashes de fotógrafos.
+- "Acusado de um crime": algemas balançando na mão de alguém, luz de sirene azul e vermelha.
+- "Perder quase tudo": a goteira pingando em cima de uma TV velha.
+- "Por que escolheu justamente ele": o envelope com o lacre começando a rachar, corte antes de abrir.
+SOM: "whoosh" + impacto em cada flash. Sirene curta no segundo.
+TELA: "FAMOSO" → "ACUSADO" → "FALIDO" → "POR QUÊ?", cada um batendo com tremida.
+PRENDER: o público já sabe o que vem, mas não sabe como. Quer ver.
+
+---
+
+NARRADOR: [calmo] Mas pra entender isso, a gente precisa voltar uma semana
+
+VISUAL: rebobinada rápida: a lata volta pra mão dele, o advogado sai de ré, o relógio digital gira pra trás. CARD DE TEMPO: "UMA SEMANA ANTES".
+SOM: fita rebobinando. T1 corta.
+
+==================================================
+A VIDA ANTES
+==================================================
+
+NARRADOR: [calmo] Esse é o Guilherme, dezenove anos, repositor do Supermercado Vitória, salário mínimo, mora com a mãe, a Dona Cláudia, que é diarista, numa casa de dois cômodos com uma goteira em cima da televisão
+
+VISUAL:
+- FICHA: "GUILHERME — 19 ANOS — REPOSITOR — SALÁRIO: MÍNIMO".
+- Fachada do mercado com letreiro "SUPERMERCADO VITÓRIA".
+- Corte pra casa: cozinha e sala juntas, sofá com capa, a TV velha com um baldinho em cima recebendo a goteira.
+- Dona Cláudia chegando com bolsa no ombro e pano de prato. FICHA: "DONA CLÁUDIA — MÃE — DIARISTA".
+- Close na gota caindo no balde.
+SOM: T2. "Ploc" da goteira (esse som vai voltar).
+TELA: seta pra goteira: "ELA VAI VOLTAR".
+
+---
+
+NARRADOR: [cômico] A vida dele era o corredor sete, enlatados, molho de tomate e milho, ele sabia de cabeça a validade de cada lata, e o único momento que ele gostava da semana era quarta de manhã
+
+VISUAL:
+- Guilherme passando a mão nas latas, e etiquetas de validade aparecem flutuando acima de cada uma como num jogo.
+- Ele pega uma lata, olha, devolve rápido: "VENCE AMANHÃ" piscando.
+- Em "quarta de manhã": um calendário na parede do estoque, a quarta circulada com caneta.
+SOM: "bip" de leitor de código de barras a cada lata.
+TELA: "QUARTA-FEIRA" circulado.
+
+---
+
+NARRADOR: [suave] Toda quarta aparecia o Seu Mané, um velhinho de jaqueta jeans surrada e boné desbotado, que comprava sempre a mesma coisa, uma banana, e ficava dez minutos encostado na prateleira falando de futebol, reclamando do preço do café e perguntando da mãe do Guilherme
+
+VISUAL:
+- A porta automática do mercado abre. Entra o Seu Mané devagar, jaqueta jeans, boné, sacolinha de plástico.
+- FICHA: "SEU MANÉ — CLIENTE — TODA QUARTA".
+- Ele vai direto pra seção de frutas e pega uma banana.
+- Encostado na prateleira do corredor 7, gesticulando enquanto fala.
+- Em "falando de futebol": balãozinho com uma bola desenhada. "Preço do café": balão com um pacote de café e "R$ ???". "Mãe do Guilherme": balão com um coração.
+- Micro detalhe (sem destacar): a pinta embaixo do olho esquerdo dele aparece por meio segundo num close.
+SOM: T2 calorosa. Porta automática "shhhh".
+PRENDER: plantar o Seu Mané sem parecer importante demais.
+
+---
+
+SEU MANÉ: [rindo] E aí, menino, separou a melhor banana pra mim?
+
+VISUAL: Seu Mané com o boné meio torto, sorrindo, mostrando a sacolinha vazia.
+
+---
+
+GUILHERME: [rindo] Separei, Seu Mané, a menos preta do mercado
+
+VISUAL: Guilherme tira do bolso do colete uma banana amarelinha perfeita, entrega como se fosse um troféu. Brilhinho na banana.
+SOM: "ting" na banana (esse som vira o som da banana em todo o vídeo).
+
+---
+
+NARRADOR: [suave] Ninguém mais no mercado conversava com o Seu Mané, os caixas achavam que era um velho que não tinha o que fazer, mas o Guilherme sempre parava a reposição pra ouvir, [pausa curta] e fazia três semanas que o Seu Mané não aparecia
+
+VISUAL:
+- Caixas olhando o Seu Mané de longe e cochichando, um revira os olhos.
+- Guilherme encostado na prateleira ouvindo, a caixa de latas esquecida no chão.
+- Em "três semanas": calendário do estoque com três quartas-feiras seguidas circuladas e um X em cada.
+- O corredor 7 vazio, a banana separada no bolso do colete ficando preta.
+SOM: T2 vai baixando. Na última frase sobra só o zumbido do freezer.
+TELA: "3 SEMANAS SEM APARECER" pequeno, embaixo.
+PRENDER: pista do twist. Quem presta atenção começa a desconfiar.
+
+==================================================
+O NÚMERO
+==================================================
+
+NARRADOR: [intenso] E aí veio aquela terça, o advogado, o envelope, e um número que o Guilherme precisou pedir pra repetir três vezes
+
+VISUAL: volta rápida da cena do corredor (sapato, envelope). Em "três vezes": o rosto do Guilherme em três cortes seguidos, cada um mais chocado.
+SOM: T1 volta com o sino.
+
+---
+
+GUILHERME: [em choque, rindo nervoso] Quatro bilhões? Com b?
+
+VISUAL: Guilherme fazendo um "B" com os dedos no ar.
+TELA: um "B" gigante aparece entre os dois.
+
+---
+
+DR. PAULO: [sério] Com b, senhor
+
+VISUAL: Dr. Paulo ajeitando os óculos, zero emoção.
+SOM: "dun" cômico seco.
+
+---
+
+NARRADOR: [explicando] Pra você ter noção do tamanho disso, se o Guilherme gastasse um milhão de reais por dia, todo dia, sem parar, ele ia demorar quase onze anos pra acabar com o dinheiro, e isso sem contar o que ele ia ganhar de juros no caminho
+
+VISUAL:
+- Infográfico limpo: uma pilha de dinheiro gigante e todo dia sai um bloco de "1 MILHÃO".
+- Calendário girando com os anos: 2027, 2028... 2037.
+- A pilha mal diminui.
+- Em "juros": a pilha cresce de novo sozinha, com setinhas verdes subindo.
+SOM: "trrrr" do contador a cada dia. Moedinhas.
+TELA: "R$ 1 MILHÃO POR DIA = QUASE 11 ANOS". Contador de dias: "1... 4.000 DIAS".
+PRENDER: dá escala real ao número.
+
+---
+
+NARRADOR: [explicando] E ele entrou num clube que no país inteiro tinha só duzentos e cinquenta e cinco pessoas, a lista de bilionários do Brasil
+
+VISUAL:
+- Mapa do Brasil com 255 bonequinhos dourados se acendendo.
+- Um bonequinho novo, de colete verde, entra correndo e se encaixa na fila.
+SOM: "plim" a cada bloco que acende. "Ding" no bonequinho de colete.
+TELA: "255 BILIONÁRIOS NO BRASIL". Legenda pequena: "Fonte: Forbes Brasil 2026".
+
+==================================================
+A NOTÍCIA EM CASA
+==================================================
+
+NARRADOR: [cômico, ritmo rápido] O Guilherme saiu do mercado ainda de colete de repositor, pegou o ônibus pra casa, porque ainda não tinha caído a ficha, e quando entrou na cozinha, a mãe tava com o balde de pano na mão
+
+VISUAL:
+- Guilherme no ônibus lotado, em pé, de colete, segurando o envelope contra o peito, cara de choque.
+- Placa piscando em cima da cabeça dele: "BILIONÁRIO" — e o passageiro do lado empurrando ele com a mochila.
+- Porta de casa abrindo. A mãe com o balde da goteira na mão.
+SOM: T2 rápida. Freio de ônibus. Porta rangendo.
+TELA: "PATRIMÔNIO: R$ 4,3 BI / MEIO DE TRANSPORTE: ÔNIBUS".
+
+---
+
+GUILHERME: [ofegante] Mãe, senta
+
+VISUAL: Guilherme puxa uma cadeira pra ela.
+
+---
+
+MÃE: [desconfiada] Você foi demitido?
+
+VISUAL: ela cruza os braços com o balde ainda na mão.
+
+---
+
+GUILHERME: [rindo, quase chorando] Mãe, eu sou bilionário
+
+VISUAL: ele estende o documento. Close no rosto dele, rindo e com os olhos cheios.
+SOM: corte seco pro silêncio.
+
+---
+
+NARRADOR: [cômico] A Dona Cláudia riu, depois parou de rir, depois leu o documento, depois sentou no chão da cozinha e ficou meia hora sem falar nada
+
+VISUAL:
+- Quatro cortes seguindo a fala: ela rindo alto; o riso morrendo; os olhos dela correndo pelo documento; ela escorregando até sentar no chão.
+- Relógio de parede time-lapse: 30 minutos.
+- O balde no chão do lado dela e a goteira pingando dentro.
+SOM: "ploc" da goteira marcando o tempo.
+TELA: "30 MIN DEPOIS..." estilo desenho animado.
+
+==================================================
+A VIDA DE BILIONÁRIO
+==================================================
+
+NARRADOR: [animado, crescendo] E aí começou a parte que todo mundo imagina, primeira semana, casa nova pra mãe, com piscina, cinco quartos e nenhuma goteira, segunda semana, o carro que ele tinha de papel de parede no celular desde os doze anos, terceira semana, o Tiago, que repunha a seção de bebidas, ganhou um apartamento de presente e chorou abraçado no porteiro
+
+VISUAL:
+- Cores ficam saturadas e douradas.
+- CARD "SEMANA 1": portão de uma casa enorme abrindo, piscina azul brilhante, a mãe olhando o teto da sala procurando a goteira e não achando.
+- CARD "SEMANA 2": flashback do Guilherme com 12 anos olhando o papel de parede do celular (um carro esportivo) → corte pro carro de verdade na garagem, ele passando a mão no capô.
+- CARD "SEMANA 3": Tiago recebendo a chave numa caixinha, abrindo o apartamento, abraçando o porteiro e chorando.
+- CONTADOR DE DINHEIRO descendo um pouquinho a cada compra, mas quase nada.
+SOM: T3 explode. Caixa registradora no ritmo.
+TELA: "SEMANA 1", "SEMANA 2", "SEMANA 3" carimbados. "GOTEIRAS: 0".
+PRENDER: realização de desejo, o público se projeta.
+
+---
+
+TIAGO: [chorando, rindo] Mano, eu vou ter um banheiro só meu
+
+VISUAL: Tiago abrindo a porta do banheiro do apartamento e abraçando a pia.
+SOM: coro angelical cômico.
+
+---
+
+NARRADOR: [animado] O Guilherme foi em entrevista, programa de TV, capa de revista, o repositor bilionário, todo mundo queria saber quem era o menino que herdou a fortuna do dono do Supermercado Vitória
+
+VISUAL:
+- Montagem: microfones na cara dele, estúdio de TV com plateia, capa de revista com o título.
+- Ele posando de colete verde e óculos escuros.
+- Celular dele: seguidores subindo.
+SOM: T3. Flashes de câmera.
+TELA: capa de revista: "O REPOSITOR BILIONÁRIO". Contador "SEGUIDORES: 500 → 12 MILHÕES".
+
+---
+
+NARRADOR: [mudando o tom] Mas teve uma pessoa que não comemorou
+
+VISUAL: tudo congela no meio da montagem. As cores dessaturam de uma vez.
+SOM: T3 corta seco. Silêncio. Um "tum" grave.
+TELA: "MAS..." em TEXTO IMPACTO.
+
+---
+
+NARRADOR: [tenso] O Ricardo Vitorino, filho único do Armando, quarenta e cinco anos, que esperava herdar tudo e recebeu exatamente zero, apareceu no velório de terno preto, olhou o Guilherme de cima a baixo, e falou baixinho, pra ninguém mais ouvir
+
+VISUAL:
+- Velório: salão com flores brancas, caixão fechado ao fundo, gente de preto.
+- Ricardo entrando devagar, câmera baixa. FICHA: "RICARDO VITORINO — 45 ANOS — FILHO ÚNICO — HERANÇA: R$ 0".
+- Em "recebeu exatamente zero": CONTADOR DE DINHEIRO do lado dele mostrando "R$ 0,00" em vermelho.
+- Ele para na frente do Guilherme e olha de cima a baixo (câmera faz o mesmo movimento, dos tênis até o rosto).
+- Close no pulso do Ricardo: um relógio antigo de ouro (o mesmo do pai, vai aparecer na foto da revista).
+SOM: T4 entra. Passos lentos.
+
+---
+
+RICARDO: [frio, baixo] Eu não sei o que você fez com o meu pai, moleque, mas eu vou descobrir
+
+VISUAL: rosto do Ricardo bem perto do ouvido do Guilherme. Meio rosto na sombra.
+SOM: a voz dele com leve eco. "Tum".
+TELA: "EU VOU DESCOBRIR" em vermelho, tremendo.
+PRENDER: o antagonista entra.
+
+---
+
+NARRADOR: [sério] E o Guilherme percebeu que ele também não sabia, porque ele nunca tinha visto o Armando Vitorino, nem em foto, e no velório, o caixão estava fechado
+
+VISUAL:
+- Guilherme olhando pras paredes do velório: nenhum porta-retrato.
+- Câmera vai devagar até o caixão fechado, tampa de madeira escura, flores em cima.
+- LUPA VERMELHA na tampa.
+SOM: T1. Sino distante.
+TELA: "NUNCA VIU O ROSTO DELE".
+PRENDER: reforça o mistério, o público também não viu o Armando.
+
+==================================================
+O DINHEIRO MUDANDO TUDO
+==================================================
+
+NARRADOR: [sério] Os meses foram passando, e o dinheiro foi mudando tudo em volta dele, e não do jeito que ele esperava
+
+VISUAL: CARD DE TEMPO girando: "MÊS 2", "MÊS 3", "MÊS 5". As cores ficam douradas demais, quase exageradas.
+SOM: T3 numa versão lenta e distorcida.
+
+---
+
+NARRADOR: [sério] Gente que nunca tinha falado com ele virou melhor amigo, parente que ele nem sabia que existia apareceu pedindo empréstimo, ele comprou uma mansão com tanto quarto que nunca entrou em metade, e as festas na casa dele viviam cheias de gente que ele não sabia o nome
+
+VISUAL:
+- Montagem:
+  - Pessoas abraçando ele em fila, cada uma com uma etiqueta "AMIGO NOVO".
+  - Um "primo" com papel na mão escrito "EMPRÉSTIMO".
+  - Mansão gigante: Guilherme abrindo uma porta e encontrando um quarto vazio, depois outro e outro.
+  - Festa lotada à beira da piscina, ele no meio e várias pessoas com um "?" em cima da cabeça (ele não sabe quem são).
+SOM: música de festa abafada. Risadas falsas.
+TELA: contadores: "AMIGOS NOVOS: 147", "PARENTES NOVOS: 23", "QUARTOS QUE NUNCA ENTROU: 9".
+
+---
+
+MÃE: [preocupada, encostada na porta] Filho, quem é esse povo todo?
+
+VISUAL: Dona Cláudia na porta da varanda, de chinelo e pano de prato, destoando da festa.
+
+---
+
+GUILHERME: [sem olhar, no celular] Amigos, mãe
+
+VISUAL: ele de óculos escuros à noite, rolando o celular, nem vira o rosto.
+
+---
+
+MÃE: [séria] Amigo de quem?
+
+VISUAL: close nela. A música da festa abafa ao fundo.
+SOM: corte seco no som da festa.
+TELA: "AMIGO DE QUEM?" pequeno, perto dela.
+
+---
+
+NARRADOR: [sério] E sem perceber, ele foi deixando de ser quem era, parou de atender o Tiago, parou de jantar com a mãe, e o envelope lacrado foi parar no fundo de uma gaveta, debaixo de um relógio que custava mais que a casa antiga dele
+
+VISUAL:
+- Celular vibrando com "TIAGO CHAMANDO" e ele recusando.
+- Mesa de jantar enorme: a mãe sozinha numa ponta com dois pratos servidos.
+- Gaveta de madeira escura abrindo: o envelope com cera vermelha no fundo. Uma mão coloca em cima um relógio dourado gigante e fecha a gaveta.
+- Em "mais que a casa antiga": comparação lado a lado, o relógio e a casa da goteira, com setas de preço.
+SOM: T1 volta triste. Gaveta fechando com eco.
+TELA: "CHAMADAS RECUSADAS: 31". Na comparação: "RELÓGIO > CASA ANTIGA".
+PRENDER: o personagem perdendo o rumo. O envelope "esquecido" deixa o público tenso.
+
+==================================================
+A QUEDA
+==================================================
+
+NARRADOR: [tenso, rápido] Até que no oitavo mês, às seis da manhã, a campainha da mansão tocou, e não era entrega
+
+VISUAL:
+- CARD DE TEMPO: "MÊS 8 — 06:00".
+- Mansão de madrugada, luz azulada.
+- Close no botão da campainha sendo apertado por um dedo com luva.
+- Luzes de sirene azul e vermelha refletindo nas janelas.
+SOM: T4. Campainha tocando insistente. Sirene curta.
+TELA: "NÃO ERA ENTREGA".
+
+---
+
+DELEGADA: [firme] Guilherme, a gente tem um mandado de busca, o senhor está sendo investigado pela morte do senhor Armando Vitorino
+
+VISUAL:
+- Porta abrindo: Guilherme de pijama e cabelo bagunçado. A delegada mostrando o papel.
+- FICHA: "DELEGADA — HOMICÍDIOS".
+- Policiais entrando atrás dela.
+SOM: passos de bota. "Tum" em "morte".
+TELA: "INVESTIGADO" em vermelho, carimbado.
+
+---
+
+NARRADOR: [tenso] O Ricardo tinha entrado na justiça com uma acusação pesada, que o Guilherme tinha manipulado um idoso doente, convencido ele a trocar o testamento, e que o Armando tinha morrido só três semanas depois de assinar, [pausa curta] e a polícia achou isso muito estranho
+
+VISUAL:
+- Ricardo num escritório de advocacia, assinando a ação, com um sorriso pequeno.
+- Linha do tempo animada: "TESTAMENTO ASSINADO" → "3 SEMANAS" → "MORTE".
+- Papel do testamento com o nome "GUILHERME" destacado por LUPA VERMELHA.
+- A delegada analisando a linha do tempo num quadro de investigação.
+SOM: T4 pulsando.
+TELA: "3 SEMANAS" piscando em vermelho.
+
+---
+
+NARRADOR: [tenso, rápido] No mesmo dia, todas as contas foram congeladas, a mansão interditada, os carros bloqueados, e na TV, o repositor bilionário virou o repositor golpista
+
+VISUAL:
+- CONTADOR DE DINHEIRO congelando com efeito de gelo e o número fica azul e trava.
+- Fita amarela de interdição na porta da mansão.
+- Trava de roda no carro esportivo.
+- TV mostrando a mesma foto da capa de revista, agora com a manchete trocada.
+SOM: gelo rachando. Trava metálica. Jingle de jornal de TV.
+TELA: manchete na TV: "O REPOSITOR GOLPISTA". A palavra "BILIONÁRIO" riscada e "GOLPISTA" escrito por cima.
+
+========== FIM DA PARTE 1 — CONTINUA NA PARTE 2 ==========
