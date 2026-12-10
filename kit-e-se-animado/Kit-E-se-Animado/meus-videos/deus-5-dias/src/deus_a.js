@@ -19,7 +19,7 @@ export function quartoDia1(c, o = {}) {
 }
 /** Guilherme de bruços com a cara no travesseiro, mão saindo da coberta apontando pro celular. */
 export function brucos(g, t, a = 1) { g.root.rotation.order = 'YXZ'; g.root.rotation.set(Math.PI / 2, Math.PI, 0); g.root.position.set(CX, .62, CZ); g.sombra.visible = false;
-  g.pose(soma({ shR: [150 * a, 20], elR: 10, shL: [10, 10], elL: 40, headX: -10 }, { shR: [Math.sin(t * 3) * 4 * a, 0] })); }
+  g.pose(soma({ shR: [150 * a, 20], elR: 10, shL: [10, 10], elL: 40, headX: -10, knL: 18, knR: 14 }, { shR: [Math.sin(t * 3) * 4 * a, 0] })); }
 
 
 /** Tênis branco gasto (comprimento ao longo de z, bico para +z). */
