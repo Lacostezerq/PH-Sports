@@ -38,7 +38,8 @@ export const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 export function rim(c, cor = '#FFFFFF', i = 1.2, pos = [0, 3, -4]) { const l = new THREE.DirectionalLight(cor, i); l.position.set(...pos); c.add(l); return l; }
 export { T };
 /** Cena com rede de segurança: se a câmera mira um rosto, ela se afasta até a cabeça caber (~45% da altura). */
-export function cena(a, b, o, build) { return cena0(a, b, { perto: .62, ...o }, build); }
+import { assentar } from './chao.js';
+export function cena(a, b, o, build) { return cena0(a, b, { perto: .62, ...o }, (c, st) => { const U = build(c, st); return (t, k, cm, u) => { const r = U(t, k, cm, u); if (!o || o.chao !== false) assentar(c); return r; }; }); }
 /** Câmera em volta de um personagem: d = distância [início, fim] do centro da cabeça, a = ângulo [início, fim] em graus
  *  em relação ao lado que ele olha (0 = de frente, 90 = do lado esquerdo dele), y = altura extra [ini, fim], ay = altura do alvo (no pescoço = 0, centro da cabeça = .26).
  *  Close de rosto: d ≈ 2.0 com fov 34. Meio corpo: d ≈ 3. */

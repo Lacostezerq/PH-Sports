@@ -16,7 +16,7 @@ const MX = .55, MZ = .75;            // mãe ajoelhada (de frente pra -x), trave
 const TX = .05, TZ = .75;
 const GX = -.9, GZ = -1.05;          // Guilherme encostado na pia
 /** Pose de massagem cardíaca ajoelhado: c = 0..1 (1 = braço embaixo). */
-export const rcp = (c, extra = {}) => ({ ...G.ajoelhado, lean: 34 + c * 10, bob: -.32 - c * .05, shL: [78, 2], shR: [78, 2], elL: 2, elR: 2, headX: 18, ...extra });
+export const rcp = (c, extra = {}) => ({ ...G.ajoelhado, lean: 34 + c * 10, bob: -.3, shL: [78, 2], shR: [78, 2], elL: 2, elR: 2, headX: 18, ...extra });
 export function cozinha1(c, o = {}) {
   const C = casa(c, { hora: 'manha', ...o }); C.relogio.set('06:10');
   C.trav.position.set(TX, 0, TZ); C.trav.rotation.y = 0;   // o travesseiro de treino veio pro chão da cozinha
