@@ -196,7 +196,10 @@ export const ATO_D = [
   // J22 — "ele fez o hospital inteiro examinar ela": a mãe numa máquina de exame, médicos em volta.
   cena(T(19, 'hospital') - .4, T(19, 'todos'), { fov: 36 }, (c) => { const H = hospital(c); const m = ator(c, MAE_CASA, 0, 0, 0); deitado(m, .2, .75, -5.4, 0);
     const anel = new THREE.Mesh(new THREE.TorusGeometry(.6, .18, 12, 32), new THREE.MeshToonMaterial({ color: '#F4F6F8' })); anel.position.set(.2, .95, -5.0); c.add(anel); const luzA = new THREE.Mesh(new THREE.TorusGeometry(.6, .03, 8, 32), new THREE.MeshBasicMaterial({ color: '#3EC8FF' })); luzA.position.copy(anel.position); c.add(luzA);
-    const meds = [0, 1, 2, 3].map((i) => ator(c, i % 2 ? MEDICO(i) : ENFERMEIRA(i), .2 + Math.cos(i * 1.6) * 1.1, -5.0 + Math.sin(i * 1.6) * .9, Math.atan2(-Math.cos(i * 1.6), -Math.sin(i * 1.6))));
+    const mesaT = new THREE.Group(); const tampo = new THREE.Mesh(new THREE.BoxGeometry(.56, .08, 2.5), new THREE.MeshToonMaterial({ color: '#DDE3EA' })); tampo.position.set(.2, .78, -5.15); tampo.castShadow = true;
+    const pe = new THREE.Mesh(new THREE.BoxGeometry(.42, .74, .38), new THREE.MeshToonMaterial({ color: '#B8C2CC' })); pe.position.set(.2, .37, -4.12); pe.castShadow = true; mesaT.add(tampo, pe); c.add(mesaT); // mesa do aparelho: ela deita em cima; o pé fica fora do anel
+    const PM = [[1.3, -5.0], [-.55, -3.95], [-.9, -5.05], [1.25, -6.15]]; // em volta da maca, nunca na cabeceira (onde está a cabeça dela)
+    const meds = PM.map(([x, z], i) => ator(c, i % 2 ? MEDICO(i) : ENFERMEIRA(i), x, z, Math.atan2(.2 - x, -5.4 - z)));
     return (t, k, cm) => { anel.position.z = luzA.position.z = -5.4 + Math.sin(t * 2) * .5; luzA.material.color.setHSL(.55, 1, .5 + .2 * Math.sin(t * 9)); rosto(m, null, t, 'desconfiado', { look: [0, .5] }); meds.forEach((d, i) => { d.pose(soma(G.celular, vivo(t, i, .3))); rosto(d, null, t, 'neutro', { look: [0, -.4] }); });
       cam(cm, [[0, [2.0, 2.0, -2.8]], [1, [1.7, 1.8, -3.2]]], [.2, .8, -5.2], easeIO(k)); return { tint: '#F0F8FF', exposure: 1.05 }; }; }),
   // J23 — "e todos os exames voltaram perfeitos": papéis com carimbo verde NORMAL caindo um em cima do outro.

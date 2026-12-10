@@ -16,6 +16,10 @@ const SENTA = { hipL: [85, 5], hipR: [85, 5], knL: 85, knR: 85 };
 const vizinhos = (P) => P.sent.forEach((p) => { const q = p.root.position; if (Math.abs(q.z - 1.0) < 1.3 && Math.abs(q.x + 1.6) < 1) p.root.visible = false; });
 const limpa = (C) => { C.g.traverse((o) => { if (o.isMesh && Math.abs(o.position.x - 1.6) < .03 && o.position.z > 1.3) o.visible = false; }); C.cads[1].visible = false; };
 
+/** Anda pelos pontos W (contornando móveis) com q 0..1; olha pra direção do passo e termina virado em ryFim. */
+const rota = (a, W, q, ryFim) => { const L = []; let tot = 0; for (let i = 1; i < W.length; i++) { const d = Math.hypot(W[i][0] - W[i - 1][0], W[i][1] - W[i - 1][1]); L.push(d); tot += d; }
+  let r = q * tot, i = 0; while (i < L.length - 1 && r > L[i]) { r -= L[i]; i++; } const f = Math.min(1, r / L[i]); const A = W[i], B = W[i + 1];
+  const ry = q >= 1 ? ryFim : Math.atan2(B[0] - A[0], B[1] - A[1]); a.place(A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, 0, ry); };
 // ---------------------------------------------------------------- a mãe caída e ele fazendo massagem (cozinha à noite)
 const caida = (m) => { cai(m, 1); m.pose({ shL: [10, 30], elL: 10, shR: [10, 30], elR: 10, headX: -5 }); };
 /** Guilherme ajoelhado do lado dela, mãos no peito. Devolve a posição do peito. */
@@ -241,8 +245,8 @@ export const ATO_E = [
       cam(cm, [[0, [p[0] + 1.5, 1.3, p[2] + 2.0]], [1, [p[0] + 1.3, 1.25, p[2] + 1.8]]], [p[0] - .3, .7, p[2] - .4], easeIO(k)); return { ...NOITE }; }; }),
   // U2 — "os colegas de plantão dela entraram correndo": socorristas de macacão, maleta, oxigênio.
   cena(T(37, 'os'), T(37, 'um'), { fov: 38 }, (c) => { const R = resgate(c, { hora: '00:02', luz: 1 }); const s1 = ator(c, SOCORRISTA, 0, 0, 0), s2 = ator(c, SOCORRISTA2, 0, 0, 0); const ma = maleta(); c.add(ma); const Lb = new THREE.PointLight('#3E6AFF', 0, 8, 1.2); Lb.position.set(3.95, 1.8, -1.0); c.add(Lb); R.C.abrePorta(1);
-    return (t, k, cm) => { const p = R.ajusta(t, 0); R.g.pose(rcp(0, { lean: 15 })); rosto(R.g, null, t, 'choro'); const q = clamp(k * 1.2); s1.place(lerp(3.9, p[0] + .9, q), lerp(-1.2, p[2] + .2, q), 0, -Math.PI / 2 - .5); s1.pose(q < 1 ? andar(t, { f: 2.4, corre: true }) : G.ajoelhado); naMao(ma, s1, 'R', [0, -.15, 0]); rosto(s1, null, t, 'preocupado');
-      s2.place(lerp(4.0, p[0] + 1.6, clamp(q - .15)), lerp(-1.5, p[2] - .3, clamp(q - .15)), 0, -Math.PI / 2 - .3); s2.pose(andar(t + .4, { f: 2.4, corre: true })); rosto(s2, null, t, 'preocupado'); Lb.intensity = Math.sin(t * 9) > 0 ? 4 : 0;
+    return (t, k, cm) => { const p = R.ajusta(t, 0); R.g.pose(rcp(0, { lean: 15 })); rosto(R.g, null, t, 'choro'); const q = clamp(k * 1.2); rota(s1, [[4.32, -.95], [4.32, -.55], [p[0] + .9, p[2] + .2]], q, -Math.PI / 2 - .5); s1.pose(q < 1 ? andar(t, { f: 2.4, corre: true }) : G.ajoelhado); naMao(ma, s1, 'R', [0, -.15, 0]); rosto(s1, null, t, 'preocupado');
+      rota(s2, [[4.28, -1.55], [4.28, -.6], [p[0] + 1.6, p[2] - .3]], clamp(q * 1.05), -Math.PI / 2 - .3); s2.pose(andar(t + .4, { f: 2.4, corre: true })); rosto(s2, null, t, 'preocupado'); Lb.intensity = Math.sin(t * 9) > 0 ? 4 : 0;
       cam(cm, [[0, [-.9, 1.6, 1.45]], [1, [-.75, 1.55, 1.35]]], [2.2, .9, -.3], easeIO(k)); return { ...NOITE }; }; }),
   // U3 — "e um deles olhou pro Guilherme ainda ajoelhado e falou a frase que ela sempre falava nos cursos": se ajoelha do lado e põe a mão no ombro dele.
   cena(T(37, 'um'), T(38, 0), { fov: 32 }, (c) => { const R = resgate(c, { hora: '00:03', luz: 1 }); const s1 = ator(c, SOCORRISTA, 0, 0, 0);
