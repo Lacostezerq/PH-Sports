@@ -48,7 +48,7 @@ export function hospital(c, o = {}) {
   // luzes fluorescentes (piscam com o.pisca)
   const lamp = []; for (let i = 0; i < 6; i++) { const z = 2 - i * 3.6; const m = bx(1.4, .04, .22, '#FFFFFF', 0, H - .03, z); m.material = toon('#FFFFFF', { emissive: '#F4FAFF', emissiveIntensity: .9 }); g.add(m); const l = new THREE.PointLight('#F0F8FF', 3.2, 7, 1.6); l.position.set(0, 2.6, z); g.add(l); lamp.push([m, l]); }
   // cadeiras de espera encostadas na parede da esquerda
-  for (let i = 0; i < 8; i++) { const k = cadeiraPlastico(); k.position.set(-W / 2 + .3, 0, 1.6 - i * .55); k.rotation.y = Math.PI / 2; g.add(k); }
+  for (let i = 0; i < 8; i++) { const k = cadeiraPlastico(); k.position.set(-W / 2 + .3, 0, 1.6 - i * .55); k.rotation.y = Math.PI / 2; k.scale.y = .65; g.add(k); }
   // macas e leitos ao longo do corredor (lotado)
   const vagas = []; const macas = [];
   for (let i = 0; i < 7; i++) { const z = -1 - i * 2.4; for (const s of [1]) { const m = maca(); m.position.set(s * (W / 2 - .55), 0, z); m.rotation.y = Math.PI / 2; g.add(m); macas.push(m); vagas.push({ x: s * (W / 2 - .55), z, ry: Math.PI / 2, tipo: 'maca', m }); } }

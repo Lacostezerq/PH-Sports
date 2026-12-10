@@ -139,7 +139,7 @@ export const ATO_E = [
       cam(cm, [[0, [-.1, 1.5, 1.55]], [1, [.05, 1.35, 1.45]]], [[0, [.6, 1.0, .4]], [1, [1.1, .6, .6]]], easeIO(k)); return { ...NOITE, vig: .8 }; }; }),
   // P4 — GUILHERME: "Mãe": se joga de joelhos; as duas metades do bilhete caem no chão.
   cena(T(29, 0), T(30, 0), { fov: 30 }, (c) => { const R = resgate(c); const t0 = T(29, 0); const b1 = bilhete(TXT1, { rasgo: 'dir' }), b2 = bilhete('com o poder,\nsalva com as mãos', { rasgo: 'esq' }); c.add(b1, b2);
-    return (t, k, cm) => { const p = R.P(); const a = easeOut(clamp((t - t0 + .1) / .35)); R.g.place(p[0] + .1, lerp(p[2] + 1.3, p[2] + .62, a), 0, Math.PI); R.g.pose(soma(G.ajoelhado, { lean: 20, bob: lerp(0, -.3, a), shL: [70, 20], shR: [70, 20] })); rosto(R.g, 'g', t, 'choro', { mouth: { open: t < T.e(29, 0) + .2 ? .9 : .3 } }); R.cel.visible = false;
+    return (t, k, cm) => { const p = R.P(); const a = easeOut(clamp((t - t0 + .1) / .35)); R.g.place(p[0] + .1, lerp(p[2] + 1.3, p[2] + .62, a), 0, Math.PI); R.g.pose(soma(G.ajoelhado, { lean: 20, bob: lerp(.3, 0, a), shL: [70, 20], shR: [70, 20] })); rosto(R.g, 'g', t, 'choro', { mouth: { open: t < T.e(29, 0) + .2 ? .9 : .3 } }); R.cel.visible = false;
       [b1, b2].forEach((b, i) => { const q = clamp((t - t0 - .2 - i * .1) / .6); b.position.set(p[0] + .3 + i * .2, lerp(1.0, .012, easeOut(q)), p[2] + .85 + i * .1); b.rotation.set(-Math.PI / 2 + (1 - q) * 2, 0, i + q); });
       cam(cm, [[0, [p[0] + 1.6, 1.0, p[2] + 1.9]], [1, [p[0] + 1.4, .9, p[2] + 1.7]]], [p[0] + .1, .5, p[2] + .4], k); const s = sacud(t, t0 + .25, .04); cm.position.y += s[1]; return { ...NOITE, flash: tremor(t, t0, .2) }; }; }),
   // Q1 — "Trezentas e quarenta e sete vezes ... gritado, cure ela": o mosaico volta, todos com a mão dourada.
@@ -272,14 +272,14 @@ export const ATO_E = [
     return (t, k, cm) => { C.abrePorta(smooth(clamp(k * 3))); const w = clamp((k - .3) / .7); m.place(lerp(3.95, 3.6, w), lerp(-1.2, -.5, w), 0, lerp(0, -.3, w)); m.pose(soma(w > 0 ? andar(t, { f: .55 }) : vivo(t, 2, .2), { lean: 4 })); naMao(b, m, 'L', [0, -.12, 0]); rosto(m, null, t, 'feliz', { look: [-.5, 0] });
       cam(cm, [[0, [2.4, 1.5, 1.8]], [1, [2.6, 1.45, 1.5]]], [3.8, 1.2, -.8], easeIO(k)); return { ...QUENTE }; }; }),
   // V6 — "e a primeira coisa que ela viu foi o filho, de joelhos na sala, com o travesseiro velho, treinando".
-  cena(T(39, 'primeira'), T(40, 0), { fov: 32 }, (c) => { const C = casa(c, { hora: 'tarde' }); C.trav.position.set(2.8, 0, .6); C.trav.rotation.y = 0; const g = ator(c, GUI, 3.3, .6, -Math.PI / 2);
+  cena(T(39, 'primeira'), T(40, 0), { fov: 32 }, (c) => { const C = casa(c, { hora: 'tarde' }); C.trav.position.set(2.8, 0, .5); C.trav.rotation.y = 0; const g = ator(c, GUI, 3.3, .6, -Math.PI / 2);
     return (t, k, cm) => { const cc = compr(t, 110); g.pose(rcp(cc)); C.trav.corpo.scale.y = 1 - .35 * cc; fala(g, null, t, 'bravo', rcp(cc), 0, { look: [-.3, -.6], mouth: { open: .15 + .15 * cc } }); camK(cm, g, k, { d: [1.6, 1.45], a: [-35, -25], y: [.05, 0] }); return { ...QUENTE }; }; }),
   // V7 — MÃE: "Cem a cento e vinte por minuto, braço reto": encostada no batente, sorrindo, olhos cheios (o enquadramento do dia 1 invertido).
-  cena(T(40, 0), T(41, 0), { fov: 30 }, (c) => { const C = casa(c, { hora: 'tarde' }); C.trav.position.set(2.8, 0, .6); C.trav.rotation.y = 0; const g = ator(c, GUI, 3.3, .6, -Math.PI / 2); const m = ator(c, MAE_VOLTA, 3.9, -.6, -.46);
+  cena(T(40, 0), T(41, 0), { fov: 30 }, (c) => { const C = casa(c, { hora: 'tarde' }); C.trav.position.set(2.8, 0, .5); C.trav.rotation.y = 0; const g = ator(c, GUI, 3.3, .6, -Math.PI / 2); const m = ator(c, MAE_VOLTA, 3.9, -.6, -.46);
     return (t, k, cm) => { const cc = compr(t, 110); g.pose(rcp(cc)); C.trav.corpo.scale.y = 1 - .35 * cc; rosto(g, null, t, 'bravo', { look: [-.3, -.6] }); fala(m, 'm', t, 'feliz', soma(G.bracoCruzado, { lean: -4 }), .2, { look: [-.4, -.4], lagrima: true });
       cam(cm, [[0, [3.15, 1.35, 1.2]], [1, [3.2, 1.33, 1.05]]], [3.9, 1.25, -.6], easeIO(k)); return { ...QUENTE }; }; }),
   // V8 — GUILHERME: "Eu sei, mãe": levanta a cabeça e sorri; ela se ajoelha do lado dele.
-  cena(T(41, 0), T(42, 0), { fov: 32 }, (c) => { const C = casa(c, { hora: 'tarde' }); C.trav.position.set(2.8, 0, .6); C.trav.rotation.y = 0; const g = ator(c, GUI, 3.3, .6, -Math.PI / 2); const m = ator(c, MAE_VOLTA, 3.9, -.6, -Math.PI / 2 - .9);
+  cena(T(41, 0), T(42, 0), { fov: 32 }, (c) => { const C = casa(c, { hora: 'tarde' }); C.trav.position.set(2.8, 0, .5); C.trav.rotation.y = 0; const g = ator(c, GUI, 3.3, .6, -Math.PI / 2); const m = ator(c, MAE_VOLTA, 3.9, -.6, -Math.PI / 2 - .9);
     return (t, k, cm) => { g.pose(soma(G.ajoelhado, { headX: -10 })); g.place(3.3, .6, 0, -Math.PI / 2 + .6); fala(g, 'g', t, 'feliz', soma(G.ajoelhado, { headX: -10 }), 0, { look: [.4, .3] }); const a = smooth(clamp((k - .3) / .5)); m.place(lerp(3.9, 3.6, a), lerp(-.6, .0, a), 0, -Math.PI / 2 - .9 + a * .4);
       m.pose(a > .9 ? soma(G.ajoelhado, { shR: [70, 40], elR: 30 }) : andar(t, { f: .6 })); rosto(m, null, t, 'rindo', { look: [-.4, -.3] }); cam2(cm, g, m, k, { d: [2.3, 2.1], a: [100, 110], y: [-.1, -.15] }); return { ...QUENTE, bloom: .3 }; }; }),
 

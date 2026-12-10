@@ -28,7 +28,7 @@ export function hosp(c, o = {}) { const H = hospital(c); H.frente(!!o.frente); c
   const enf = [0, 1].map((i) => ator(c, ENFERMEIRA(i), .2 - i * .4, -6 - i * 3, i ? 0 : Math.PI));
   const g = ator(c, GUI, -.2, 3.2, Math.PI);
   const anima = (t, cura = -1) => { P.forEach((p, i) => { rosto(p, null, t, cura >= 0 ? 'feliz' : 'triste', { look: [0, .4], blink: cura < 0 && i % 3 === 0 ? 1 : undefined }); });
-    sent.forEach((p, i) => { p.pose({ ...G.sentadoChao, bob: -.3, hipL: [88, 4], hipR: [88, 4], knL: 88, knR: 88, lean: cura >= 0 ? 0 : 20, headX: cura >= 0 ? -5 : 25 }); rosto(p, null, t, cura >= 0 ? 'feliz' : 'triste'); });
+    sent.forEach((p, i) => { p.pose({ ...G.sentadoChao, bob: -.17, hipL: [88, 4], hipR: [88, 4], knL: 88, knR: 88, lean: cura >= 0 ? 0 : 20, headX: cura >= 0 ? -5 : 25 }); rosto(p, null, t, cura >= 0 ? 'feliz' : 'triste'); });
     mae.pose(soma(vivo(t, 5, .3), { shL: [60, 30], elL: 90, shR: [60, 30], elR: 90 })); rosto(mae, null, t, cura >= 0 ? 'feliz' : 'preocupado'); naMao(crianca.root, mae, 'L', [0, -.45, .12], false); crianca.root.rotation.set(0, mae.root.rotation.y, 0);
     crianca.pose({ ...G.sentadoChao, bob: 0 }); rosto(crianca, null, t, cura >= 0 ? 'rindo' : 'choro', { lagrima: cura < 0 });
     enf.forEach((e, i) => { e.pose(cura >= 0 ? soma(G.maosCabeca, vivo(t, i, .2)) : andar(t + i)); rosto(e, null, t, cura >= 0 ? 'surpreso' : 'preocupado'); if (cura < 0) e.place(.2 - i * .4, -6 - i * 3 + ((t * .6) % 3) * (i ? 1 : -1), 0, i ? 0 : Math.PI); }); };
