@@ -124,7 +124,7 @@ export function envUI(W) {
       for (let k = 0; k < pass; k++) { const tk = t + k * dur / pass; J.push(`tl.set("#pan",{textContent:"${sd(k)}"},${f2(tk)});tl.set("#pdn",{textContent:"${(d * 7 + k * 3) % 30}"},${f2(tk)});`); if (k % 2 === 0) SFX.push([tk, 'tiqueRoleta']); }
       J.push(`tl.set("#pan",{textContent:${JSON.stringify(D.ano)}},${f2(t + dur)});tl.set("#pdn",{textContent:"${d}"},${f2(t + dur)});tl.set("#pal",{textContent:${JSON.stringify(D.rot)}},${f2(t + dur)});`);
       J.push(`tl.set("#paf",{innerHTML:${JSON.stringify(D.f || '')}},${f2(t + dur)});`);
-      J.push(`tl.fromTo("#pan,#pdn",{scale:1.45,color:"#FFE680"},{scale:1,color:"#FFFFFF",duration:.3,ease:"back.out(3)"},${f2(t + dur)});`); tremida('#pa', t + dur, 10); SFX.push([t + dur, 'clac']); };
+      J.push(`tl.fromTo("#pan,#pdn",{scale:1.45,color:"#FFE680"},{scale:1,color:"#FFFFFF",duration:.3,ease:"back.out(3)",immediateRender:false},${f2(t + dur)});`); tremida('#pa', t + dur, 10); SFX.push([t + dur, 'clac']); };
     for (const [d, t] of S) {
       const curto = d >= 10 && d <= 25; const longo = d === 26; const dur = longo ? 2.4 : curto ? .55 : .95;
       SFX.push([t, longo ? 'saltoLongo' : curto ? 'saltoCurto' : 'salto']);
@@ -163,7 +163,7 @@ export function envUI(W) {
     // ---- VOLTA: DIA 0 / 2026 HOJE com CLAC, a régua volta inteira pra direita com whoosh ----
     { const t = tVolta + .1; SFX.push([t, 'clac'], [t + .1, 'whoosh']);
       J.push(`tl.set("#pdn",{textContent:"0"},${f2(t)});tl.set("#pan",{textContent:"2026"},${f2(t)});tl.set("#pal",{textContent:"HOJE"},${f2(t)});tl.set("#paf",{innerHTML:""},${f2(t)});tl.to("#pdt",{opacity:0,duration:.2},${f2(t)});`);
-      J.push(`tl.fromTo("#pan,#pdn",{scale:1.5,color:"#7DF0A0"},{scale:1,color:"#FFFFFF",duration:.35,ease:"back.out(3)"},${f2(t)});`); tremida('#pa', t, 12);
+      J.push(`tl.fromTo("#pan,#pdn",{scale:1.5,color:"#7DF0A0"},{scale:1,color:"#FFFFFF",duration:.35,ease:"back.out(3)",immediateRender:false},${f2(t)});`); tremida('#pa', t, 12);
       const Rr = rotulos(sp0, 1); Rr.forEach((r, k) => J.push(`tl.set("#lt${k}",{textContent:${JSON.stringify(r)}},${f2(t + .1)});`)); J.push(`tl.set("#ltu",{textContent:"ANOS"},${f2(t + .1)});tl.to("#ltd",{x:${LW},duration:.6,ease:"power3.inOut"},${f2(t + .1)});`); }
     // ---- a falsa virada (acordou em 2026): zumbido curto e nada acontece + estrelinha ----
     { const t = T(24, 'acordou'); SFX.push([t, 'zumbidoCurto']); J.push(`tl.to("#pa",{x:-6,duration:.05,repeat:7,yoyo:true},${f2(t)});`);
