@@ -33,7 +33,7 @@ const mochilaPreta = (k) => { const m = mochila('#1E1E22'); m.position.set(0, .0
 /** Pinta na bochecha esquerda (prova de que o menino de 9 anos é ele mesmo). */
 const pinta = (k) => { const p = sph(.012, '#4A2A1E', .1, .13, .235, { seg: 8 }); k.headG.add(p); };
 /** Cortes na mão DIREITA (riscos vermelhos). cicatriz=true: rosados, já fechando. */
-const cortesMao = (cic = false) => (k) => { const h = k.hands.R; for (let i = 0; i < 4; i++) { const c = bx(.004, .05 - i * .006, .004, cic ? '#C87A78' : '#B8302A', -.02 + i * .013, -.01, .05); c.rotation.z = .5 - i * .15; h.add(c); } };
+const cortesMao = (cic = false) => (k) => { const h = k.hands.R; for (const lz of [.05, -.05]) for (let i = 0; i < 4; i++) { const c = bx(.004, .05 - i * .006, .004, cic ? '#B05A56' : '#B8302A', -.02 + i * .013, -.01, lz); c.rotation.z = .5 - i * .15; h.add(c); } };
 /** Manga ESQUERDA rasgada (pele aparecendo + fiapos). */
 const mangaRasgada = (k) => { const sh = k.arms.L.sh; const p = new THREE.Mesh(new THREE.CircleGeometry(.03, 10), toon(k._pele || '#C98C66')); p.position.set(.066, -.07, .01); p.rotation.y = Math.PI / 2; p.scale.set(1, 1.4, 1); sh.add(p);
   for (let i = 0; i < 3; i++) sh.add(bx(.003, .02, .003, '#6E737A', .067, -.1 - i * .006, -.01 + i * .01)); };
