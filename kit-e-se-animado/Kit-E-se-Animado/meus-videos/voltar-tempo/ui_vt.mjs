@@ -229,7 +229,7 @@ export function envUI(W) {
     R.push({ id: 'loop', a, b, r: [660, 220, 1260, 760] }); }
   { const a = T(12, 'sobreviver'), b = T(12, 'sem sair') - .05; const c = conta(a, b, [[a, 'FALTAM 20 DIAS']], { size: 120, top: 215, cor: '#FFD45A', som: 'tum' }); }
   fato(T(12, 'tropa') - .1, 'SÉCULO 18', 'Tropas de mulas levavam mercadorias pelo interior', { lado: 'dir', top: 320 });
-  fato(T(12, 'eles trouxeram'), 'DOENÇAS', 'Doenças trazidas pelos europeus, como varíola e gripe, mataram mais indígenas do que as guerras', { lado: 'dir', top: 320, dur: 3.4 });
+  fato(T(12, 'eles trouxeram'), 'DOENÇAS', 'Doenças trazidas pelos europeus, como varíola e gripe, mataram mais indígenas do que as guerras', { lado: 'dir', top: 320, dur: 3 });
   impacto(T(12, 'espirrou') + .5, T(12, 'quando os') - .05, 'ELE ERA O PERIGO', { size: 130, top: 330 });
   // =========================================================================================================
   // BLOCO 5 — dias 10 a 13
