@@ -1,0 +1,232 @@
+E SE VOCÊ FOSSE UM DEUS POR 5 DIAS? — ROTEIRO VISUAL COMPLETO
+PARTE 1 de 2 (Guia geral + Abertura até os 347 risquinhos)
+
+Os blocos de fala seguem exatamente a versão JUNTADA por personagem (a mesma que vai pro ElevenLabs).
+Dentro de cada bloco, o visual é marcado pela palavra/frase em que ele entra: Em "...".
+
+==================================================
+GUIA GERAL
+==================================================
+
+PERSONAGENS (visual fixo)
+- GUILHERME: 17 anos, moletom azul-marinho com capuz, bermuda cinza, tênis branco gasto (o tênis é importante, é onde está o 1º bilhete). Cabelo bagunçado. Nos dias de poder, os olhos ganham um brilho dourado fino quando ele usa o poder.
+- DONA SANDRA (mãe): 44 anos, uniforme do SAMU (macacão azul com faixas refletivas), cabelo preso em coque, crachá pendurado (o crachá é importante no dia 5). Em casa: camiseta larga e chinelo.
+- TIAGO: 17 anos, boné virado, camiseta de time genérica, sempre comendo alguma coisa.
+- SOCORRISTA: colega da mãe, macacão do SAMU, barba, uns 35 anos.
+
+OBJETOS-CHAVE (pistas e símbolos — aparecem várias vezes)
+- O BILHETE: papel de caderno dobrado em 4, letra torta de caneta azul. Rasgado na diagonal, só aparece a metade "NÃO SALVE ELA".
+- O TRAVESSEIRO DE TREINO: travesseiro branco velho com zíper e uma cruz vermelha desenhada à mão no meio. Fica no canto da sala o vídeo todo (o espectador vê, mas não dá atenção).
+- O RELÓGIO DO MICRO-ONDAS: números verdes digitais. É o relógio da tragédia.
+- O GUARDA-ROUPA: velho, de madeira, com um espelho rachado na porta.
+- A PAREDE DOS RISQUINHOS: tracinhos de caneta em grupos de 5 (4 em pé + 1 cortando), do chão até o joelho.
+
+TRILHAS
+- T1 Mistério: piano grave + caixinha de música desafinada, lenta. Bilhetes e segredos.
+- T2 Poder: épica, coral + tambores + sintetizador brilhante. Quando ele usa o poder.
+- T3 Leve/Cômica: pizzicato de cordas, assobio, divertida. Dia 1 e Tiago.
+- T4 Tensão: drone grave + batida de coração + tique de relógio. Visão do futuro e dia 5.
+- T5 Emoção: piano + cordas crescendo. Hospital, final.
+- Regra: trilha SEMPRE abaixo da voz. Corta seco nas viradas (silêncio é arma).
+
+EFEITOS FIXOS
+- EFEITO PODER: quando ele usa o poder, o tempo "trava" por meio segundo, uma onda de luz dourada sai dele em círculo, e um eco grave acompanha a palavra que ele falou. Som: "WHOOM" grave + sino agudo.
+- CARD DE DIA: número grande no centro, estilo máquina de escrever, "DIA 1 / 5". Depois encolhe pro canto superior esquerdo e fica lá. A cada dia a moldura fica mais vermelha. Som: batida de relógio.
+- BILHETE NA TELA: quando um bilhete é lido, a letra aparece escrita à mão sendo desenhada na tela, com som de caneta. Sempre com leve tremida.
+- CONTADOR DE RISQUINHOS: número vermelho no canto quando os risquinhos aparecem. Som: "tic" de caneta a cada risco.
+- RELÓGIO VERDE: quando o relógio do micro-ondas aparece, ele ganha zoom e o som do tique fica amplificado.
+- TEXTO IMPACTO: frases grandes, brancas com contorno preto, entrando com tremida. Som: "TUM" grave.
+- FLASH DE MEMÓRIA: bordas brancas borradas + leve granulado, para lembranças.
+
+REGRA DE RETENÇÃO: nenhuma imagem parada mais de 3 segundos. A cada 30–40 segundos, uma quebra (corte seco, freeze, zoom, silêncio, texto impacto). Sempre deixar uma pergunta aberta na cabeça do público.
+
+==================================================
+BLOCO 1 — ABERTURA
+==================================================
+
+NARRADOR: [intenso] E se você fosse um Deus por cinco dias? O Guilherme foi, e no primeiro dia ele fez chover sorvete no pátio da escola, no segundo, esvaziou um hospital inteiro com uma frase, no terceiro, viu o futuro, [pausa curta] e no quinto dia, às onze e cinquenta e oito da noite, ele ia ter dois minutos pra fazer a única coisa que um Deus não consegue fazer, [sério] e tudo começou com um papel dobrado dentro do tênis dele, escrito com a letra dele mesmo, uma frase que ele não lembrava de ter escrito, [pausa curta] não salve ela, [calmo] dia um, seis da manhã, o Guilherme, dezessete anos, acorda com o despertador gritando, e resmunga a mesma coisa que resmunga todo dia
+
+VISUAL:
+- Tela preta. Uma onda de luz dourada atravessa a tela da esquerda pra direita e revela o Guilherme de costas, em pé no meio de uma rua vazia, braços abertos, com o céu se abrindo em cima dele.
+- Em "chover sorvete": corte rápido 1 seg — pátio da escola, bolas de sorvete coloridas caindo do céu cor-de-rosa.
+- Em "esvaziou um hospital": corte 1 seg — corredor de hospital lotado que se esvazia numa onda de luz, as macas ficam vazias.
+- Em "viu o futuro": corte 1 seg — close no olho do Guilherme, a íris brilhando dourada e refletindo um relógio verde.
+- Em "quinto dia, às onze e cinquenta e oito": RELÓGIO VERDE do micro-ondas "23:58" em close, tique alto.
+- Em "dois minutos": o 58 pisca.
+- Em "a única coisa que um Deus não consegue fazer": a imagem trava, racha como vidro e fica preta.
+- Em "papel dobrado dentro do tênis": close no tênis branco gasto, uma ponta de papel saindo de dentro.
+- Em "letra dele mesmo": mão desdobrando o papel lentamente.
+- Em "não salve ela": BILHETE NA TELA — a frase escrita à mão sendo desenhada, tremendo. Silêncio total.
+- Em "dia um, seis da manhã": CARD DE DIA "DIA 1 / 5". Quarto escuro, luz azulada da manhã, celular na mesinha marcando 06:00.
+SOM: T2 forte no começo → corta seco em "não consegue fazer" → T1 entra baixinha no bilhete → silêncio total em "não salve ela" → despertador começa a tocar no fim do bloco.
+TELA (TEXTO IMPACTO): "DIA 1: SORVETE", "DIA 2: HOSPITAL", "DIA 3: O FUTURO", "DIA 5: ???" (o "???" treme e fica vermelho). Depois o bilhete.
+PRENDER: mostra o poder, promete uma escolha impossível e joga um mistério em 40 segundos. O público ainda não sabe quem é "ela".
+
+---
+
+GUILHERME: [sonolento, irritado] Cala a boca
+
+VISUAL: Guilherme com a cara enterrada no travesseiro, só a mão saindo da coberta, apontando pro celular.
+SOM: despertador gritando.
+
+---
+
+NARRADOR: [misterioso] E o despertador calou, não desligou, não acabou a bateria, ele simplesmente parou no meio do toque, como se tivesse obedecido, [curioso] o Guilherme ficou olhando pro celular sem entender, levantou, foi calçar o tênis, e sentiu um papel dentro, dobrado em quatro, com a letra dele, a mesma letra torta da prova de matemática, [pausa curta] não salve ela
+
+VISUAL:
+- Em "o despertador calou": EFEITO PODER pequenininho — um anel dourado fraquinho sai do celular, o som corta no meio da nota.
+- Em "não desligou, não acabou a bateria": close na tela do celular: o alarme continua aberto, a bateria em 87%, mas mudo. Ícone de som piscando sem barulho.
+- Em "como se tivesse obedecido": o celular dá uma "piscadinha" na tela, como se fosse um cachorro obediente (detalhe cômico).
+- Guilherme levantando a cabeça devagar, cabelo todo amassado, olhando o celular.
+- Em "calçar o tênis": ele enfia o pé e para. Close no rosto dele estranhando.
+- Ele tira o tênis, vira e o papel cai no chão dobrado em 4.
+- Em "a mesma letra torta da prova de matemática": FLASH DE MEMÓRIA — uma prova com nota 4 e a mesma letra torta. Comparação lado a lado com o bilhete: letra idêntica.
+- Em "não salve ela": BILHETE NA TELA de novo, maior.
+SOM: silêncio pesado depois do despertador. Caneta riscando no bilhete. T1.
+TELA: comparação com etiquetas "PROVA" e "BILHETE" + "MESMA LETRA" com seta.
+
+---
+
+GUILHERME: [confuso] Que porcaria é essa?
+
+VISUAL: Guilherme segurando o bilhete contra a luz da janela, sobrancelha franzida.
+
+---
+
+NARRADOR: [cômico] Ele achou que era brincadeira do Tiago, jogou o papel na mochila, e foi pra cozinha, onde a mãe dele, a Dona Sandra, enfermeira do SAMU, estava ajoelhada no chão fazendo massagem cardíaca num travesseiro
+
+VISUAL:
+- Em "brincadeira do Tiago": balãozinho na cabeça dele com o Tiago rindo com cara de pegadinha.
+- Papel sendo jogado na mochila aberta.
+- Cozinha pequena e simples, luz amarela de manhã. O RELÓGIO VERDE do micro-ondas aparece ao fundo marcando 06:10 (plantar o relógio).
+- Em "Dona Sandra": ela de uniforme do SAMU, de joelhos no chão, fazendo compressões num travesseiro branco com uma cruz vermelha desenhada. FICHA: "DONA SANDRA — MÃE — ENFERMEIRA DO SAMU".
+SOM: T3 entra leve. "Puf, puf, puf" do travesseiro no ritmo.
+TELA: seta discreta pro travesseiro (sem texto, só a seta piscando uma vez — planta).
+
+---
+
+MÃE: [animada, contando] Vem cá, me ajuda a treinar, amanhã eu dou curso pros novatos, cem a cento e vinte por minuto, braço reto, no ritmo de música rápida
+
+VISUAL: ela mostrando a posição das mãos entrelaçadas, os braços retos, o corpo balançando no ritmo. Um metrônomo animado aparece do lado batendo.
+TELA: "100–120 POR MINUTO" + desenho das mãos entrelaçadas. Pequeno "BRAÇO RETO" com check.
+PRENDER: planta a técnica que vai salvar o final.
+
+---
+
+GUILHERME: [rindo, pegando pão] Mãe, tu vai matar o travesseiro
+
+VISUAL: Guilherme pegando um pão francês da mesa e mordendo, encostado na pia.
+
+---
+
+MÃE: [séria, sorrindo] Pode rir, mas um dia você vai precisar, [pausa curta] o que salva gente não é milagre, filho, é mão
+
+VISUAL:
+- Ela para, olha pra ele. Ainda com as mãos no travesseiro.
+- Em "não é milagre": um brilho dourado aparece rapidinho em volta dele (ironia, ele já tem o poder) e some.
+- Em "é mão": close nas mãos dela entrelaçadas no travesseiro.
+SOM: a T3 para em "é mão". Uma nota de piano.
+
+---
+
+NARRADOR: [sério] Guarda essa frase, [animado, crescendo] no ponto de ônibus, chovia forte, e o Guilherme, ensopado, falou baixinho, para de chover, e parou, a chuva inteira travou no ar, milhões de gotas paradas em volta dele como vidro, e depois caíram todas de uma vez no chão, secas, [cômico, ritmo rápido] ele testou de novo, o ônibus vem agora, e o ônibus dobrou a esquina, eu quero um pastel, e uma senhora passou e entregou um pastel pra ele sem saber por quê, e na escola, na hora da prova surpresa, ele só pensou, eu sei todas, e sabia
+
+VISUAL:
+- Em "Guarda essa frase": freeze nas mãos da mãe + a frase escrita na tela.
+- Ponto de ônibus, chuva pesada, Guilherme encharcado com o capuz pingando, outras pessoas debaixo da cobertura.
+- Em "para de chover": EFEITO PODER completo — onda dourada sai dele, a chuva TRAVA no ar. Milhões de gotas paradas. A câmera gira 360° em volta dele com as gotas paradas brilhando (cena-ícone do vídeo).
+- Em "caíram todas de uma vez": as gotas despencam e somem ao bater no chão, o chão fica seco.
+- As pessoas no ponto olhando pro céu sem entender.
+- Em "o ônibus vem agora": o ônibus faz a curva cantando pneu.
+- Em "eu quero um pastel": senhora com sacola entregando um pastel com cara de confusa.
+- Em "prova surpresa": sala de aula, a folha da prova, os olhos dele brilham dourados e as respostas se escrevem sozinhas.
+SOM: "Guarda essa frase" com silêncio → chuva forte → "WHOOM" + silêncio absoluto com as gotas paradas → T2 → T3 cômica nos testes ("ding" em cada desejo realizado).
+TELA: "GUARDA ESSA FRASE: O QUE SALVA É MÃO". Contador cômico "DESEJOS: 1, 2, 3, 4".
+PRENDER: a chuva parada é a imagem mais "uau" do começo. Tem que ser linda.
+
+---
+
+TIAGO: [chocado, cochichando] Mano, como tu terminou a prova em três minutos?
+
+VISUAL: Tiago na carteira do lado, cobrindo a boca com a prova, a folha dele toda em branco. FICHA: "TIAGO — MELHOR AMIGO".
+
+---
+
+GUILHERME: [rindo, nervoso] Tiago, eu acho que eu posso fazer qualquer coisa
+
+VISUAL: Guilherme olhando as próprias mãos, que brilham dourado nas pontas dos dedos.
+
+---
+
+TIAGO: [debochado] Então faz chover sorvete
+
+VISUAL: Tiago rindo, mordendo um salgadinho.
+
+---
+
+NARRADOR: [animado] E choveu, no meio do recreio, um céu cor de rosa e bolinha de sorvete caindo do alto, chocolate, morango, flocos, quinhentos alunos gritando de boca aberta e a diretora debaixo de um guarda-chuva cheio de casquinha, [intenso] naquela noite, o Guilherme ficou deitado olhando pro teto, entendendo devagar o tamanho daquilo, ele não tinha um superpoder, ele tinha todos, qualquer coisa que ele quisesse de verdade, acontecia, [pausa curta] e em cima do criado-mudo, a frase continuava lá, não salve ela, [animado] dia dois, ele acordou com um plano, se ele podia tudo, ia consertar tudo, começou pela rua dele, os buracos fecharam, o esgoto aberto sumiu, o posto de saúde fechado há dois anos abriu as portas sozinho, com remédio na prateleira, [intenso] e aí ele foi até o hospital onde a mãe trabalhava, corredor lotado, gente deitada em maca no chão, criança chorando, e ele parou no meio da recepção e falou, curem todo mundo aqui, [emocionado] foi como uma onda, o velhinho do oxigênio respirou fundo sozinho, a criança com febre parou de chorar, um homem com a perna engessada levantou e começou a andar, e em dez minutos o hospital mais cheio da cidade estava vazio
+
+VISUAL:
+- Em "E choveu": EFEITO PODER, o céu do pátio fica cor-de-rosa em uma onda.
+- Em "chocolate, morango, flocos": close em três bolas caindo em câmera lenta, cada uma de uma cor, uma caindo na boca aberta de um aluno.
+- Em "quinhentos alunos gritando": plano aberto do pátio lotado, todo mundo com a boca aberta pro céu.
+- Em "a diretora": diretora séria de óculos debaixo de um guarda-chuva preto, e casquinhas se acumulando em cima dele. Ela mesma pega uma e lambe escondido (detalhe cômico).
+- Em "naquela noite": corte seco pra quarto escuro, ele deitado olhando o teto. As cores do sorvete somem.
+- Em "ele tinha todos": montagem rápida de ícones de poderes (voar, força, tempo, fogo) girando em volta da cabeça dele e virando uma coroa de luz.
+- Em "em cima do criado-mudo": a câmera desce até o bilhete aberto na mesinha. BILHETE NA TELA.
+- Em "dia dois": CARD DE DIA "DIA 2 / 5".
+- Em "começou pela rua dele": Guilherme andando na rua de manhã, estalando os dedos, e cada estalo conserta algo:
+  - buraco no asfalto se fechando como zíper;
+  - esgoto a céu aberto sumindo;
+  - grade enferrujada do posto de saúde abrindo sozinha, luzes acendendo, prateleiras se enchendo de remédio.
+- Em "hospital onde a mãe trabalhava": corredor de hospital lotado, macas no chão, luz fluorescente piscando, criança chorando no colo da mãe.
+- Em "curem todo mundo aqui": ele parado no meio da recepção, olhos dourados. EFEITO PODER GIGANTE: a onda dourada atravessa o corredor inteiro.
+- Em "o velhinho do oxigênio": idoso tirando a máscara e respirando fundo, sorrindo.
+- Em "criança com febre": a criança para de chorar e dá risada.
+- Em "perna engessada": homem levanta, dá um passo, o gesso racha e cai.
+- Em "em dez minutos": time-lapse do corredor esvaziando, macas vazias, enfermeiros se olhando confusos.
+SOM: T3 cômica no sorvete → corta seco no "naquela noite" → T1 no bilhete → T2 crescendo no dia 2 → T2 no auge + coral na cura do hospital.
+TELA: "PODERES: TODOS". No hospital: contador "PACIENTES: 214 → 0".
+PRENDER: a fantasia em escala crescente (sorvete → rua → hospital). O público pensa "eu faria isso".
+
+---
+
+MÃE: [chocada, tirando a luva] Ninguém tá entendendo nada, todo mundo melhorou ao mesmo tempo, [pausa curta] filho, o que você tá fazendo aqui?
+
+VISUAL: Dona Sandra no corredor vazio, tirando a luva azul devagar, olhando em volta. Ela vê o Guilherme parado na recepção.
+
+---
+
+GUILHERME: [sorrindo] Vim te buscar pro almoço
+
+VISUAL: Guilherme com as mãos no bolso do moletom, sorrindo de lado. Brilho dourado sumindo dos olhos.
+SOM: "ding" cômico.
+
+---
+
+NARRADOR: [mudando o tom] Mas foi naquela noite que ele achou o segundo bilhete, [tenso] ele foi deitar, e o colchão tava torto, ele levantou o colchão pra arrumar, e embaixo, colado com fita, outro papel, a mesma letra, só que mais nervosa, tudo que você muda com o poder volta, [pausa curta] olha atrás do guarda-roupa, [tenso, devagar] ele empurrou o guarda-roupa, que nunca tinha saído do lugar desde que eles se mudaram, e a parede de trás estava cheia de risquinhos, feitos à caneta, em grupos de cinco, do chão até a altura do joelho, centenas de risquinhos, [intenso] ele contou com o dedo, um por um, trezentos e quarenta e sete
+
+VISUAL:
+- Em "Mas foi naquela noite": corte seco pro quarto escuro. Cores frias.
+- Em "o colchão tava torto": ele chuta o colchão pra ajeitar, nota a ponta levantada.
+- Em "embaixo, colado com fita": ele levanta o colchão, lanterna do celular iluminando. Um papel colado com fita crepe amarelada.
+- Em "só que mais nervosa": BILHETE NA TELA, a letra mais tremida e apertada, com borrões.
+- Em "tudo que você muda com o poder volta": a frase aparece e treme.
+- Em "olha atrás do guarda-roupa": a câmera vira devagar até o guarda-roupa de madeira. O espelho rachado reflete o rosto dele.
+- Em "ele empurrou": esforço, o guarda-roupa arrastando, poeira subindo, o espelho balançando.
+- Em "cheia de risquinhos": a luz da lanterna passando pela parede e revelando os tracinhos de caneta em grupos de 5, um mar de tracinhos do chão até o joelho.
+- Em "ele contou com o dedo": o dedo dele passando nos risquinhos, a câmera acompanhando.
+- CONTADOR DE RISQUINHOS no canto subindo junto: 1... 50... 200... 347 (para em 347 com tremida).
+SOM: T3 corta seco em "Mas" → silêncio → T1 → arrasto pesado do guarda-roupa → "tic tic tic" acelerado do contador → "TUM" enorme no 347.
+TELA: "347" gigante em vermelho no centro.
+PRENDER: o maior gancho do meio do vídeo. Ninguém fecha o vídeo depois disso.
+
+---
+
+GUILHERME: [sussurrando, com medo] Trezentos e quarenta e sete o quê?
+
+VISUAL: close no rosto dele iluminado só pela lanterna, de baixo pra cima. Atrás dele, a parede de risquinhos fora de foco.
+SOM: silêncio total, só a respiração dele.
+TELA: "347 O QUÊ?" pequeno, tremendo.
+
+========== FIM DA PARTE 1 — CONTINUA NA PARTE 2 ==========

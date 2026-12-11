@@ -1,0 +1,307 @@
+E SE VOCÊ VOLTASSE NO TEMPO? — ROTEIRO VISUAL COMPLETO
+PARTE 1 de 2 (Guia geral + Abertura até a aldeia de 1514)
+
+Os blocos de fala são EXATAMENTE os da versão juntada por personagem (a mesma do ElevenLabs).
+Dentro de cada bloco, o visual é marcado pela palavra em que ele entra: Em "...".
+⚠ RISCO DE SAÍDA = ponto onde o público costuma largar o vídeo, com o que fazer pra segurar.
+✔ CHECAGEM = cuidado pra não errar fato, objeto ou continuidade.
+
+==================================================
+GUIA GERAL
+==================================================
+
+PERSONAGENS (visual fixo)
+- GUILHERME: 17 anos. Camiseta cinza lisa, bermuda jeans, mochila preta. TÊNIS: branco com uma listra azul na lateral e um RASGO no lado de fora do pé DIREITO, perto do dedinho. Esse rasgo é o objeto mais importante do vídeo: SEMPRE no pé direito, SEMPRE no mesmo lugar, do começo ao fim.
+  - Evolução física (continuidade obrigatória):
+    - Dias 0–6: limpo, normal.
+    - Dias 7–13: sujo, cabelo desgrenhado, olheira.
+    - Dia 14 em diante: arranhões na mão DIREITA (da árvore), camiseta rasgada na manga esquerda.
+    - Dia 25–26: magro, queimado de sol, lábio rachado, tênis todo enlameado.
+    - Final no museu: limpo de novo, MAS com os cortes na mão direita e lama vermelha no rasgo do tênis.
+- MÃE: 40 anos, cabelo cacheado preso, avental de cozinha. Em 2018 parece 8 anos mais nova (cabelo mais comprido, sem fio branco).
+- GUILHERME CRIANÇA (2018): 9 anos, mesma cara, dormindo abraçado num travesseiro de desenho animado.
+- TIAGO: boné virado, celular na mão, sempre rindo.
+- GUIA DO MUSEU: 30 anos, camiseta polo verde com crachá "MONITORA", rabo de cavalo, prancheta.
+
+OBJETOS E O QUE ELES SIGNIFICAM (não errar nunca)
+- A PEDRA: rocha cinza-amarelada, retangular, dentro de uma caixa de vidro com plaquinha "PEÇA EM ESTUDO — 67 MILHÕES DE ANOS". No meio, a marca de um solado de tênis com a listra e o rasgo. Do lado direito da marca, 3 riscos tortos (são as letras M, Ã, E, mas ninguém percebe até o final). É o COMEÇO e o FIM da história.
+- O RASGO DO TÊNIS: a prova de que a pegada é dele. Sempre que for importante, close no rasgo + brilho.
+- O GUARDANAPO DA CONTA: guardanapo de padaria com a conta escrita à caneta (1, 2, 4, 8, 16...). É o "mapa" da história. Aparece de novo nos dias seguintes amassado no bolso dele.
+- A PLAQUINHA DO UBERABATITAN: no museu, plaquinha com desenho do titanossauro. Quando ele vê o bicho vivo no dia 26, a mesma plaquinha aparece sobreposta (por isso ele fala "é o bicho da plaquinha").
+- O PÉ DE MANGA: árvore onde ele dorme na primeira noite em Peirópolis. Marco de "aqui é o ponto fixo".
+
+ELEMENTOS FIXOS DE TELA (o "painel do viajante" — prende atenção e explica tudo)
+1. CONTADOR DE DIA: canto superior esquerdo, "DIA 7 / 26". O "26" fica vermelho a partir da descoberta.
+2. CONTADOR DE TEMPO: canto superior direito, ano grande + "ANOS ATRÁS" embaixo. A partir da descoberta, aparece também a fórmula pequena "2⁷ = 128".
+3. LINHA DO TEMPO: barra fina no rodapé, com "HOJE" na direita e um pontinho brilhante que anda pra esquerda. A cada dia a régua dá ZOOM OUT (os números mudam de escala: anos → séculos → milênios → milhões). É o grande truque visual de escala.
+4. PIN FIXO: um mapinha minúsculo no canto inferior esquerdo, sempre o mesmo ponto: "📍 PEIRÓPOLIS, UBERABA - MG". O lugar não muda, só o tempo. Isso tem que ficar claro.
+5. MEDIDOR DE AR (só depois da conta do dia 6): ícone de pulmão + "O₂", que vai pro vermelho nos dias 29–30 quando ele explica o perigo, e depois fica pequeno e cinza no canto até o fim, como ameaça.
+
+EFEITOS FIXOS
+- SALTO NO TEMPO: toda vez que ele acorda num dia novo:
+  - flash branco + som de "zumbido grave subindo e cortando";
+  - os números do contador giram como caça-níquel e travam com "CLAC";
+  - a linha do tempo dá zoom out.
+  - Duração: 1,5 segundo. Sempre igual, vira assinatura do vídeo.
+- ZUMBIDO DA PEDRA: onda de distorção (tipo calor no asfalto) saindo da pedra, e o som de um zumbido baixo tipo transformador elétrico. Usar no toque e no final.
+- TEXTO IMPACTO: letra grande branca com contorno preto entrando com tremida + "TUM" grave.
+- FICHA DE FATO: caixinha estilo enciclopédia com ícone de livro, fundo escuro translúcido, título amarelo, 1–2 linhas. Sempre que o narrador soltar um fato real. Fica no máximo 3 segundos.
+- COMPARAÇÃO DE ESCALA: silhueta humana (1,75 m) do lado de bichos gigantes, com régua.
+- FLASH DE MEMÓRIA: bordas brancas borradas, levemente desbotado.
+
+TRILHAS
+- T1 Mistério: piano grave e cordas tensas, lento (museu, pedra, conta).
+- T2 Aventura: percussão tribal + cordas épicas (eras antigas, sobrevivência).
+- T3 Tensão: drone grave + batimento (tigre, ave do terror, decisão da pegada).
+- T4 Leve: violão e assobio (dias 1–2 e partes cômicas).
+- T5 Emoção: piano solo e cordas crescendo (dia 13, palavra MÃE, final).
+- Cada era tem um "som ambiente" próprio embaixo da trilha:
+  - 1994: carro velho.
+  - 1962: rádio chiando.
+  - 1770: mula e sino de tropa.
+  - 1514: crianças e fogueira.
+  - Pré-história: insetos e vento.
+  - Dinossauros: grave tremendo.
+
+REGRA DE RETENÇÃO
+- Nada parado mais de 3 segundos.
+- Toda virada de dia = salto no tempo (estímulo novo garantido a cada 20–40 s).
+- Sempre uma pergunta aberta na tela ou na cabeça:
+  - "a pegada é dele?";
+  - "ele vai sobreviver?";
+  - "o que tá escrito do lado?".
+
+==================================================
+BLOCO 1 — ABERTURA + MUSEU
+==================================================
+
+NARRADOR: [intenso] E se você voltasse no tempo? Em Uberaba, Minas Gerais, tem uma pedra de sessenta e sete milhões de anos com uma marca que nenhum cientista consegue explicar, ela tem o formato exato do solado de um tênis, com listra, com desenho, com um rasgo do lado, e bem do lado dela, uns riscos que parecem formar uma palavra, [pausa curta] o Guilherme encostou a mão nessa pedra numa excursão da escola, e naquela mesma noite, ele voltou no tempo pela primeira vez, [sério] e a cada noite depois disso, ele ia voltar o dobro, e no final dessa conta, tinha um dia em que não ia mais existir ar pra ele respirar, [calmo] dia zero, o Guilherme, dezessete anos, desce do ônibus da escola em Peirópolis, um bairro rural de Uberaba que é famoso por uma coisa, dinossauro, ali já foram achados fósseis de bichos que viveram há mais de setenta milhões de anos, inclusive um titanossauro gigante que ganhou o nome da cidade, o Uberabatitan, [curioso] na última sala do museu, tinha uma peça nova, uma rocha cinza dentro de uma caixa de vidro, e todo mundo da excursão parou na frente dela
+
+VISUAL:
+- Tela preta. Zumbido baixo. Uma lanterna acende e ilumina, de cima, a rocha dentro da caixa de vidro (sala escura).
+- Em "sessenta e sete milhões de anos": a plaquinha da caixa em close, "67 MILHÕES DE ANOS".
+- Em "formato exato do solado de um tênis": a câmera desce devagar na marca, o solado aparece.
+- Em "com listra": a listra da marca brilha.
+- Em "com desenho": o desenho do solado brilha.
+- Em "com um rasgo do lado": LUPA no rasgo da marca, com brilho forte.
+- Em "uns riscos que parecem formar uma palavra": a câmera desliza pros 3 riscos do lado. Eles ficam DESFOCADOS de propósito (não dá pra ler). Um "?" gigante aparece em cima.
+- Em "o Guilherme encostou a mão": a mão dele entrando no quadro e tocando a marca. ZUMBIDO DA PEDRA.
+- Em "voltou no tempo pela primeira vez": SALTO NO TEMPO completo (só pra mostrar o efeito, sem número ainda).
+- Em "voltar o dobro": na tela, números dobrando rápido: 1, 2, 4, 8, 16, 32... e ficando borrados de tão rápidos.
+- Em "não ia mais existir ar pra ele respirar": tela fica vermelha escura, som de respiração falhando, um pulmão desenhado se apagando. Corte seco pra preto.
+- Em "dia zero": CONTADOR DE DIA "DIA 0". Ônibus escolar amarelo parando numa estradinha de terra. Plaquinha da entrada "PEIRÓPOLIS".
+- PIN FIXO aparece pela primeira vez: "📍 PEIRÓPOLIS, UBERABA - MG" (aparece e se acomoda no canto, fica o vídeo todo).
+- Em "dinossauro": fachada do museu com esqueleto de dinossauro de réplica na entrada (sem logo real).
+- Em "mais de setenta milhões de anos": FICHA DE FATO: "PEIRÓPOLIS: fósseis do Cretáceo Superior, fim da era dos dinossauros".
+- Em "Uberabatitan": dentro do museu, uma vitrine com ossos gigantes e a PLAQUINHA DO UBERABATITAN (desenho de titanossauro de pescoço comprido). Close de 1 segundo na plaquinha (plantar).
+- Em "na última sala": porta da última sala, luz mais baixa.
+- Em "todo mundo da excursão parou": os alunos se juntando na frente da caixa de vidro.
+SOM: T1 desde o começo → corte seco no "ar pra respirar" → T4 leve no ônibus → T1 volta na última sala.
+TELA (TEXTO IMPACTO):
+- "67 MILHÕES DE ANOS".
+- "UMA PEGADA DE TÊNIS?".
+- "E UMA PALAVRA ESCRITA DO LADO".
+✔ CHECAGEM:
+- O Uberabatitan é um titanossauro (pescoço longo, quadrúpede, herbívoro). NUNCA desenhar como T-rex nem com chifres.
+- Não usar logo nem nome de marca no tênis. O tênis é genérico.
+PRENDER: em 20 segundos o público tem 3 perguntas: que pegada é essa, que palavra é essa e por que vai faltar ar.
+
+---
+
+GUIA: [animada, didática] Essa aqui é a mais misteriosa do museu, gente, sessenta e sete milhões de anos, olha a marca no meio, parece um tênis, né? Os pesquisadores acham que é coincidência, erosão, e esses riscos do lado parecem uma palavra, mas a natureza faz cada desenho
+
+VISUAL:
+- Guia apontando com a caneta da prancheta pra marca.
+- Em "parece um tênis": alunos rindo.
+- Em "coincidência, erosão": ela faz gesto de "nada demais" com a mão.
+- Em "esses riscos do lado": o dedo dela passa por cima dos riscos. DE NOVO desfocados (a câmera foca no rosto dela, não nos riscos).
+✔ CHECAGEM: os riscos NUNCA podem aparecer legíveis antes do final. Se aparecerem, estraga a revelação.
+
+---
+
+TIAGO: [rindo, cochichando] Mano, olha o rasgo do lado, igualzinho o teu tênis
+
+VISUAL: Tiago cutucando o Guilherme e apontando pro pé dele. Corte em tela dividida: esquerda o rasgo na pedra, direita o rasgo no tênis DIREITO do Guilherme. Mesmo formato, mesmo lugar.
+TELA: setas ligando os dois rasgos + "IGUAL?".
+PRENDER: é a primeira pista visual de que a pegada é dele.
+
+---
+
+NARRADOR: [misterioso] O Guilherme olhou pro próprio pé, olhou pra pedra, e sentiu um arrepio, o rasgo tava no mesmo lugar, do mesmo tamanho, [pausa curta] quando a guia virou de costas, ele enfiou a mão por trás do vidro e encostou na marca, [intenso] a rocha tava quente, como se fosse de carne, e um zumbido subiu pelo braço dele até a cabeça, e passou, [calmo] naquela noite, ele dormiu normal, e acordou com a mãe cantando parabéns na porta do quarto, com um bolo de dezesseis velas
+
+VISUAL:
+- Em "olhou pro próprio pé": close no tênis direito. Em "olhou pra pedra": close na pedra. Em "arrepio": os pelos do braço dele arrepiando em macro.
+- Em "a guia virou de costas": ela se vira pra explicar outra vitrine.
+- Em "enfiou a mão por trás do vidro": a caixa de vidro tem uma fresta atrás (mostrar a fresta claramente, pra fazer sentido). A mão entra devagar.
+- Em "encostou na marca": os dedos tocam o solado. ZUMBIDO DA PEDRA forte.
+- Em "quente, como se fosse de carne": a marca pulsa uma vez em vermelho bem sutil.
+- Em "zumbido subiu pelo braço": uma linha de luz azulada subindo pelas veias do braço até a cabeça. Os olhos dele piscam.
+- Em "e passou": tudo volta ao normal de uma vez. Ele tira a mão rápido.
+- Em "naquela noite": quarto dele à noite (pôster, ventilador, celular carregando). Ele dormindo.
+- Em "acordou": SALTO NO TEMPO completo, pela primeira vez com contador:
+  - CONTADOR DE DIA "DIA 1";
+  - CONTADOR DE TEMPO gira e trava: "2025 — 1 ANO ATRÁS";
+  - LINHA DO TEMPO aparece no rodapé com o pontinho saindo de "HOJE".
+- Em "bolo de dezesseis velas": a mãe na porta do quarto com bolo, e as velinhas em forma de "16".
+SOM: T1 → zumbido elétrico no toque → silêncio no "e passou" → SALTO → "Parabéns" começando.
+TELA: "16?" em cima do bolo.
+
+---
+
+MÃE: [animada] Parabéns pra você, nessa data querida
+
+VISUAL: mãe cantando com o bolo, batendo palma com um braço só.
+
+---
+
+GUILHERME: [confuso, sonolento] Mãe, meu aniversário foi em março, e eu fiz dezessete
+
+VISUAL: Guilherme sentado na cama, cabelo amassado, apontando pro bolo.
+
+========== BLOCO 2 — DIAS 1 A 3 ==========
+
+NARRADOR: [curioso] Ele pegou o celular, e a data na tela dizia dois mil e vinte e cinco, ele tinha voltado um ano, [pausa curta] ninguém lembrava da excursão, ninguém lembrava de nada, e ele passou o dia inteiro achando que tava ficando louco, [animado] dia dois, ele dormiu torcendo pra acordar em dois mil e vinte e seis, e acordou em dois mil e vinte e dois, quatro anos pra trás, o celular dele era outro, o quarto tinha pôster de jogo que ele nem lembrava mais, e a voz dele tava fina, [tenso] dia três, oito anos pra trás, dois mil e dezoito, e foi aí que ficou assustador, ele acordou no sofá da sala, porque o quarto dele já tinha dono, um menino de nove anos dormindo abraçado num travesseiro do Ben Dez, ele mesmo
+
+VISUAL:
+- Em "a data na tela": close na tela de bloqueio do celular, ano "2025" grande.
+- Em "ninguém lembrava da excursão": ele mostrando o celular pro Tiago na escola, Tiago com cara de "que excursão?". Galeria de fotos sem nenhuma foto do museu.
+- Em "achando que tava ficando louco": rosto dele se olhando no espelho do banheiro, girando devagar (efeito vertigem).
+- Em "dia dois": SALTO NO TEMPO: "DIA 2" / "2022 — 4 ANOS ATRÁS".
+- Em "o celular dele era outro": o celular mais velho, com capinha diferente.
+- Em "pôster de jogo": pôster genérico de jogo de aventura na parede (sem marca real).
+- Em "a voz dele tava fina": ele fala "alô" no espelho e a voz sai aguda (efeito cômico, som esticado).
+- Em "dia três": SALTO NO TEMPO: "DIA 3" / "2018 — 8 ANOS ATRÁS". A trilha muda pra tensa.
+- Em "acordou no sofá da sala": ele acordando no sofá com uma coberta que não é dele.
+- Em "o quarto dele já tinha dono": porta do quarto entreaberta, câmera entrando devagar.
+- Em "um menino de nove anos": o Guilherme criança dormindo, abraçado num travesseiro com um herói de desenho genérico (verde e preto, relógio no pulso, SEM ser o personagem real).
+- Em "ele mesmo": tela dividida: Guilherme criança dormindo / Guilherme 17 olhando pela fresta. Mesma pinta no rosto dos dois.
+SOM: T4 cômica nos dias 1–2 → T3 no dia 3, com batimento.
+TELA:
+- "VOLTOU 1 ANO" → "VOLTOU 4 ANOS" → "VOLTOU 8 ANOS".
+- No final: "ELE MESMO" em TEXTO IMPACTO.
+✔ CHECAGEM:
+- O travesseiro NÃO pode ter o personagem real (direito autoral). Usar um herói inventado parecido só em cor.
+- A narração fala "Ben Dez": tudo bem, mas o desenho no travesseiro é genérico.
+⚠ RISCO DE SAÍDA: os dias 1 e 2 são "fracos". Manter RÁPIDO (máximo 25 s pros dois juntos) e usar a piada da voz fina pra segurar. O dia 3 (ele vendo ele mesmo) é o que segura de verdade.
+
+---
+
+MÃE: [assustada, segurando a vassoura] Quem é você? Como você entrou na minha casa?
+
+VISUAL: a mãe 8 anos mais nova (cabelo mais comprido), de camisola, segurando uma vassoura como arma.
+
+---
+
+GUILHERME: [desesperado] Mãe, sou eu, o Gui
+
+VISUAL: Guilherme com as mãos pra cima, recuando pra porta.
+
+---
+
+MÃE: [gritando] O Gui tá dormindo no quarto, sai daqui antes que eu chame a polícia
+
+VISUAL: ela apontando a vassoura pro quarto. No fundo, o Guilherme criança aparecendo na porta coçando o olho.
+SOM: corte seco no "polícia".
+
+========== BLOCO 3 — A CONTA ==========
+
+NARRADOR: [sério] Ele saiu correndo pela rua com o coração na boca, a própria mãe não sabia quem ele era, e quando ele parou pra respirar, sentado na calçada, fez a conta que mudou tudo, um ano, quatro anos, oito anos, [pausa curta] não era aleatório, tava dobrando, [intenso, ritmo rápido] dia quatro, dezesseis anos pra trás, dois mil e dez, ele nem tinha nascido direito, era um bebê de colo, dia cinco, trinta e dois anos, mil novecentos e noventa e quatro, carro sem vidro elétrico, telefone com fio, e a rua inteira pintada de verde e amarelo porque o Brasil ia ser tetra, dia seis, sessenta e quatro anos, mil novecentos e sessenta e dois, rádio de válvula na janela do vizinho narrando o Brasil bicampeão no Chile, [tenso] e foi em mil novecentos e sessenta e dois, sentado num banco de praça, com uma caneta emprestada e um guardanapo de padaria, que o Guilherme fez a conta inteira, dobrando, dobrando, dobrando, até chegar num número que fez a caneta cair da mão dele, [intenso, devagar] dia vinte e seis, sessenta e sete milhões de anos, [pausa curta] a idade exata da pedra do museu
+
+VISUAL:
+- Em "saiu correndo": ele correndo de pijama pela rua de manhã cedo, olhando pra trás.
+- Em "sentado na calçada": ele sentado no meio-fio, ofegante, contando nos dedos.
+- Em "um ano, quatro anos, oito anos": os números aparecendo flutuando na frente dele, ligados por setas.
+- Em "não era aleatório, tava dobrando": as setas viram "x2", "x2". TEXTO IMPACTO: "TÁ DOBRANDO".
+  ✔ CHECAGEM: 1 → 4 pulou o 2 porque no dia 1 voltou 1 ano e no dia 2 voltou 4? NÃO, ATENÇÃO: o padrão do vídeo é "dia N = 2^N anos atrás": dia 1 = 2 anos? O roteiro usa dia 1 = 1 ano (2025), dia 2 = 4 anos (2022), dia 3 = 8 anos (2018). Pra NÃO ter erro na tela, o contador mostra o TOTAL de anos atrás de 2026: dia 1 = 1, dia 2 = 4, dia 3 = 8, dia 4 = 16, dia 5 = 32, dia 6 = 64... (o dia 1 é o único fora da regra; a regra "2^dia" vale a partir do dia 2). A fórmula pequena "2ⁿ" só começa a aparecer a partir do dia 2. Nunca mostrar "2¹ = 2" no dia 1.
+- Em "dia quatro": SALTO NO TEMPO: "DIA 4" / "2010 — 16 ANOS ATRÁS". Ele andando na rua e passando por uma mãe empurrando um carrinho de bebê (insinuar que pode ser ele, sem confirmar).
+- Em "dia cinco": SALTO NO TEMPO: "DIA 5" / "1994 — 32 ANOS ATRÁS".
+  - Carro antigo quadrado passando, um homem girando a manivela do vidro.
+  - Orelhão e telefone de casa com fio espiral.
+  - Rua com bandeirinhas verde-amarelas e o asfalto pintado.
+  - FICHA DE FATO: "1994: Brasil tetracampeão mundial".
+- Em "dia seis": SALTO NO TEMPO: "DIA 6" / "1962 — 64 ANOS ATRÁS".
+  - Filtro levemente desbotado.
+  - Janela de casa antiga com rádio grande de madeira chiando.
+  - Vizinhos de chapéu ouvindo e comemorando.
+  - FICHA DE FATO: "1962: Brasil bicampeão no Chile".
+- Em "banco de praça": praça antiga com coreto. Ele sentado com o GUARDANAPO DA CONTA, escrevendo.
+- Em "dobrando, dobrando, dobrando": o guardanapo ocupa a tela, e a conta vai sendo escrita à mão e acelerando: 64, 128, 256, 512, 1.024, 2.048... até números enormes. A câmera desce acompanhando a lista.
+- Em "fez a caneta cair": câmera lenta da caneta caindo e quicando no chão de pedra.
+- Em "dia vinte e seis, sessenta e sete milhões de anos": o último número do guardanapo circulado com força: "DIA 26 = 67.108.864 ANOS".
+- Em "a idade exata da pedra do museu": FLASH DE MEMÓRIA da plaquinha "67 MILHÕES DE ANOS". Os dois números lado a lado.
+SOM:
+- T3 na corrida.
+- Ritmo acelerado nos dias 4–6, com som ambiente de cada ano:
+  - 1994: buzina de carro velho e torcida;
+  - 1962: rádio chiando e narração abafada sem palavras entendíveis.
+- Silêncio quando a caneta cai, depois um "TUM" enorme no 67.
+TELA:
+- "DIA 26 = 67 MILHÕES DE ANOS" em TEXTO IMPACTO.
+- O "26" do CONTADOR DE DIA fica vermelho e passa a aparecer como "DIA 6 / 26".
+PRENDER: é a virada do vídeo. A conta tem que ser clara, visual e chocante.
+⚠ RISCO DE SAÍDA: o bloco é longo. Não deixar nenhum ano sem imagem nova. Cada ano = cor e som diferentes.
+
+---
+
+GUILHERME: [sussurrando, chocado] A pegada é minha
+
+VISUAL: close no rosto dele. Depois, câmera desce até o tênis direito: close no rasgo, com brilho forte.
+SOM: silêncio. Coração.
+TELA: "A PEGADA É DELE" em TEXTO IMPACTO.
+PRENDER: o público sente que entendeu junto com ele. Agora vem uma nova pergunta: ele vai sobreviver até lá?
+
+========== BLOCO 4 — O PLANO E AS PRIMEIRAS ERAS ==========
+
+NARRADOR: [sério] E aí ele continuou a conta, e ficou pior, dia vinte e sete, cento e trinta e quatro milhões de anos, dia vinte e oito, duzentos e sessenta e oito milhões, dia vinte e nove, mais de quinhentos milhões de anos, quando ainda não existia nenhuma planta em terra firme, e no dia trinta, um bilhão de anos atrás, a atmosfera da Terra quase não tinha oxigênio, [pausa curta] se aquilo não parasse, ele ia morrer sufocado num planeta que nem parecia a Terra, [intenso] mas a pedra dizia uma coisa, se a pegada existia, é porque ele chegou vivo até o dia vinte e seis, e pisou naquele lugar, [pausa curta] e ele tinha uma teoria, se a pegada foi o começo de tudo, talvez fazer a pegada fosse o fim, [sério] então o plano era simples e impossível, sobreviver vinte dias atravessando a história inteira, sem sair de perto do lugar onde um dia ia existir o museu, [animado, crescendo] ele andou os vinte quilômetros até Peirópolis naquela noite, e dormiu encostado num pé de manga, e a partir daí, toda manhã era outro mundo, [cômico, rápido] dia sete, mil oitocentos e noventa e oito, ele acordou com um homem de chapéu e bigode cutucando ele com uma bengala, achando que era um fugitivo por causa da roupa esquisita, e passou o dia trancado num galpão, que na verdade foi ótimo, porque lá ele pelo menos dormiu seguro, [sério] dia oito, mil setecentos e setenta, nenhuma cidade, nenhuma estrada, só mato fechado e de vez em quando uma tropa de mulas passando carregada, e ele passou o dia inteiro escondido, sem comer, [tenso] dia nove, mil quinhentos e catorze, e foi aqui que o Guilherme entendeu que ele também era perigoso, ele ouviu vozes, risada de criança, fumaça de fogueira, uma aldeia de povos indígenas a poucos metros dele, gente que nunca tinha visto um europeu, e o primeiro impulso dele foi ir até lá pedir ajuda, pedir comida, [pausa curta] e aí ele espirrou, [sério, explicando] quando os europeus chegaram na América, eles trouxeram doenças que o corpo dos povos daqui nunca tinha visto, como varíola e gripe, e essas doenças mataram muito mais gente do que qualquer guerra, e o Guilherme tava ali, com o nariz escorrendo, carregando no corpo uma gripe de dois mil e vinte e seis
+
+VISUAL:
+- Em "e ficou pior": o guardanapo continua, a mão dele escreve mais 4 linhas, tremendo.
+- Cada linha vira uma imagem rápida (1,5 s) no estilo "visão do futuro", com bordas escuras:
+  - "cento e trinta e quatro milhões": América do Sul e África grudadas, num mapa antigo.
+  - "duzentos e sessenta e oito milhões": um continente gigante só (Pangeia), num mapa.
+  - "nenhuma planta em terra firme": chão de rocha nua, sem nada verde, mar com vida estranha.
+  - "um bilhão de anos atrás": céu alaranjado/marrom, rochas, nenhum ser vivo visível.
+- MEDIDOR DE AR aparece pela primeira vez: "O₂" cheio e verde nos dias 26–28, caindo e ficando vermelho no dia 30.
+- Em "morrer sufocado": o MEDIDOR DE AR pisca vermelho, som de respiração difícil.
+- Em "mas a pedra dizia uma coisa": FLASH da pedra. A seta da LINHA DO TEMPO marca "DIA 26 — ELE TEM QUE ESTAR AQUI".
+- Em "talvez fazer a pegada fosse o fim": ícone de "loop" (seta circular) com a pedra no meio: "PEGADA → TOQUE → VIAGEM → PEGADA".
+- Em "sobreviver vinte dias": contador regressivo: "FALTAM 20 DIAS".
+- Em "sem sair de perto do lugar onde um dia ia existir o museu": o PIN FIXO cresce e pisca. Mapinha mostrando o museu e um círculo em volta: "NÃO PODE SAIR DAQUI".
+- Em "andou os vinte quilômetros": time-lapse dele andando de noite numa estrada de terra iluminada pela lua.
+- Em "pé de manga": ele se encostando numa mangueira enorme e dormindo. Marcar a árvore (ela some nos dias seguintes, mas o lugar é o mesmo).
+- Em "toda manhã era outro mundo": montagem relâmpago com o mesmo enquadramento do lugar mudando a cada flash (casas → mato → floresta).
+- Em "dia sete": SALTO NO TEMPO: "DIA 7 / 26" / "1898 — 128 ANOS ATRÁS" / fórmula "2⁷ = 128".
+  - Homem de chapéu-coco e bigode cutucando ele com bengala.
+  - Ele sendo levado e trancado num galpão de madeira com sacos de café.
+  - Dentro do galpão ele dorme sorrindo, aliviado (cômico).
+- Em "dia oito": SALTO NO TEMPO: "DIA 8 / 26" / "1770 — 256 ANOS ATRÁS" / "2⁸ = 256".
+  - Mato fechado, trilha de terra.
+  - Uma fila de mulas carregadas passando com homens de chapéu de palha (tropeiros).
+  - Ele escondido atrás de um tronco, barriga roncando.
+  - FICHA DE FATO: "SÉCULO 18: tropas de mulas levavam mercadorias pelo interior".
+- Em "dia nove": SALTO NO TEMPO: "DIA 9 / 26" / "1514 — 512 ANOS ATRÁS" / "2⁹ = 512".
+  - Mata, fumaça subindo entre as árvores.
+  - Em "vozes, risada de criança": crianças rindo ao longe, fora de foco.
+  - Em "uma aldeia de povos indígenas": vista de longe entre as folhas: casas de palha, gente trabalhando, crianças correndo. Retratar com respeito, sem caricatura (pessoas reais, vidas normais).
+  - Em "pedir comida": ele dá um passo pra fora do mato.
+- Em "e aí ele espirrou": câmera lenta do espirro, gotículas brilhando no ar como partículas (efeito de "ameaça invisível"). Ele congela.
+- Em "doenças que o corpo dos povos daqui nunca tinha visto": animação simples de partículas vermelhas saindo de um navio e se espalhando pelo mapa da América.
+  - FICHA DE FATO: "Doenças trazidas pelos europeus, como varíola e gripe, mataram mais indígenas do que as guerras".
+- Em "uma gripe de dois mil e vinte e seis": close no nariz escorrendo + partícula vermelha brilhando no ar em volta dele.
+SOM:
+- T1 tensa na conta do futuro, respiração no medidor.
+- T2 aventura entra no "andou os vinte quilômetros".
+- Cômico no 1898 (bengala "toc toc").
+- Mula e sino no 1770.
+- No 1514: crianças, fogueira e pássaros. O espirro com som seco e silêncio depois.
+TELA:
+- "DIA 29: SEM PLANTAS" / "DIA 30: SEM AR".
+- "FALTAM 20 DIAS".
+- "ELE ERA O PERIGO" em TEXTO IMPACTO após o espirro.
+✔ CHECAGEM:
+- 1514: pessoas indígenas do interior, NUNCA com cocar de filme americano. Visual brasileiro e respeitoso.
+- Não mostrar europeu nenhum na cena (ainda não tinham chegado ali).
+- Galpão de 1898 sem placa de marca.
+PRENDER: o "plano impossível" dá um objetivo claro. O espirro é uma virada moral inesperada. ⚠ RISCO DE SAÍDA: o bloco é muito longo, então cada salto tem que ter CARA nova (cor, som e roupa diferentes).
+
+========== FIM DA PARTE 1 — CONTINUA NA PARTE 2 ==========
