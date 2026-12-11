@@ -117,7 +117,7 @@ export const ATO_D = [
       return { ...E1514, tint: '#FFE8D0', vig: .65 }; }; }),
   // H2 — "com fome, com frio, e dormiu assim": de lado, encolhido, tremendo
   cena(T(14, 'com fome'), T(14, 'e aí o tempo'), { fov: 34 }, (c) => { const E = era(c, '1514', { livre: [[0, 0, 3]] }); const g = ator(c, GUI_SUJO, 0, 0, 0);
-    return (t, k, cm, u) => { E.anima(t); deitado(g, 0, .05, 0, -PI / 2, 1.35); const tr = Math.sin(t * 40) * 2; g.pose({ hipL: [70, 0], hipR: [75, 0], knL: 100, knR: 105, shL: [60 + tr, -10], elL: 110, shR: [60 - tr, -10], elR: 110, headX: 15 }); rosto(g, null, t, u > 1.4 ? 'sono' : 'triste', { blink: u > 1.6 ? 1 : 0 });
+    return (t, k, cm, u) => { E.anima(t); deitado(g, 0, .05, 0, -PI / 2, 0); const tr = Math.sin(t * 40) * 2; g.pose({ hipL: [55, 0], hipR: [55, 0], knL: 110, knR: 110, shL: [60 + tr, -10], elL: 110, shR: [60 - tr, -10], elR: 110, headX: 15 }); rosto(g, null, t, u > 1.4 ? 'sono' : 'triste', { blink: u > 1.6 ? 1 : 0 });
       traj(cm, [1.2, .8, 1.9], [1.0, .7, 1.6], [.45, .2, 0], [.45, .2, 0], easeIO(k)); return { ...E1514, tint: '#B8C8E8', exposure: .82, vig: .7, sat: .75 }; }; }),
   // H3 — "e aí o tempo começou a voar": a câmera sobe acima das árvores, sol e lua passando
   cena(T(14, 'e aí o tempo'), T(14, 'dia dez'), { fov: 46 }, (c) => { const E = era(c, 'floresta', { livre: [[0, 0, 3]] }); const sol = sprite('#FFF0C0', 26, .9); c.add(sol); const lua = sprite('#E8ECFF', 14, .9); c.add(lua);
