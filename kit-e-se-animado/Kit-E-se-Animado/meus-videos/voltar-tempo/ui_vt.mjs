@@ -254,7 +254,7 @@ export function envUI(W) {
   fato(T(16, 'a antártida') + .2, 'ANTÁRTIDA', 'Há cerca de 34 milhões de anos começa a se formar a capa de gelo', { lado: 'dir', top: 320, dur: 3 });
   rotSplit(T(16, 'dia dezoito') + .3, T(16, 'dia vinte e um') - .05, 'PEIRÓPOLIS', 'SAVANA AFRICANA');
   rotSplit(T(16, 'dia vinte e cinco') + .3, T(16, 'e o guilherme tava') - .05, 'PEIRÓPOLIS', 'ANTÁRTIDA');
-  etiq(T(16, 'a mão cheia'), T(16, 'a camiseta') + .6, 'MÃO DIREITA', 1180, 640, { seta: 'esq', rot: -4, size: 54 });
+  etiq(T(16, 'a mão cheia'), T(16, 'a camiseta') + .6, 'MÃO DIREITA', 330, 640, { seta: 'dir', rot: -4, size: 54 });
   etiq(T(16, 'a camiseta'), T(16, 'e o tênis') - .05, 'MANGA ESQUERDA', 1180, 380, { seta: 'esq', rot: 3, size: 54 });
   impacto(T(16, 'acordou com calor') + 2.6, T(16, 'céu laranja') + 1.2, 'DIA 26: CHEGOU', { size: 140, top: 330, cor: '#FFB43A' });
   fato(T(16, 'um uberabatitan') + .9, 'UBERABATITAN', 'Titanossauro herbívoro do fim do Cretáceo, achado em Uberaba', { lado: 'dir', top: 320, dur: 3 });

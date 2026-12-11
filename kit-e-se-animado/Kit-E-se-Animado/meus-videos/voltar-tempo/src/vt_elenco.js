@@ -54,11 +54,12 @@ export const GUI_PIJAMA_T = { ...GUI_PIJAMA, tenis: '#F4F2EC', sola: '#D8D2C6', 
 /** Voz fina, 2022: igual, mais novo (um pouco menor). */
 export const GUI_13 = { ...GUI_PIJAMA, escala: .86 };
 /** Dias 7–13: sujo, cabelo desgrenhado, olheira. */
-export const GUI_SUJO = { ...ROSTO_G, cabelo: 'cacheado', olheiras: true, camisa: '#8E9296', manga: 'curta', calca: '#46607E', meia: PELE_G, tenis: '#E2DCCF', sola: '#BCB2A0', escala: .93, estampa: camisetaSuja, extra: junta(tenisGui({ lama: .35 }), pinta, sujo(1)) };
+const pijamaSujo = (x, w, h) => { GUI_PIJAMA.estampa(x, w, h); for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(70,52,34,${.14 + (i % 4) * .05})`; x.beginPath(); x.ellipse((i * 157) % w, (i * 89) % h, 24 + (i % 5) * 9, 14 + (i % 3) * 8, i, 0, 7); x.fill(); } };
+export const GUI_SUJO = { ...ROSTO_G, olheiras: true, camisa: '#68819F', manga: 'curta', calca: '#3E5070', meia: PELE_G, tenis: '#E2DCCF', sola: '#BCB2A0', escala: .93, estampa: pijamaSujo, extra: junta(tenisGui({ lama: .35 }), pinta, sujo(1)) };
 /** Dia 14 em diante: arranhões na mão direita, manga esquerda rasgada. */
 export const GUI_ARRANHADO = { ...GUI_SUJO, extra: junta(tenisGui({ lama: .5 }), pinta, sujo(1), cortesMao(), mangaRasgada) };
 /** Dias 25–26: magro, queimado de sol, tênis todo enlameado. */
-export const GUI_MAGRO = { ...GUI_SUJO, pele: '#B8704A', _pele: '#B8704A', camisa: '#86898C', escala: .92, extra: junta(tenisGui({ lama: .85 }), pinta, sujo(2), cortesMao(), mangaRasgada) };
+export const GUI_MAGRO = { ...GUI_SUJO, pele: '#B8704A', _pele: '#B8704A', camisa: '#62788E', escala: .92, extra: junta(tenisGui({ lama: .85 }), pinta, sujo(2), cortesMao(), mangaRasgada) };
 /** De volta ao museu: limpo, MAS com os cortes cicatrizando na mão direita e lama vermelha no rasgo. */
 export const GUI_VOLTA = { ...GUI, extra: junta(tenisGui({ lamaRasgo: true }), pinta, mochilaPreta, cortesMao(true)) };
 /** Final: tênis novo, sem rasgo. */
