@@ -1,0 +1,301 @@
+E SE VOCÊ TROCASSE DE CORPO TODO DIA? — ROTEIRO VISUAL COMPLETO
+PARTE 1 de 2 (Guia geral + Abertura até o dia 3, Rafa)
+
+Os blocos de fala são EXATAMENTE os da versão juntada por personagem (a mesma do ElevenLabs).
+Dentro de cada bloco, o visual é marcado pela palavra em que ele entra: Em "...".
+⚠ RISCO DE SAÍDA = ponto onde o público pode largar, com a solução.
+✔ CHECAGEM = cuidado pra não errar fato, objeto ou continuidade.
+🎭 MOVIMENTO = como o personagem se mexe (sempre exagerado e expressivo, nunca parado).
+
+==================================================
+GUIA GERAL
+==================================================
+
+PERSONAGENS (visual fixo)
+- GUILHERME (corpo real): 17 anos, magro, cabelo preto curto, moletom cinza, fone de ouvido branco no pescoço. Só aparece de verdade em flashes e no hospital (dia 6 e 7). No hospital: faixa na cabeça, tubo fino no nariz, braço com acesso.
+- A "ALMA" DO GUILHERME: quando ele está em outro corpo, os espelhos, vidros e telas pretas refletem por 2 FRAMES o rosto verdadeiro dele, com um brilho azul-claro. Isso acontece TODO dia, pelo menos uma vez. É a regra visual que o público aprende e fica caçando.
+- SEU VALDIR: 58 anos, bigode grosso grisalho, barriga, uniforme azul de motorista com crachá "VALDIR — LINHA 12", aliança, mãos grossas.
+- BIA: 19 anos, cabelo comprido castanho preso em rabo, unha pintada de lilás, jaleco branco com bordado "ESTAGIÁRIA", mochila roxa.
+- RAFA: 17 anos, forte, cabelo raspado nas laterais, moletom preto com capuz, corrente fina, cara fechada.
+- DONA SÔNIA: 45 anos, mãe do Rafa, touca de cozinha branca, avental azul, olheiras, chinelo.
+- DOUTORA HELENA: 50 anos, cabelo grisalho curto, pijama cirúrgico verde, olheira profunda (dia 5). No dia 7, descansada: pele boa, jaleco branco limpo.
+- DONA ANA (mãe do Guilherme): 45 anos, cabelo cacheado solto, blusa amarela amassada (dorme no hospital há dias), olhos inchados.
+- COLEGA, PASSAGEIRO, ENFERMEIRA-CHEFE, ATENDENTE, ENFERMEIRA: secundários, cada um com 1 traço marcante (o passageiro tem um terno e uma pasta e olha o relógio toda hora).
+
+COR DE CADA DIA (cada corpo tem uma cor dominante no cenário e na luz)
+- DIA 1 (Valdir): LARANJA (sol da manhã, ônibus).
+- DIA 2 (Bia): ROSA/VERMELHO (hemocentro, cartazes).
+- DIA 3 (Rafa): CINZA/AZUL FRIO (quarto escuro, escola).
+- DIA 4 (Dona Sônia): AMARELO QUENTE (cozinha, manhã).
+- DIA 5 (Doutora Helena): VERDE HOSPITALAR (sala de descanso).
+- DIA 6 (Dona Ana): BRANCO FRIO + bipe (UTI).
+- DIA 7: luz DOURADA natural (vida voltando).
+
+OBJETOS QUE SE REPETEM (não errar)
+- O BIPE: som de monitor cardíaco "BIP" agudo. Toca TODA meia-noite. A cada dia fica um pouco mais alto. No dia 6 ele vira contínuo (é o monitor de verdade). No dia 7 fica forte e regular.
+- A LINHA DO CORAÇÃO (ECG): a transição entre os dias é uma linha verde de monitor cardíaco que atravessa a tela da esquerda pra direita. Ela faz "pico" junto com o bipe e "corta" a imagem pra próxima. O público só entende o que é no dia 6.
+- PEÇA DE DOMINÓ: em cada dia, escondida no cenário, aparece uma peça de dominó branca (Easter egg pra quem revê):
+  - dia 1: pendurada no retrovisor do ônibus;
+  - dia 2: no balcão do hemocentro;
+  - dia 3: na mesa do Rafa;
+  - dia 4: ímã na geladeira da Dona Sônia;
+  - dia 5: em cima da prancheta da doutora;
+  - dia 6: na mesinha do leito 7.
+  No final, viram o dominó gigante.
+- "G S, LEITO 7": aparece 4 vezes (ficha do hemocentro, prancheta da médica, plaquinha da cama). Sempre escrito igual, letra de forma.
+- O CELULAR: cada corpo tem o próprio celular. O celular do Guilherme NUNCA aparece até o dia 6 (fica numa sacola de pertences do hospital).
+
+CARD DO CORPO (efeito fixo, estilo "seleção de personagem de jogo")
+Toda vez que ele acorda num corpo novo, a imagem congela e aparece de lado uma ficha animada:
+"DIA 1 — CORPO: VALDIR — 58 ANOS — MOTORISTA DE ÔNIBUS"
+- Barra de "ENERGIA" (cansaço do corpo): Valdir 60%, Bia 90%, Rafa 100%, Sônia 30%, Helena 5%, Ana 15%.
+- Som: "TCHANG" de seleção de jogo + whoosh.
+
+EFEITO "TROCA" (meia-noite)
+- O personagem deita, a câmera fecha no olho.
+- Relógio digital "23:59" → "00:00".
+- BIPE alto.
+- A linha do coração verde corta a tela da esquerda pra direita.
+- Flash branco de 2 frames (é o farol da moto, mas ninguém percebe ainda).
+- Tela preta de meio segundo e acorda no próximo corpo.
+- Duração total: 2 segundos. SEMPRE igual (vira assinatura).
+
+TRILHAS
+- T1 Mistério: piano grave + pad de sintetizador + o BIPE como parte do ritmo (abertura e meia-noites).
+- T2 Comédia: pizzicato + percussão leve + tuba (Valdir, Bia no começo, Sônia).
+- T3 Urgência: batida eletrônica rápida + cordas (hemocentro, vídeo viral, corrida).
+- T4 Tensão: drone grave + batimento cardíaco (Rafa, prancheta, dia 6).
+- T5 Emoção: piano + cordas crescendo (abraços, dia 6 revelação, dia 7, dominó final).
+- Regra: trilha SEMPRE abaixo da voz. Corta seco nas viradas.
+
+EFEITOS SONOROS FIXOS
+- Bipe (monitor).
+- "TCHANG" do card do corpo.
+- Whoosh de transição.
+- "Ding" cômico nas descobertas engraçadas (bigode, unha pintada).
+- "Dun dun" de surpresa.
+- Coração batendo nas tensões.
+
+REGRA DE MOVIMENTO 🎭
+Ninguém fica parado. Reações exageradas:
+- sobrancelha pulando, olhos arregalando com "squash";
+- corpo encolhendo no susto;
+- mãos tremendo;
+- respiração visível no peito.
+Câmera sempre se mexendo devagar (push-in, travelling, órbita), e nunca estática mais de 3 segundos.
+
+==================================================
+BLOCO 1 — ABERTURA + DIA 1 (VALDIR)
+==================================================
+
+NARRADOR: [intenso] E se você trocasse de corpo todo dia? O Guilherme trocou, durante seis dias ele acordou na pele de seis pessoas diferentes, um motorista de ônibus, uma estagiária de hospital, o menino que fazia bullying com ele, a mãe desse menino, uma médica que não dormia há dois dias, [pausa curta] e no sexto dia, ele descobriu por que nunca, nem uma vez, conseguia acordar no próprio corpo, [misterioso] e por que, todo dia, exatamente à meia-noite, um segundo antes de trocar, ele ouvia o mesmo barulho, um bipe, [calmo] dia um, seis da manhã, o Guilherme, dezessete anos, abre o olho, e a primeira coisa que ele sente é dor nas costas, a segunda é um bigode, ele passa a mão no rosto, tem bigode, ele olha pra mão, é uma mão grossa, cheia de calo, com uma aliança, [pausa curta] e no espelho do banheiro, olhando pra ele, tá um homem de cinquenta e oito anos, [cômico, ritmo rápido] o nome dele, segundo o crachá pendurado na porta, era Valdir, motorista de ônibus da linha doze, e às seis e vinte já tinha um colega buzinando na frente da casa pra levar ele pra garagem
+
+VISUAL:
+- Tela preta. BIPE. A linha verde do coração atravessa a tela e revela o rosto do Guilherme (corpo real) de olhos fechados, com luz azulada, como se flutuasse.
+- Em "seis pessoas diferentes": o rosto dele vai se transformando em morph rápido (0,5 s cada), um rosto por palavra:
+  - "motorista de ônibus": Valdir de bigode;
+  - "estagiária de hospital": Bia;
+  - "o menino que fazia bullying": Rafa, de cara fechada;
+  - "a mãe desse menino": Dona Sônia;
+  - "uma médica": Helena com olheira.
+- Em "nunca, nem uma vez, conseguia acordar no próprio corpo": o rosto volta pro do Guilherme e racha como vidro, os pedaços caem no escuro.
+- Em "à meia-noite": relógio digital "23:59" → "00:00" em zoom.
+- Em "um bipe": BIPE alto + a linha verde dá um pico e corta a tela. Preto.
+- Em "dia um, seis da manhã": card "DIA 1". Quarto simples com luz laranja da janela.
+- Em "dor nas costas": 🎭 um homem deitado de costas arqueando o corpo, mão nas costas, careta exagerada (a câmera ainda não mostra o rosto, só o corpo).
+- Em "a segunda é um bigode": close na boca, o bigode se mexendo enquanto ele franze o nariz.
+- Em "passa a mão no rosto": 🎭 a mão sobe devagar, apalpa o bigode, para, apalpa de novo, e os olhos arregalam com "squash".
+- Em "é uma mão grossa": close na mão girando na frente dos olhos: calos, pelos, a aliança brilhando. "Ding" cômico.
+- Em "espelho do banheiro": ele corre trombando na porta. No espelho, Valdir de cueca samba-canção e regata. Por 2 FRAMES o reflexo mostra o rosto do Guilherme com brilho azul, e volta pro Valdir.
+- Em "cinquenta e oito anos": CARD DO CORPO: "DIA 1 — VALDIR — 58 ANOS — MOTORISTA DE ÔNIBUS — ENERGIA 60%" + "TCHANG".
+- Em "crachá pendurado na porta": close no crachá "VALDIR — LINHA 12" balançando num prego.
+- Em "colega buzinando": vista da janela, uma moto/carro velho buzinando no portão, o colega acenando.
+SOM: T1 com bipe no ritmo → silêncio no "bigode" → T2 cômica entra no "Ding" da mão → "TCHANG" no card → buzina.
+TELA (TEXTO IMPACTO):
+- "6 DIAS".
+- "6 CORPOS".
+- "MAS NUNCA O DELE".
+- "POR QUÊ?" (vermelho, tremendo).
+- No final: "BIP".
+PRENDER: as perguntas "por que nunca no corpo dele?" e "que bipe é esse?" vão até o dia 6.
+✔ CHECAGEM: o reflexo azul de 2 frames deve aparecer EM TODO DIA (regra visual). Aqui é a primeira vez: não destacar demais, quem perceber vai comentar.
+
+---
+
+COLEGA: [gritando, rindo] Bora, Valdir, tu tá atrasado, a linha doze não espera ninguém
+
+VISUAL: colega de capacete na moto, batendo no próprio relógio de pulso, rindo.
+🎭 MOVIMENTO: Valdir (Guilherme) na janela se escondendo atrás da cortina, depois aparecendo, depois acenando sem graça.
+
+---
+
+NARRADOR: [cômico] O Guilherme nunca tinha dirigido nem carro, e agora tava sentado na frente de um volante do tamanho de uma pizza, com cinquenta pessoas atrás olhando o relógio, ele deixou o ônibus morrer três vezes na primeira esquina, subiu na calçada, e quase levou um ponto de ônibus junto
+
+VISUAL:
+- Em "volante do tamanho de uma pizza": close no volante gigante. Uma pizza aparece sobreposta do lado por 0,5 s (comparação cômica).
+- Em "cinquenta pessoas atrás": câmera gira pra trás mostrando o ônibus lotado, todo mundo olhando relógio/celular ao mesmo tempo, sincronizado (cômico).
+- Retrovisor do ônibus com uma PEÇA DE DOMINÓ pendurada balançando (Easter egg, sem destacar).
+- Em "morrer três vezes": o ônibus dá tranco e para. Passageiros balançam pra frente juntos, três vezes. Contador cômico "1… 2… 3".
+- Em "subiu na calçada": a roda subindo no meio-fio, um gato pulando de susto.
+- Em "quase levou um ponto de ônibus": o retrovisor raspando no ponto, uma senhora no ponto se abaixando e o chapéu dela girando.
+🎭 MOVIMENTO: Valdir com os braços esticados duros no volante, olho arregalado, língua pra fora de concentração.
+SOM: motor morrendo ("tuf tuf tuf"), buzinas, gato "MIAU", raspão metálico. T2.
+TELA: "CARTEIRA DE MOTORISTA: NENHUMA".
+
+---
+
+PASSAGEIRO: [irritado] Ô, motorista, tá bêbado?
+
+VISUAL: homem de terno com pasta, de pé no corredor, segurando a barra, apontando o relógio.
+
+---
+
+NARRADOR: [sério] Mas foi no ponto do hospital que aconteceu a coisa que parecia não ter importância nenhuma, ele já tava fechando a porta quando viu, pelo retrovisor, uma menina de jaleco correndo, mochila batendo nas costas, gritando pra esperar
+
+VISUAL:
+- Em "ponto do hospital": placa do ponto "HOSPITAL / HEMOCENTRO" com o prédio branco ao fundo.
+- Em "fechando a porta": a mão apertando o botão da porta, que começa a fechar com "pssshh".
+- Em "pelo retrovisor": close no retrovisor. A peça de dominó balança na frente. No reflexo, lá longe, a menina correndo.
+- Em "mochila batendo nas costas": 🎭 Bia correndo de forma desajeitada, a mochila roxa quicando, uma mão acenando, cabelo voando.
+SOM: T2 corta. Uma batida grave suave em "não ter importância nenhuma". Passos correndo.
+TELA: pequeno, no canto: "ESSE MOMENTO VAI IMPORTAR".
+PRENDER: o público sente que é importante.
+
+---
+
+PASSAGEIRO: [bravo] Fecha essa porta, a gente tá atrasado
+
+VISUAL: o passageiro e mais dois atrás dele reclamando ao mesmo tempo.
+
+---
+
+NARRADOR: [suave] O Guilherme olhou a menina, olhou o relógio, e esperou, trinta segundos, o ônibus inteiro reclamando, e a menina subiu sem fôlego
+
+VISUAL:
+- Em "olhou a menina": close no olho do Valdir, a menina refletida nele.
+- Em "olhou o relógio": relógio do painel "07:12".
+- Em "e esperou": ele solta o botão da porta e ela abre de novo.
+- Em "trinta segundos": um cronômetro aparece na tela contando de 0 a 30 bem rápido (5 s reais), com o ônibus todo reclamando em montagem.
+- Em "subiu sem fôlego": Bia pulando o degrau, se apoiando na catraca.
+SOM: tique de cronômetro. Murmúrio de reclamação.
+TELA: "⏱ 30 SEGUNDOS".
+
+---
+
+BIA: [ofegante, sorrindo] Obrigada, moço, se eu perco esse eu perco o estágio
+
+VISUAL: 🎭 Bia curvada com a mão no joelho, sorriso enorme, joinha pro motorista. Crachá "ESTAGIÁRIA — HEMOCENTRO" balançando.
+
+---
+
+NARRADOR: [misterioso] Trinta segundos, guarda esse número, [pausa curta] naquela noite, o Guilherme deitou na cama do seu Valdir torcendo pra acordar em casa, e à meia-noite, ele ouviu um bipe, baixinho, como se viesse de dentro da cabeça dele, e apagou, [animado] dia dois, ele abre o olho e tá com cabelo comprido, unha pintada, e um jaleco pendurado na cadeira, o celular desbloqueia com o rosto, e a tela mostra uma mensagem da mãe, Bia, não esquece o almoço, [pausa curta] ele era a menina que correu atrás do ônibus, [curioso] a Bia tinha dezenove anos, estudava enfermagem e fazia estágio no hemocentro, o lugar onde as pessoas doam sangue, e assim que o Guilherme entrou, viu um cartaz vermelho piscando na recepção, estoque crítico, sangue O negativo
+
+VISUAL:
+- Em "guarda esse número": freeze no cronômetro "30" + um alfinete prendendo ele na tela.
+- Em "naquela noite": quarto do Valdir à noite. Ele deitado de lado, apertando o travesseiro, olhos abertos.
+- Em "à meia-noite": EFEITO TROCA completo (relógio 00:00, BIPE baixinho, linha verde, flash de 2 frames, preto).
+- Em "dia dois": card "DIA 2". Quarto rosa, pôster de anatomia na parede.
+- Em "cabelo comprido": 🎭 ele senta e o cabelo cai no rosto. Assopra o cabelo, que volta. Assopra de novo.
+- Em "unha pintada": close nas unhas lilás. "Ding".
+- Em "jaleco pendurado": jaleco na cadeira com "ESTAGIÁRIA".
+- Em "desbloqueia com o rosto": celular na frente do rosto, ícone de cadeado abrindo. Por 2 FRAMES o reflexo na tela preta antes de acender mostra o rosto do Guilherme.
+- Em "Bia, não esquece o almoço": balão de mensagem com um coração.
+- Em "a menina que correu atrás do ônibus": FLASH de memória da Bia correndo (visto pelo retrovisor do dia 1). CARD DO CORPO: "DIA 2 — BIA — 19 ANOS — ESTAGIÁRIA DE ENFERMAGEM — ENERGIA 90%".
+- Em "hemocentro": fachada do hemocentro com uma gota de sangue desenhada no logo (genérico).
+- Em "cartaz vermelho piscando": cartaz de LED vermelho na recepção, e a câmera dá push-in rápido.
+- Uma peça de dominó em cima do balcão da recepção, perto da caneta (Easter egg).
+SOM: T1 + bipe → EFEITO TROCA → T2 leve → "dun dun" no cartaz.
+TELA: o cartaz em destaque: "ESTOQUE CRÍTICO: O NEGATIVO" piscando.
+✔ CHECAGEM: o bipe do dia 1 é BAIXINHO (volume 1 de 6).
+
+---
+
+ENFERMEIRA-CHEFE: [séria, apressada] Bia, liga pra lista de doadores de O negativo, tem um pedido urgente da Santa Casa, paciente G S, dezessete anos, leito sete, cirurgia marcada pra daqui a cinco dias
+
+VISUAL:
+- Enfermeira-chefe andando rápido pelo corredor com uma folha, entregando pra Bia sem parar de andar.
+- Close na folha: "PEDIDO URGENTE — SANTA CASA — PACIENTE: G. S. — 17 ANOS — LEITO 7 — TIPO: O NEGATIVO — CIRURGIA: 5 DIAS".
+- A câmera passa rápido pelo "G. S." (não pode dar ênfase demais, só uma fração a mais de tempo).
+SOM: passos rápidos, telefone tocando ao fundo.
+TELA: "LEITO 7" com um destaque sutil (quem prestar atenção guarda).
+✔ CHECAGEM: escrever sempre "G. S." e "LEITO 7" iguais nas 4 aparições.
+
+---
+
+NARRADOR: [explicando] O sangue O negativo é chamado de doador universal, porque pode ser usado em quase qualquer pessoa numa emergência, mas pouca gente tem, e no Brasil, menos de dois por cento da população doa sangue com regularidade, [pausa curta] então esse estoque vive no limite, [cômico, animado] o Guilherme passou a manhã inteira ligando pra lista, e ninguém atendia, caixa postal, número errado, um senhor que achou que era golpe e desligou xingando, até que ele teve uma ideia que a Bia de verdade nunca teria, pegou o celular dela, subiu numa cadeira no meio da recepção, e gravou um vídeo
+
+VISUAL:
+- Em "doador universal": infográfico de uma bolsa de sangue "O−" com setas indo pra várias pessoas (A, B, AB, O).
+  - FICHA DE FATO: "O NEGATIVO: doador universal em emergências".
+- Em "menos de dois por cento": 100 bonequinhos, e só 2 acendem em vermelho.
+  - FICHA DE FATO: "Menos de 2% dos brasileiros doam sangue regularmente (Ministério da Saúde)".
+- Em "vive no limite": termômetro de estoque quase vazio piscando.
+- Em "ligando pra lista": montagem cômica, o telefone no ouvido da Bia, várias vezes:
+  - "caixa postal": robô "tu tu tu";
+  - "número errado": uma pizzaria atendendo;
+  - "golpe": um senhor bravo gritando e batendo o telefone.
+- Em "subiu numa cadeira": 🎭 Bia subindo numa cadeira de plástico que balança, as pessoas da recepção olhando.
+- Em "gravou um vídeo": o celular na horizontal, o botão vermelho de gravar.
+SOM: T3 entra (urgência). "Tu tu tu", gritos cômicos.
+TELA: "100 PESSOAS → 2 DOAM".
+✔ CHECAGEM: o O negativo é usado em EMERGÊNCIA pra quase todos. Não dizer "pra todo mundo sempre".
+
+---
+
+GUILHERME (NO CORPO DA BIA): [animado, falando rápido] Gente, eu sei que ninguém aguenta mais vídeo pedindo coisa, mas tem um menino de dezessete anos precisando de sangue O negativo em cinco dias, se você tem dezesseis anos ou mais, pesa mais de cinquenta quilos e é O negativo, vem pro hemocentro, é uma hora da sua vida e pode salvar até quatro, compartilha
+
+VISUAL:
+- A tela vira o vídeo gravado (formato vertical dentro da tela, com borda de celular).
+- 🎭 Bia em cima da cadeira, falando rápido, gesticulando muito, contando nos dedos.
+- Em "dezesseis anos ou mais": "16+" aparece no vídeo. "Cinquenta quilos": "50 KG+". "Uma hora": um relógio "1H". "Até quatro": quatro bonequinhos.
+SOM: a voz dela levemente "de celular" (com eco de sala). T3.
+TELA: legendas animadas tipo TikTok dentro do vídeo.
+
+---
+
+NARRADOR: [rápido] Ele postou no perfil da Bia, que tinha trezentos seguidores, e quando foi dormir, o vídeo tinha oitenta mil visualizações, [pausa curta] e à meia-noite, o bipe de novo, um pouco mais alto, [tenso] dia três, ele abre o olho e reconhece o quarto antes de reconhecer o corpo, pôster de time, saco de pancada no canto, e no espelho, a última cara que ele queria ver, [pausa curta] o Rafa, o menino que desde o sexto ano escondia a mochila dele, empurrava ele no corredor, e chamava ele de palito
+
+VISUAL:
+- Em "trezentos seguidores": perfil com "300 seguidores".
+- Em "oitenta mil visualizações": contador explodindo "300 → 2 mil → 30 mil → 80 mil", corações voando.
+- Em "à meia-noite": EFEITO TROCA (bipe volume 2 de 6).
+- Em "dia três": card "DIA 3". Quarto escuro, luz azul fria.
+- Em "pôster de time": pôster de time genérico (sem escudo real).
+- Em "saco de pancada": saco de pancada balançando sozinho.
+- Em "no espelho": 🎭 ele vai até o espelho devagar com medo. A câmera fica atrás dele e só revela o rosto no espelho no "o Rafa".
+- Em "o Rafa": revelação com zoom rápido. CARD DO CORPO: "DIA 3 — RAFA — 17 ANOS — O VALENTÃO — ENERGIA 100%".
+- Em "escondia a mochila dele": FLASH de memória: Guilherme (corpo real) procurando a mochila e o Rafa rindo.
+- Em "empurrava ele no corredor": flash do empurrão nos armários.
+- Em "chamava ele de palito": flash do Rafa falando, com a palavra "PALITO" saindo da boca em letras.
+- Por 2 FRAMES o espelho mostra o rosto do Guilherme.
+SOM: T3 → EFEITO TROCA → T4 tensa → "dun dun" no Rafa.
+TELA: "80 MIL VIEWS". Depois: "O PIOR CORPO POSSÍVEL" em TEXTO IMPACTO.
+
+---
+
+GUILHERME (NO CORPO DO RAFA): [chocado, olhando o espelho] Não, não, não, qualquer um menos esse
+
+VISUAL: 🎭 Rafa (Guilherme) com as duas mãos no rosto, puxando as bochechas, cambaleando pra trás e caindo sentado na cama.
+
+---
+
+NARRADOR: [curioso] Mas o Guilherme descobriu coisas sobre o Rafa que ninguém sabia, a geladeira da casa tava quase vazia, o pai tinha ido embora fazia dois anos, a mãe trabalhava em dois empregos, e o Rafa passava a noite lavando carro num lava-jato pra ajudar em casa, [pausa curta] e no celular dele, tinha uma mensagem escrita e nunca enviada, pro Guilherme, foi mal, mano, melhora
+
+VISUAL:
+- Em "geladeira quase vazia": porta da geladeira abrindo, luz acendendo: uma garrafa d'água e meio pote de margarina.
+- Em "o pai tinha ido embora": porta-retrato de família com um pedaço rasgado (onde estava o pai).
+- Em "dois empregos": um calendário na parede com dois turnos escritos à mão em cada dia.
+- Em "lava-jato": no canto do quarto, um uniforme molhado de lava-jato pendurado, galochas.
+- Em "no celular dele": a tela de conversa com o contato "Guilherme". No campo de digitar, a mensagem "foi mal, mano. melhora" com o cursor piscando e o botão de enviar cinza.
+SOM: T4 suave. Zumbido da geladeira.
+TELA: "MENSAGEM NÃO ENVIADA" com LUPA no "melhora".
+
+---
+
+GUILHERME (NO CORPO DO RAFA): [confuso, baixo] Melhora de quê?
+
+VISUAL: close no rosto do Rafa com a luz do celular, sobrancelha franzida.
+TELA: "MELHORA DE QUÊ?" pequeno.
+PRENDER: a pista do acidente está aqui, e ninguém percebe ainda.
+
+========== FIM DA PARTE 1 — CONTINUA NA PARTE 2 ==========
