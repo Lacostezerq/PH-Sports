@@ -5,11 +5,11 @@ import { sentado } from './cf.js';
 export { sentado };
 
 /** Ponto no espaço da cabeça do personagem (x lado, y altura, z frente) → mundo [x,y,z]. */
-export const P = (k, x = 0, y = .25, z = 0) => { k.headG.updateMatrixWorld(true); const v = k.headG.localToWorld(new THREE.Vector3(x, y, z)); return [v.x, v.y, v.z]; };
+export const P = (k, x = 0, y = .25, z = 0) => { k.headG.updateWorldMatrix(true, false); const v = k.headG.localToWorld(new THREE.Vector3(x, y, z)); return [v.x, v.y, v.z]; };
 /** Ponto no espaço de uma mão. */
-export const PM = (k, lado = 'R', x = 0, y = -.06, z = 0) => { const h = k.hands[lado]; h.updateMatrixWorld(true); const v = h.localToWorld(new THREE.Vector3(x, y, z)); return [v.x, v.y, v.z]; };
+export const PM = (k, lado = 'R', x = 0, y = -.06, z = 0) => { const h = k.hands[lado]; h.updateWorldMatrix(true, false); const v = h.localToWorld(new THREE.Vector3(x, y, z)); return [v.x, v.y, v.z]; };
 /** Ponto no espaço do corpo (raiz). */
-export const PR = (k, x = 0, y = 1, z = 0) => { k.root.updateMatrixWorld(true); const v = k.root.localToWorld(new THREE.Vector3(x, y, z)); return [v.x, v.y, v.z]; };
+export const PR = (k, x = 0, y = 1, z = 0) => { k.root.updateWorldMatrix(true, false); const v = k.root.localToWorld(new THREE.Vector3(x, y, z)); return [v.x, v.y, v.z]; };
 export const mixP = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f);
 /** Câmera que vai de A a B olhando para C→D (pontos já em mundo), k 0..1. */
 export const vai = (cm, A, B, C, D, k, roll = 0) => cam(cm, [[0, A], [1, B]], [[0, C], [1, D]], k, roll, 0);

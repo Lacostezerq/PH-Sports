@@ -233,7 +233,7 @@ export function ruaOnibus(c, o = {}) {
     for (const x of [-1.1, 1.1]) p.add(cyl(.05, .05, 2.4, '#8A9099', x, 1.2, .5, { seg: 8 })); p.add(rb(2.8, .08, 1.3, '#5A6270', 0, 2.45, 0, { out: .008 })); p.add(rb(2.4, .08, .4, '#8A6A4A', 0, .45, .25, { out: .006 }));
     const pl = new THREE.Group(); pl.position.set(-1.7, 0, -.2); p.add(pl); pl.add(cyl(.04, .04, 2.6, '#8A9099', 0, 1.3, 0, { seg: 8 })); const pq = placa(.7, .5, (x, w, h) => { x.fillStyle = '#2E6FB8'; x.fillRect(0, 0, w, h); x.fillStyle = '#FFFFFF'; x.fillRect(w * .05, h * .06, w * .9, h * .4); BLOCO(x, 'PONTO', w / 2, h * .26, h * .2, '#2E6FB8'); BLOCO(x, 'HOSPITAL /', w / 2, h * .62, h * .14, '#FFFFFF'); BLOCO(x, 'HEMOCENTRO', w / 2, h * .82, h * .14, '#FFFFFF'); }); pq.position.set(0, 2.35, .01); pq.rotation.y = -Math.PI / 2; pl.add(pq); const pq2 = pq.clone(); pq2.rotation.y = Math.PI / 2; pq2.position.x = -.01; pl.add(pq2);
     // prédio branco do hospital atrás
-    const hb = new THREE.Group(); hb.position.set(R.RW / 2 + 3 + 9, 0, zp); R.g.add(hb); hb.add(rb(14, 10, 22, '#F2F4F6', 0, 5, 0, { out: .02 })); for (let i = 0; i < 4; i++) for (let j = 0; j < 8; j++) hb.add(bx(.05, 1, 1.4, '#8AB0CC', -7.01, 2 + i * 2.2, -9 + j * 2.6));
+    const hb = new THREE.Group(); hb.position.set(R.RW / 2 + 3 + 9, 0, zp); R.g.add(hb); hb.add(rb(14, 10, 22, '#F2F4F6', 0, 5, 0, { out: .02 })); for (let i = 0; i < 3; i++) for (let j = 0; j < 8; j++) hb.add(bx(.05, 1, 1.4, '#8AB0CC', -7.01, 2 + i * 2.2, -9 + j * 2.6));
     const ls = placa(6, 1, (x, w, h) => { x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, w, h); x.fillStyle = '#D8202A'; x.beginPath(); x.moveTo(h * .5, h * .12); x.quadraticCurveTo(h * .85, h * .55, h * .5, h * .88); x.quadraticCurveTo(h * .15, h * .55, h * .5, h * .12); x.fill(); BLOCO(x, 'HOSPITAL E HEMOCENTRO', w * .55, h * .52, h * .42, '#C8202A'); }); ls.position.set(-7.02, 8.6, 0); ls.rotation.y = -Math.PI / 2; hb.add(ls);
     pts.ponto = [R.RW / 2 + 1.0, zp]; R.ponto = p; }
   R.pts = pts; return R;
@@ -260,11 +260,11 @@ export function quartoBia(c, o = {}) {
   at(pos, .7, 1.65, -D / 2 + .02); g.add(pos);
   const mesa = M.escrivaninha(1.0, '#F4F1EA', false, 2); at(mesa, 1.35, 0, -1.4); g.add(mesa);
   const cad = M.cadeira('#E8E4F0'); at(cad, 1.35, 0, -.75, Math.PI); g.add(cad);
-  const jal = new THREE.Group(); at(jal, 1.35, 0, -.55, Math.PI); g.add(jal); jal.add(rb(.5, .7, .07, '#F8F8FA', 0, .85, -.2, { out: .006, r: .04, rot: [-.12, 0, 0] })); const bord = placa(.22, .05, (x, w, h) => { x.fillStyle = '#F8F8FA'; x.fillRect(0, 0, w, h); BLOCO(x, 'ESTAGIÁRIA', w / 2, h / 2, h * .62, '#7A3AB8', 800); }); bord.position.set(.1, 1.0, -.24); bord.rotation.set(-.12, Math.PI, 0); jal.add(bord);
+  const jal = new THREE.Group(); at(jal, 1.35, 0, -.55, Math.PI); g.add(jal); jal.add(rb(.5, .7, .07, '#F8F8FA', 0, .85, -.2, { out: .006, r: .04, rot: [-.12, 0, 0] })); const bord = placa(.42, .1, (x, w, h) => { x.fillStyle = '#F8F8FA'; x.fillRect(0, 0, w, h); BLOCO(x, 'ESTAGIÁRIA', w / 2, h / 2, h * .62, '#7A3AB8', 800); }); bord.position.set(.0, 1.05, -.25); bord.rotation.set(-.12, Math.PI, 0); jal.add(bord);
   const moch = rb(.32, .42, .18, '#7A3AB8', 1.85, .21, -.6, { out: .008, r: .06 }); g.add(moch);
   const cri = M.criado('#F4F1EA', true); at(cri, -1.55, 0, -1.55); g.add(cri);
   const jan = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.0), new THREE.MeshBasicMaterial({ color: '#FFE4EE', toneMapped: false })); jan.position.set(-W / 2 + .02, 1.55, .5); jan.rotation.y = Math.PI / 2; g.add(jan); g.add(rb(.05, 1.4, .45, '#F2A0C0', -W / 2 + .1, 1.45, 1.15, { out: .006 }));
-  const sol = new THREE.SpotLight('#FFD8E4', 14, 8, .6, .5, 1.1); sol.position.set(-W / 2 - 1.2, 2.5, .6); sol.target.position.set(0, 0, -.5); c.add(sol, sol.target);
+  const sol = new THREE.SpotLight('#FFD8E4', 7, 8, .6, .5, 1.1); sol.position.set(-W / 2 - 1.2, 2.5, .6); sol.target.position.set(0, 0, -.5); c.add(sol, sol.target);
   for (let i = 0; i < 9; i++) { const s = sprite(['#FF8AC8', '#FFD0E4', '#C8A0FF'][i % 3], .06, .9); s.position.set(-1.6 + i * .2, 2.2 + Math.sin(i) * .05, -D / 2 + .05); g.add(s); } // varal de luzinhas
   return { g, cama: { x: -.7, z: -.75, y: .56 }, cadeira: cad, W, D };
 }

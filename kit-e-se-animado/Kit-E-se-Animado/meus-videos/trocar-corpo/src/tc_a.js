@@ -213,15 +213,16 @@ export const ONIBUS = [
   cena(104.2, 105.8, { fov: 38 }, (c) => { const S = cenaOnibus(c, { passageiros: 4 }); const bia = ator(c, E.BIA, BUS_X + 1.6, -5.3, -PI / 2);
     return (t, k, cm, u) => { dirige(S, t, { headY: 50 }); S.U.abre(1); passageiros(S, t); const q = clamp(u / .7); bia.place(lerp(BUS_X + 1.9, BUS_X + .95, q), lerp(-5.3, -4.4, q), lerp(0, L.PISO_ON, smooth(q)) + Math.sin(q * PI) * .18, lerp(-PI / 2, PI * .85, q));
       bia.pose(q < 1 ? correr(t, 3, 1) : soma(G.pegaChao, { lean: 30, knL: 20, knR: 20, hipL: [30, 6], hipR: [30, 6], bob: -.04, shL: [60, 10], elL: 20 })); rosto(bia, null, t, 'preocupado', { mouth: { open: .55 } });
-      traj(cm, [BUS_X - .35, 1.8, -2.9], [BUS_X - .3, 1.75, -3.2], [BUS_X + 1.2, 1.0, -5.0], [BUS_X + .9, .95, -4.5], k); return D1; }; }),
+      traj(cm, [BUS_X + 3.0, 1.35, -3.6], [BUS_X + 2.8, 1.3, -3.9], [BUS_X + 1.4, 1.1, -5.0], [BUS_X + 1.0, 1.15, -4.7], k); return D1; }; }),
   // 105.8–108.3 BIA: "Obrigada, moço": curvada, mão no joelho, sorriso enorme, joinha; crachá balançando
   cena(105.8, 108.3, { fov: 34 }, (c) => { const S = cenaOnibus(c, { passageiros: 6 }); const bia = ator(c, E.BIA, BUS_X + .8, -4.3, PI * .78);
-    return (t, k, cm) => { dirige(S, t, { headY: 55 }); passageiros(S, t); bia.pose({ lean: 24, knL: 14, knR: 14, hipL: [24, 6], hipR: [24, 6], bob: -.03, shL: [55, 10], elL: 25, shR: [70, -10], elR: 100, headX: -18 }); bia.hands.R.rotation.z = -1.2; rosto(bia, 'bi', t, 'feliz');
-      vai(cm, P(bia, -.5, 0, 1.5), P(bia, -.4, 0, 1.25), P(bia, 0, -.2, 0), P(bia, 0, -.2, 0), k); return D1; }; }),
+    return (t, k, cm) => { dirige(S, t, { headY: 55 }); passageiros(S, t); bia.place(BUS_X + .75, -4.3, L.PISO_ON, -PI * .62); bia.pose({ lean: 24, knL: 14, knR: 14, hipL: [24, 6], hipR: [24, 6], bob: -.03, shL: [55, 10], elL: 25, shR: [70, -10], elR: 100, headX: -18 }); bia.hands.R.rotation.z = -1.2; rosto(bia, 'bi', t, 'feliz');
+      vai(cm, [BUS_X - .3, 1.7, -3.7], [BUS_X - .25, 1.65, -3.8], P(bia, 0, -.2, 0), P(bia, 0, -.2, 0), k); return D1; }; }),
   // 108.3–110.9 "se eu perco esse eu perco o estágio": Valdir sorrindo de leve (contraplano), ela ainda falando
   cena(108.3, 110.9, { fov: 34 }, (c) => { const S = cenaOnibus(c, { passageiros: 6 }); const bia = ator(c, E.BIA, BUS_X + .7, -4.25, PI * .7);
-    return (t, k, cm) => { dirige(S, t, { headY: 50 }); passageiros(S, t); bia.pose(soma({ shR: [60, 10], elR: 60, shL: [20, 10], elL: 20 }, vivoS(t, 3, .6))); rosto(bia, 'bi', t, 'feliz'); rosto(S.v, null, t, 'feliz', { mouth: { smile: .5, open: .05 }, look: [.7, 0] });
-      vai(cm, P(bia, .1, .1, 1.3), P(bia, .2, .1, 1.1), P(S.v, 0, .1, 0), P(S.v, 0, .1, 0), k); return D1; }; }),
+    return (t, k, cm) => { dirige(S, t, { headY: -28 }); passageiros(S, t); bia.place(BUS_X + .6, -4.3, L.PISO_ON, -PI * .62); bia.pose(soma({ shR: [60, 10], elR: 60, shL: [20, 10], elL: 20 }, vivoS(t, 3, .6))); rosto(bia, 'bi', t, 'feliz'); rosto(S.v, null, t, 'feliz', { mouth: { smile: .5, open: .05 }, look: [.7, 0] });
+      vai(cm, [BUS_X + .1, 1.62, -5.68], [BUS_X, 1.6, -5.65], P(S.v, 0, .2, 0), P(S.v, 0, .2, 0), k); return D1; }; }),
 ];
 
 export const ATO_A = [...ABERTURA, ...DIA1, ...COLEGA, ...ONIBUS];
+export { cenaOnibus, dirige, passageiros, BUS_X, valdirCama, lencol, BED };
