@@ -52,7 +52,7 @@ export function drawAutoriza(x, W, H, assin = 0, amassado = 0) {
 /** Prancheta (dia 5): lista de cirurgias com a linha do G. S. circulada em vermelho; nota 0..1 escreve a anotação à mão. */
 export function drawLista(x, W, H, circ = 1, nota = 0) {
   BLOCO(x, 'CENTRO CIRÚRGICO — LISTA', W / 2, H * .06, W * .05);
-  const L = [['08:00', 'M. A. — 62 ANOS — VESÍCULA'], ['10:30', 'J. P. — 41 ANOS — HÉRNIA'], ['DEPOIS DE AMANHÃ', `${GS} — 17 ANOS — ${LEITO}`], ['', 'AGUARDANDO SANGUE O−'], ['14:00', 'R. C. — 55 ANOS — JOELHO']];
+  const L = [['08:00', 'M. A. — 62 ANOS — VESÍCULA'], ['10:30', 'J. P. — 41 ANOS — HÉRNIA'], ['DEPOIS DE', `${GS} — 17 ANOS — ${LEITO}`], ['AMANHÃ', 'AGUARDANDO SANGUE O−'], ['14:00', 'R. C. — 55 ANOS — JOELHO']];
   L.forEach(([a, b], i) => { const y = H * (.16 + i * .085); txt(x, a, W * .06, y, W * .03, '#3A3A44', 800, 'left'); txt(x, b, W * .3, y, W * .036, '#1E1E24', 800, 'left'); });
   if (circ > 0) { x.strokeStyle = '#D8202A'; x.lineWidth = W * .008; x.beginPath(); const a = Math.PI * 2 * circ; x.ellipse(W * .55, H * (.16 + 2.5 * .085), W * .47, H * .085, -.02, -.4, -.4 + a); x.stroke(); }
   if (nota > 0) { x.save(); x.beginPath(); x.rect(0, H * .6, W * (.1 + .9 * nota), H * .2); x.clip(); txt(x, 'se o sangue não chegar,', W * .1, H * .66, W * .07, '#D8202A', 700, 'left', 'Caveat'); txt(x, 'a gente perde ele.', W * .1, H * .74, W * .07, '#D8202A', 700, 'left', 'Caveat'); x.restore(); }
@@ -438,7 +438,7 @@ export function leito7(c, o = {}) {
   const cama = new THREE.Group(); at(cama, -.3, 0, -1.15); g.add(cama); cama.add(rb(1.0, .12, 2.1, '#C9CED6', 0, .5, 0, { out: .008 })); for (const [x, z] of [[-.42, -.95], [.42, -.95], [-.42, .95], [.42, .95]]) { cama.add(bx(.05, .45, .05, '#8A9099', x, .25, z)); cama.add(sph(.05, '#2A2A30', x, .05, z, { seg: 8 })); }
   cama.add(rb(.94, .14, 1.4, '#F8FAFC', 0, .63, .3, { r: .04 })); const enc = new THREE.Group(); enc.position.set(0, .58, -.4); enc.rotation.x = .38; cama.add(enc); enc.add(rb(.94, .14, .7, '#F8FAFC', 0, .07, -.35, { r: .04 })); enc.add(rb(.62, .14, .32, '#FFFFFF', 0, .2, -.45, { r: .06 }));
   cama.add(rb(1.04, .85, .06, '#9AA8B4', 0, .85, -1.06, { out: .008 })); cama.add(rb(1.04, .5, .06, '#9AA8B4', 0, .72, 1.06, { out: .008 }));
-  for (const s of [-1, 1]) cama.add(bx(.03, .2, .9, '#C9CED6', s * .52, .85, .2));
+  cama.add(bx(.03, .2, .9, '#C9CED6', -.52, .85, .2)); // grade só do lado da parede (o lado da cadeira fica livre)
   const lenc = rb(.96, .08, 1.2, '#D8E8F4', 0, .74, .42, { out: .006, r: .03 }); cama.add(lenc);
   const plaq = placa(.42, .26, (x, w, h) => { x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, w, h); x.strokeStyle = '#2E6FB8'; x.lineWidth = 8; x.strokeRect(4, 4, w - 8, h - 8); BLOCO(x, LEITO, w / 2, h * .2, h * .15, '#2E6FB8'); BLOCO(x, GS, w / 2, h * .42, h * .14, '#1E1E24'); BLOCO(x, 'GUILHERME SILVA', w / 2, h * .62, h * .11, '#1E1E24'); BLOCO(x, '17 ANOS', w / 2, h * .8, h * .1, '#3A3A44'); }, false, 768);
   plaq.position.set(0, .8, 1.095); cama.add(plaq);

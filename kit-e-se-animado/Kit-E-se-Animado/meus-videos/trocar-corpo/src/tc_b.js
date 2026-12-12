@@ -331,3 +331,4 @@ export const BULLY = [
 ];
 
 export const ATO_B = [...FIM1, ...DIA2, ...HEMO, ...PEDIDO, ...INFO, ...LIGA, ...VIDEO, ...POSTA, ...DIA3, ...BULLY];
+export { telaReflexo, celNoRosto, celOrelha };
