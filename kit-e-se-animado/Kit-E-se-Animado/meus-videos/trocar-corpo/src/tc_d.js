@@ -200,3 +200,4 @@ export const DIA6 = [
 ];
 
 export const ATO_D = [...DIA5, ...DIA6];
+export { montaLeito, guiDorme, anaSenta, monitorVive, GZ };

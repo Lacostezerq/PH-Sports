@@ -78,7 +78,7 @@ export const DOADOR = (i) => pessoa(i + 1, { escala: [.95, .92, 1, .9][i % 4] })
 const corrente = (k) => { const c = tm(new THREE.TorusGeometry(.13, .006, 6, 28, Math.PI), toon('#D8D8D0'), { out: .002 }); c.rotation.x = -Math.PI / 2 + .5; c.rotation.z = Math.PI; c.position.set(0, .3, .06); k.torsoG.add(c); };
 const moletomPreto = (x, w, h) => { x.fillStyle = '#26262C'; x.beginPath(); x.roundRect(w * .3, h * .56, w * .4, h * .3, 26); x.fill(); x.strokeStyle = '#3A3A42'; x.lineWidth = 7; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(w / 2 + s * 34, 0); x.lineTo(w / 2 + s * 40, h * .3); x.stroke(); } };
 /** Cabelo raspado nas laterais: sombra mais clara dos lados da cabeça. */
-const raspado = (k) => { for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.SphereGeometry(.335, 16, 12, s < 0 ? Math.PI * .85 : -Math.PI * .15, Math.PI * .3, .7, .9), new THREE.MeshBasicMaterial({ color: '#5A4C46', transparent: true, opacity: .6 })); m.position.set(0, .3, 0); k.headG.add(m); } };
+const raspado = (k) => { for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.SphereGeometry(.335, 16, 12, s < 0 ? Math.PI * .85 : -Math.PI * .15, Math.PI * .3, .7, .9), new THREE.MeshBasicMaterial({ color: '#4A3C36', transparent: true, opacity: .22, depthWrite: false })); m.position.set(0, .3, 0); k.headG.add(m); } };
 const ROSTO_R = { pele: '#B87E58', cabelo: 'curto', corCabelo: '#120C0A', nariz: true, sobr: '#120C0A', sobrW: 18 };
 export const RAFA = { ...ROSTO_R, camisa: '#1E1E24', manga: 'longa', calca: '#2A2A33', meia: '#F4F1EA', tenis: '#F4F1EA', sola: '#1E1E22', forte: 1.3, escala: .98, estampa: moletomPreto, capuz: '#1E1E24', extra: junta(raspado, corrente) };
 /** Capuz levantado (dia 6, na porta do quarto). */

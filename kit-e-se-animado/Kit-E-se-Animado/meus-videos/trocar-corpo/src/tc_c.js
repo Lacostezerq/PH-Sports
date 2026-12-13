@@ -237,18 +237,18 @@ export const ABRACO = [
       traj(cm, [-.3, 1.4, 1.5], [-.1, 1.4, 1.2], [1.8, 1.2, .9], [1.3, 1.2, .7], easeIO(k)); return D4; }; }),
   // 363.2–366.3 "e deu um abraço desajeitado na mãe": o abraço (braços duros, depois apertam)
   cena(363.2, 366.3, { fov: 36 }, (c) => { const { K, s, r } = emPeCoz(c); K.abrePorta(1);
-    return (t, k, cm, u) => { K.abrePorta(1); const a = smooth(clamp(u / .6)); s.place(.3, .38, 0, .95); r.place(lerp(1.05, .78, a), lerp(.9, .72, a), 0, -2.19); const ap = smooth(clamp((u - 1.2) / .6));
+    return (t, k, cm, u) => { K.abrePorta(1); const a = smooth(clamp(u / .6)); s.place(.527, .26, 0, .95); r.place(lerp(1.05, .553, a), lerp(1.1, .84, a), 0, -2.19); const ap = smooth(clamp((u - 1.2) / .6));
       r.pose({ ...G.abraco, shL: [70, 20 + 20 * ap, -80], shR: [70, 20 + 20 * ap, -80], elL: 50 + 30 * ap, elR: 50 + 30 * ap, lean: 8 + 6 * ap, headY: -20 }); s.pose({ ...G.abraco, lean: 2, headY: 25, shL: [60 * ap, 20, -80], shR: [60 * ap, 20, -80], elL: 30 + 50 * ap, elR: 30 + 50 * ap }); rosto(s, null, t, 'surpreso'); rosto(r, null, t, 'triste', { blink: .6 });
-      const a2 = -.3 + k * .5; fixo(cm, [.55 + Math.sin(a2) * 2.0, 1.45, .55 + Math.cos(a2) * 2.0], [.54, 1.05, .55]); return D4; }; }),
+      const a2 = .7 + k * .4; fixo(cm, [.54 + Math.sin(a2) * 2.1, 1.55, .55 + Math.cos(a2) * 2.1], P(s, 0, -.25, 0)); return D4; }; }),
   // 366.3–370.6 "e o Guilherme, dentro daquele abraço, sentiu uma coisa que nunca imaginou sentir pelo Rafa": close da Sônia por cima do ombro dele, uma lágrima
   cena(366.3, 370.6, { fov: 30 }, (c) => { const { K, s, r } = emPeCoz(c); K.abrePorta(1); const lag = sprite('#BFE4FF', .045, .95); c.add(lag);
-    return (t, k, cm, u) => { K.abrePorta(1); s.place(.3, .38, 0, .95); r.place(.78, .72, 0, -2.19); r.pose({ ...G.abraco, shL: [70, 40, -80], shR: [70, 40, -80], elL: 80, elR: 80, lean: 14, headY: -20 }); s.pose({ ...G.abraco, lean: 2, headY: 25, shL: [60, 20, -80], shR: [60, 20, -80], elL: 80, elR: 80 });
+    return (t, k, cm, u) => { K.abrePorta(1); s.place(.527, .26, 0, .95); r.place(.553, .84, 0, -2.19); r.pose({ ...G.abraco, shL: [70, 40, -80], shR: [70, 40, -80], elL: 80, elR: 80, lean: 14, headY: -20 }); s.pose({ ...G.abraco, lean: 2, headY: 25, shL: [60, 20, -80], shR: [60, 20, -80], elL: 80, elR: 80 });
       rosto(s, null, t, 'triste', { blink: .35 }); rosto(r, null, t, 'triste', { blink: 1 }); const lt = ((u - 1.2) % 2.2) / 2.2; lag.material.opacity = u > 1.2 ? .9 : 0; lag.position.set(...P(s, -.1, .28 - lt * .3, .27));
-      vai(cm, [-.3, 1.5, 2.0], [-.05, 1.45, 1.6], [.5, 1.2, .55], [.45, 1.25, .5], easeIO(k)); return { ...D4, bloom: .3 }; }; }),
+      vai(cm, [1.85, 1.62, 1.45], [1.7, 1.58, 1.28], P(s, 0, -.1, 0), P(s, 0, -.05, 0), easeIO(k)); return { ...D4, bloom: .3 }; }; }),
   // 370.6–373.7 "pena, e depois, respeito": órbita lenta em volta do abraço (UI troca PENA → RESPEITO)
   cena(370.6, 373.7, { fov: 34 }, (c) => { const { K, s, r } = emPeCoz(c); K.abrePorta(1);
-    return (t, k, cm) => { K.abrePorta(1); s.place(.3, .38, 0, .95); r.place(.78, .72, 0, -2.19); r.pose({ ...G.abraco, shL: [70, 40, -80], shR: [70, 40, -80], elL: 80, elR: 80, lean: 14, headY: -20 }); s.pose({ ...G.abraco, lean: 2, headY: 25, shL: [60, 20, -80], shR: [60, 20, -80], elL: 80, elR: 80 });
-      rosto(s, null, t, 'feliz', { blink: .6, mouth: { smile: .3 } }); rosto(r, null, t, 'triste', { blink: 1 }); const a = -.7 + k * 1.3; fixo(cm, [.5 + Math.sin(a) * 1.6, 1.8 - k * .3, .55 + Math.cos(a) * 1.6], [.5, 1.1, .55]); return { ...D4, bloom: .3 }; }; }),
+    return (t, k, cm) => { K.abrePorta(1); s.place(.527, .26, 0, .95); r.place(.553, .84, 0, -2.19); r.pose({ ...G.abraco, shL: [70, 40, -80], shR: [70, 40, -80], elL: 80, elR: 80, lean: 14, headY: -20 }); s.pose({ ...G.abraco, lean: 2, headY: 25, shL: [60, 20, -80], shR: [60, 20, -80], elL: 80, elR: 80 });
+      rosto(s, null, t, 'feliz', { blink: .6, mouth: { smile: .3 } }); rosto(r, null, t, 'triste', { blink: 1 }); const a = .75 + k * .55; fixo(cm, [.54 + Math.sin(a) * 1.4, 1.75 - k * .15, .55 + Math.cos(a) * 1.4], P(s, 0, -.1, 0)); return { ...D4, bloom: .3 }; }; }),
   // 373.7–375.6 meia-noite 4: a Sônia dormindo sentada na mesa de novo (bipe 374.9, flash 375.1 — UI)
   cena(373.7, 375.6, { fov: 30, bg: '#000' }, (c) => { const K = L.cozinhaSonia(c, { frio: true }); const s = ator(c, E.SONIA, -.95, 0, PI / 2); s.noChao = true;
     return (t, k, cm) => { sentaSonia(s, t, { lean: 48, headX: 30, headZ: 30, shL: [60, 30], elL: 120, shR: [60, 30], elR: 120 }); rosto(s, null, t, 'sono', { blink: fechaOlho(clamp((t - 373.7) / .9)) });
