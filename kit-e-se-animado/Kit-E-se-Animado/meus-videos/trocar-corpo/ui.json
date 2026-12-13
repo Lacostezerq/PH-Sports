@@ -1,7 +1,31 @@
 {
  "duracao": 684,
  "palavrasPorLegenda": 4,
- "corVoz": { "n": "#FFFFFF", "g": "#9FD8FF", "m": "#F7A8C8", "t": "#A8F0B0", "s": "#FFC48A" },
- "destaques": [],
+ "corVoz": {
+  "n": "#FFFFFF",
+  "gb": "#9FD8FF",
+  "gr": "#9FD8FF",
+  "gs": "#9FD8FF",
+  "gu": "#9FD8FF",
+  "ra": "#FFB07A",
+  "bi": "#FFB0D4",
+  "he": "#A8F0B0",
+  "ma": "#FFE08A",
+  "en": "#D8E2EE",
+  "at": "#D8E2EE",
+  "ec": "#D8E2EE",
+  "co": "#D8E2EE",
+  "pa": "#D8E2EE"
+ },
+ "destaques": [
+  "negativo",
+  "trinta",
+  "segundos",
+  "bipe",
+  "dominó",
+  "sangue",
+  "doação",
+  "vidas"
+ ],
  "elementos": []
 }
