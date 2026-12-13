@@ -332,7 +332,7 @@ export const FINAL = [
     return (t, k, cm) => { monitorVive(Q, t, { alto: 1.5 }); guiSentado(g, t, { headY: 38, headX: -6 }); rosto(g, null, t, 'feliz', { look: [-.5, .2] }); vai(cm, [1.1, 1.55, -1.6], [1.0, 1.5, -1.75], P(g, 0, .1, 0), P(g, 0, .15, 0), easeIO(k)); return { ...D7, bloom: .4 }; }; }),
   // 634.0–638.1 "mas ele aprendeu uma coisa que levou pro resto da vida": por cima do ombro, a janela dourada
   cena(634.0, 638.1, { fov: 40 }, (c) => { const { Q, g } = leitoD7(c, { semAna: true });
-    return (t, k, cm) => { monitorVive(Q, t, { alto: 1.5 }); guiSentado(g, t, { headY: 38, headX: -6 }); rosto(g, null, t, 'feliz', { look: [-.5, .2] }); vai(cm, [-.75, 1.55, -.6], [-.2, 1.7, -1.4], [1.55, 1.65, -2.5], [1.55, 1.7, -2.5], easeIO(k)); return { ...D7, bloom: .35 + k * .15, bloomT: .8, exposure: .9 }; }; }),
+    return (t, k, cm) => { monitorVive(Q, t, { alto: 1.5 }); guiSentado(g, t, { headY: 38, headX: -6 }); rosto(g, null, t, 'feliz', { look: [-.5, .2] }); vai(cm, [-.85, 1.48, -.42], [-1.05, 1.56, -.5], [1.55, 1.6, -2.5], [1.6, 1.62, -2.7], easeIO(k)); return { ...D7, bloom: .35 + k * .15, bloomT: .8, exposure: .9 }; }; }),
 ];
 
 // ------------------------------------------------------------------ A CIDADE DE DOMINÓS
