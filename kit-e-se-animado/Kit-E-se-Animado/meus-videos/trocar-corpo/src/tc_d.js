@@ -189,7 +189,7 @@ export const DIA6 = [
   cena(476.9, 479.4, { fov: 38 }, (c) => { L.ruaOnibus(c, { ponto: false, hora: 'tarde', carros: [] }); const gg = ator(c, E.GUI, 4.2, 0, -PI / 2); const far = sprite('#FFF8E0', .6, 0); c.add(far); const fl = new THREE.PointLight('#FFF4D0', 0, 12, 1.2); c.add(fl);
     return (t, k, cm, u) => { gg.place(lerp(4.2, 2.3, u / 2.5), 0, u < .1 ? .16 : 0, -PI / 2); gg.pose(andar(t, { f: 1.6 })); rosto(gg, null, t, u > 1.4 ? 'surpreso' : 'tedio', { look: [u > 1.4 ? .8 : 0, 0] }); if (u > 1.4) gg.pose(soma(andar(t, { f: 1.6 }), { headY: -60 }));
       const q = clamp((u - .8) / 1.6); far.position.set(1.8, .9, lerp(-30, -2.2, q * q)); far.scale.setScalar(.6 + q * q * 9); far.material.opacity = .2 + q * .8; fl.position.copy(far.position); fl.intensity = q * q * 60;
-      traj(cm, [5.6, 1.3, 2.6], [5.2, 1.25, 2.2], [3, 1.0, -.5], [2.2, 1.0, -1.5], easeIO(k)); return { ...MEMO, tint: '#FFF0DC', sat: .4, exposure: 1.0 + q * q * 1.2 }; }; }),
+      traj(cm, [5.0, 1.3, 2.7], [4.75, 1.25, 2.25], [3, 1.0, -.5], [2.2, 1.0, -1.5], easeIO(k)); return { ...MEMO, tint: '#FFF0DC', sat: .4, exposure: 1.0 + q * q * 1.2 }; }; }),
   // 479.4–484.9 "ele nunca trocou de corpo por acaso: o corpo dele tava ali, desacordado desde o primeiro dia": órbita lenta em volta da cama
   cena(479.4, 484.9, { fov: 40 }, (c) => { const { Q, g, a } = montaLeito(c);
     return (t, k, cm) => { monitorVive(Q, t); guiDorme(g, t); anaSenta(a, g, t, { lean: 16 }); rosto(a, null, t, 'triste', { look: [-.3, -.2] }); const an = .9 + k * .9; fixo(cm, [-.3 + Math.sin(an) * 2.2, 1.85, -1.0 + Math.cos(an) * 2.2], [-.25, .8, -1.05]); return D6; }; }),
