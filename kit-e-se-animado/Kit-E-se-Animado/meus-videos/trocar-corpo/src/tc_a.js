@@ -109,7 +109,7 @@ export const COLEGA = [
   // 58.4–60.9 o Valdir espiando atrás da cortina
   cena(58.4, 60.9, { fov: 36 }, (c) => { const Q = L.quartoValdir(c); const v = ator(c, E.VALDIR_CASA, -1.55, 1.15, -PI / 2);
     return (t, k, cm, u) => { const sai = Math.max(0, Math.sin(u * 2.6)) * .35; v.place(-1.65, 1.25 - sai, 0, -PI / 2 + .9); v.pose({ ...G.assustado, lean: 10 * sai, headY: -30 }); rosto(v, null, t, 'medo', { look: [.5, 0] });
-      traj(cm, [-1.95, 1.55, -.1], [-1.95, 1.5, .05], [-1.6, 1.4, 1.0], [-1.6, 1.4, 1.0], k); return D1; }; }),
+      const h = P(v, 0, .05, 0); vai(cm, P(v, -.35, .1, 1.3), P(v, -.2, .05, 1.0), h, h, k); return D1; }; }),
   // 60.9–62.4 COLEGA: "Bora, Valdir, tu tá atrasado": batendo no relógio de pulso, rindo
   cena(60.9, 62.6, { fov: 30 }, (c) => { const { m, col } = ruaCasa(c);
     return (t, k, cm) => { naMoto(col, t, 2.6, 2.1, PI, { shR: [75, 10], elR: 95, shL: [80, -10], elL: 70, headY: 40 }); const bat = Math.abs(Math.sin(t * 11)); col.arms.R.el.rotation.x -= bat * .1; rosto(col, 'co', t, 'rindo');
@@ -195,7 +195,7 @@ export const ONIBUS = [
   // 95.3–97.4 PASSAGEIRO: "Fecha essa porta, a gente tá atrasado": ele e mais dois reclamando
   cena(95.3, 97.4, { fov: 38 }, (c) => { const S = cenaOnibus(c, { passageiros: 10 }); const p = ator(c, E.PASSAGEIRO, BUS_X + .05, -3.3, PI);
     return (t, k, cm) => { S.bus.anda(t, 0, .2); dirige(S, t); passageiros(S, t, { reclama: true }); p.pose(soma({ shR: [80, 10], elR: 30 }, { shL: [168, 8], elL: 20 })); alcanca(p, 'L', [BUS_X - .38, 2.3, -3.25], { shL: [160, 10], elL: 20 }, { cot: 10 }); rosto(p, 'pa', t, 'bravo');
-      traj(cm, [BUS_X - .5, 1.75, -4.9], [BUS_X - .35, 1.7, -4.6], [BUS_X, 1.4, -2.5], [BUS_X, 1.35, -1.5], k); return D1; }; }),
+      traj(cm, [BUS_X - .2, 1.72, -4.5], [BUS_X - .15, 1.68, -4.25], [BUS_X, 1.4, -2.5], [BUS_X, 1.35, -1.5], k); return D1; }; }),
   // 97.4–98.9 "O Guilherme olhou a menina": close no olho do Valdir
   cena(97.4, 98.9, { fov: 22 }, (c) => { const S = cenaOnibus(c, { passageiros: 0 });
     return (t, k, cm) => { dirige(S, t, { headY: 25, headX: -8 }); rosto(S.v, null, t, 'preocupado', { look: [.6, .2] }); vai(cm, P(S.v, .35, .36, 1.0), P(S.v, .28, .36, .85), P(S.v, .18, .36, 0), P(S.v, .18, .36, 0), k); return { ...D1, focus: .9, range: .2, blur: 8 }; }; }),

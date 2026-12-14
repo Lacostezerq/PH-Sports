@@ -227,7 +227,7 @@ export function envUI(W) {
   };
   /** ONOMATOPEIA: palavra de quadrinho com estrela de explosão atrás, entra batendo e treme. */
   const onoma = (a, txt, { x = 1460, y = 330, cor = '#FFD23C', size = 96, dur = 1.3, rot = -8, som = 'tum', fundo = '#FF4A4A' } = {}) => {
-    size = Math.min(size, Math.floor(390 / (txt.length * .62)));
+    size = Math.min(size, Math.floor(300 / (txt.length * .62)));
     const b = a + dur; const pts = []; for (let k = 0; k < 24; k++) { const ang = k / 24 * Math.PI * 2, rr = k % 2 ? 120 : 200; pts.push(`${f2(220 + Math.cos(ang) * rr * 1.25)},${f2(200 + Math.sin(ang) * rr)}`); }
     const i = clip('ono', a, b, `<svg class="onos" viewBox="0 0 440 400"><polygon points="${pts.join(' ')}" fill="${fundo}" stroke="#1B1420" stroke-width="10" stroke-linejoin="round"/></svg><span class="onot" style="font-size:${size}px;color:${cor};-webkit-text-stroke-color:${/^#(1|2|0)/.test(cor) ? '#FFFFFF' : '#1B1420'}">${txt}</span>`, `left:${x - 220}px;top:${y - 200}px;transform:rotate(${rot}deg)`);
     J.push(`tl.fromTo("#${i} .onos",{scale:0,rotation:-40},{scale:1,rotation:0,duration:.25,ease:"back.out(3)"},${f2(a)});`);
