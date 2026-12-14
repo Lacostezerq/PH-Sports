@@ -302,7 +302,7 @@ export function envUI(W) {
   lista(F('apagou a carta') - .2, F('dormiu a tarde inteira') - .1, 'O QUE ELE FEZ', [[F('apagou a carta'), 'APAGOU A DEMISSÃO', 'check'], [F('ligou pra chefia'), 'PEDIU FOLGA', 'check'], [F('desligou o celular'), 'DESLIGOU O CELULAR', 'check'], [F('e foi pra casa'), 'FOI DORMIR', 'check']], { pos: 'dir', top: 190, cor: '#5CD68A' });
   onoma(F('dormiu a tarde inteira'), 'ZZZ…', { x: 1470, y: 330, size: 110, rot: 6, fundo: '#9FD8FF', cor: '#FFFFFF', som: 'swell' });
   // ---------------- dia 6 · Dona Ana ----------------
-  lista(F('não sente dor') - .2, F('ele sente o cheiro') - .05, 'HOJE NÃO TEM', [[F('não sente dor'), 'DOR', 'x'], [F('nem bigode'), 'BIGODE', 'x'], [F('nem cabelo comprido'), 'CABELO COMPRIDO', 'x']], { pos: 'dir', top: 190, cor: '#EAF3FF' });
+  lista(F('não sente dor') - .2, F('ele sente o cheiro') - .05, 'HOJE NÃO TEM', [[F('não sente dor'), 'DOR', 'x'], [F('nem bigode'), 'BIGODE', 'x'], [F('nem cabelo comprido'), 'CABELO COMPRIDO', 'x']], { pos: 'dir', top: 380, cor: '#EAF3FF' });
   adesivo(F('cheiro de álcool'), F('e escuta o bipe') - .1, 'CHEIRO DE HOSPITAL', { pos: 'esq', top: 240, cor: '#EAF3FF' });
   adesivo(F('nunca trocou de corpo'), F('o corpo dele tava') + .2, 'NÃO FOI POR ACASO', { icone: 'alerta', pos: 'centro', top: 200, cor: '#FFFFFF', som: 'swell' });
   adesivo(F('era o monitor'), F('dona ana a senhora') - .1, 'O BIPE = O CORAÇÃO DELE', { icone: 'coracao', pos: 'centro', top: 200, cor: '#DFFFE8', som: 'tumGrande' });
