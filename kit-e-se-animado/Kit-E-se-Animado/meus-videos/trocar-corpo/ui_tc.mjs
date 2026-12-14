@@ -194,6 +194,133 @@ export function envUI(W) {
   { const a = 679.3, b = 684; const k = n; const i = clip('ecgf', a, b, `<svg viewBox="0 0 1920 120" width="1920" height="120"><path id="ef${k}" d="${ecgPath(1920, 80, 5, .45)}" fill="none" stroke="#5CFF8A" stroke-width="6" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 8px #5CFF8A)"/></svg>`, 'left:0;top:960px');
     J.push(`tl.to("#ef${k}",{attr:{"stroke-dashoffset":0},duration:4.2,ease:"none"},${f2(a)});`); for (let j = 0; j < 5; j++) SFX.push([a + (j + .57) * 4.2 / 5, 'bipe', j === 4 ? .7 : .45]); }
 
+  // =========================================================================================================
+  // CAMADA YOUTUBE: adesivos, onomatopeias, balões e listas nos trechos vazios (sempre presos à palavra falada)
+  // =========================================================================================================
+  const nz = (x) => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+  /** Início da frase no vídeo inteiro (primeira ocorrência depois de "apos" segundos). */
+  const F = (frase, apos = 0) => { const Q = frase.split(/\s+/).map(nz); for (let i = 0; i + Q.length <= W.length; i++) { if (W[i].start < apos) continue; if (Q.every((q, j) => nz(W[i + j].text) === q)) return W[i].start; } throw new Error('F: "' + frase + '" não achado depois de ' + apos); };
+  const IC = {
+    alerta: '<svg viewBox="0 0 48 48"><path d="M24 4L45 42H3z" fill="#FFD23C" stroke="#1B1420" stroke-width="4" stroke-linejoin="round"/><path d="M24 17v12" stroke="#1B1420" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="35" r="3" fill="#1B1420"/></svg>',
+    check: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#38D27A" stroke="#1B1420" stroke-width="4"/><path d="M13 25l7 7 15-15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    x: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#FF4A4A" stroke="#1B1420" stroke-width="4"/><path d="M16 16l16 16M32 16L16 32" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>',
+    coracao: '<svg viewBox="0 0 48 48"><path d="M24 42C6 30 4 18 12 12c5-4 10-2 12 3 2-5 7-7 12-3 8 6 6 18-12 30z" fill="#FF4A6A" stroke="#1B1420" stroke-width="4" stroke-linejoin="round"/></svg>',
+    relogio: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff" stroke="#1B1420" stroke-width="4"/><path d="M24 12v13l8 5" fill="none" stroke="#1B1420" stroke-width="4" stroke-linecap="round"/></svg>',
+    ideia: '<svg viewBox="0 0 48 48"><path d="M24 4a14 14 0 0 0-8 25v6h16v-6A14 14 0 0 0 24 4z" fill="#FFE45A" stroke="#1B1420" stroke-width="4"/><path d="M17 41h14" stroke="#1B1420" stroke-width="4" stroke-linecap="round"/></svg>',
+    fone: '<svg viewBox="0 0 48 48"><rect x="13" y="3" width="22" height="42" rx="5" fill="#2A2E3A" stroke="#1B1420" stroke-width="3"/><rect x="16" y="9" width="16" height="28" rx="2" fill="#7FD0FF"/></svg>',
+    gota: '<svg viewBox="0 0 40 52"><path d="M20 3C14 14 5 24 5 33a15 15 0 0 0 30 0C35 24 26 14 20 3z" fill="#E8323A" stroke="#1B1420" stroke-width="4"/></svg>',
+    zzz: '<svg viewBox="0 0 48 48"><text x="4" y="40" font-family="Inter" font-weight="900" font-size="34" fill="#9FD8FF" stroke="#1B1420" stroke-width="3" paint-order="stroke">Zz</text></svg>',
+  };
+  let lado = 0;
+  /** ADESIVO: cartão branco grosso, torto, que entra pulando, flutua e sai encolhendo. */
+  const adesivo = (a, b, txt, { pos, top = 230, cor = '#FFFFFF', tc = '#1B1420', icone, sub, som = 'pop', rot } = {}) => {
+    if (!(b > a + .8 && b - a < 14)) throw new Error('tempo ruim: ' + a + '→' + b);
+    const dir = pos || (lado++ % 2 ? 'esq' : 'dir'); const r = rot ?? (dir === 'dir' ? 3 : -3);
+    const st = dir === 'dir' ? `right:70px;top:${top}px` : dir === 'esq' ? `left:70px;top:${top}px` : `left:0;width:1920px;text-align:center;top:${top}px`;
+    const i = clip('ade', a, b, `<div class="adeb" style="background:${cor};color:${tc};transform:rotate(${r}deg)">${icone ? IC[icone] : ''}<div><div class="adet">${txt}</div>${sub ? `<div class="ades">${sub}</div>` : ''}</div></div>`, st);
+    J.push(`tl.fromTo("#${i} .adeb",{scale:0,rotation:${r * 4}},{scale:1,rotation:${r},duration:.42,ease:"back.out(2.6)"},${f2(a)});`);
+    J.push(`tl.to("#${i} .adeb",{y:-10,duration:.9,repeat:${Math.max(1, Math.floor((b - a - .7) / .9))},yoyo:true,ease:"sine.inOut"},${f2(a + .42)});`);
+    J.push(`tl.to("#${i} .adeb",{scale:0,opacity:0,duration:.22,ease:"back.in(2)"},${f2(b - .22)});`);
+    if (som) SFX.push([a, som]);
+    const w = Math.min(760, 150 + txt.replace(/<[^>]+>/g, '').length * 26), h = sub ? 150 : 100; const x0 = dir === 'dir' ? 1850 - w : dir === 'esq' ? 70 : 960 - w / 2;
+    R.push({ id: 'adesivo ' + txt.replace(/<[^>]+>/g, ''), a, b, r: [x0, top, x0 + w, top + h] }); return i;
+  };
+  /** ONOMATOPEIA: palavra de quadrinho com estrela de explosão atrás, entra batendo e treme. */
+  const onoma = (a, txt, { x = 1460, y = 330, cor = '#FFD23C', size = 96, dur = 1.3, rot = -8, som = 'tum', fundo = '#FF4A4A' } = {}) => {
+    size = Math.min(size, Math.floor(390 / (txt.length * .62)));
+    const b = a + dur; const pts = []; for (let k = 0; k < 24; k++) { const ang = k / 24 * Math.PI * 2, rr = k % 2 ? 120 : 200; pts.push(`${f2(220 + Math.cos(ang) * rr * 1.25)},${f2(200 + Math.sin(ang) * rr)}`); }
+    const i = clip('ono', a, b, `<svg class="onos" viewBox="0 0 440 400"><polygon points="${pts.join(' ')}" fill="${fundo}" stroke="#1B1420" stroke-width="10" stroke-linejoin="round"/></svg><span class="onot" style="font-size:${size}px;color:${cor};-webkit-text-stroke-color:${/^#(1|2|0)/.test(cor) ? '#FFFFFF' : '#1B1420'}">${txt}</span>`, `left:${x - 220}px;top:${y - 200}px;transform:rotate(${rot}deg)`);
+    J.push(`tl.fromTo("#${i} .onos",{scale:0,rotation:-40},{scale:1,rotation:0,duration:.25,ease:"back.out(3)"},${f2(a)});`);
+    J.push(`tl.fromTo("#${i} .onot",{scale:2.4,opacity:0},{scale:1,opacity:1,duration:.18,ease:"power4.in"},${f2(a + .04)});`); tremida(`#${i} .onot`, a + .22, 10);
+    J.push(`tl.to("#${i}",{scale:0,opacity:0,duration:.2,ease:"back.in(2)"},${f2(b - .2)});`);
+    if (som) SFX.push([a, som]); R.push({ id: 'onoma ' + txt, a, b, r: [x - 250, y - 160, x + 250, y + 160] }); return i;
+  };
+  /** BALÃO de pensamento/fala (branco, rabinho), texto escrito à mão. */
+  const balao = (a, b, txt, { x = 1350, y = 250, w = 520, pensa = true } = {}) => {
+    if (!(b > a + .8 && b - a < 14)) throw new Error('tempo ruim: ' + a + '→' + b);
+    const i = clip('bal', a, b, `<div class="balb" style="width:${w}px">${esc(txt)}</div>${pensa ? '<i class="bal1"></i><i class="bal2"></i>' : '<i class="balr"></i>'}`, `left:${x}px;top:${y}px`);
+    J.push(`tl.fromTo("#${i}",{scale:0,transformOrigin:"20% 100%"},{scale:1,duration:.35,ease:"back.out(2.4)"},${f2(a)});`); fadeOut(`#${i}`, b, .25); SFX.push([a, 'pop']);
+    R.push({ id: 'balao ' + txt, a, b, r: [x, y, x + w, y + 150] }); return i;
+  };
+  /** LISTA que vai entrando item por item (cada item no tempo da palavra). itens: [[t, texto, icone]] */
+  const lista = (a, b, titulo, itens, { pos = 'dir', top = 200, cor = '#FFD23C' } = {}) => {
+    if (!(b > a + .8 && b - a < 14)) throw new Error('tempo ruim: ' + a + '→' + b);
+    const st = pos === 'dir' ? `right:60px;top:${top}px` : `left:60px;top:${top}px`;
+    const i = clip('lis', a, b, `<div class="lisb" style="border-color:${cor}"><div class="lish" style="color:${cor}">${titulo}</div>${itens.map(([t, x, ic], k) => `<div class="lisi" id="li${n}_${k}">${IC[ic || 'check']}<span>${x}</span></div>`).join('')}</div>`, st);
+    const base = n - 1; J.push(`tl.fromTo("#${i} .lisb",{opacity:0,x:${pos === 'dir' ? 80 : -80}},{opacity:1,x:0,duration:.3,ease:"power3.out"},${f2(a)});`);
+    itens.forEach(([t], k) => { J.push(`tl.fromTo("#li${base}_${k}",{opacity:0,x:40,scale:.6,height:0,marginTop:0},{opacity:1,x:0,scale:1,height:58,marginTop:14,duration:.28,ease:"back.out(2.4)"},${f2(t)});`); SFX.push([t, 'check']); });
+    fadeOut(`#${i} .lisb`, b, .3); const x0 = pos === 'dir' ? 1860 - 600 : 60; R.push({ id: 'lista ' + titulo, a, b, r: [x0, top, x0 + 600, top + 80 + 70 * itens.length] }); return i;
+  };
+
+  // ---------------- abertura ----------------
+  adesivo(F('nunca nem uma vez') - .1, F('e por que todo') - .1, 'NUNCA NO PRÓPRIO CORPO?!', { icone: 'alerta', pos: 'dir', top: 240 });
+  adesivo(F('um segundo antes'), F('ele ouvia o mesmo') + .2, '1 SEGUNDO ANTES…', { icone: 'relogio', pos: 'esq', top: 260 });
+  // ---------------- dia 1 · Valdir ----------------
+  onoma(F('dor nas costas'), 'AI!', { x: 1480, y: 330, size: 130, rot: -10 });
+  onoma(F('é um bigode', 30) + .25, 'BIGODE?!', { x: 470, y: 330, size: 92, rot: 8, fundo: '#FF9A3C', cor: '#FFFFFF' });
+  adesivo(F('mão grossa'), F('e no espelho do') - .1, 'MÃO DE QUEM TRABALHA', { sub: 'calo + aliança', icone: 'alerta', pos: 'dir', top: 240 });
+  onoma(F('e no espelho do') + .7, 'PLOFT!', { x: 1450, y: 360, size: 100, rot: 10, fundo: '#FFFFFF', cor: '#FF4A4A' });
+  adesivo(F('cinquenta e oito anos'), F('o nome dele') + .3, '17 ANOS → 58 ANOS', { pos: 'centro', top: 210, cor: '#FFD23C', som: 'tum' });
+  onoma(F('buzinando'), 'BI-BIIIII!', { x: 1430, y: 330, size: 84, rot: -6, fundo: '#FFD23C', cor: '#1B1420' });
+  adesivo(F('nunca tinha dirigido'), F('e agora tava sentado') + .2, 'JÁ DIRIGIU? NUNCA.', { icone: 'x', pos: 'esq', top: 240 });
+  adesivo(F('tamanho de uma pizza'), F('com cinquenta pessoas'), 'VOLANTE TAMANHO PIZZA', { pos: 'dir', top: 240, cor: '#FFE45A' });
+  adesivo(F('com cinquenta pessoas'), F('deixou o ônibus') - .1, '50 PESSOAS OLHANDO', { icone: 'relogio', pos: 'esq', top: 240 });
+  onoma(F('subiu na calçada'), 'TRUMM!', { x: 1450, y: 330, size: 100, rot: 8 });
+  onoma(F('quase levou um ponto'), 'SCRAAAPE!', { x: 470, y: 330, size: 78, rot: -8, fundo: '#FFD23C', cor: '#1B1420' });
+  adesivo(F('não ter importância'), F('ele já tava fechando') + .1, 'GUARDA ESSE MOMENTO', { icone: 'alerta', pos: 'centro', top: 200, cor: '#FFD23C' });
+  onoma(F('gritando pra esperar') + .2, 'ESPERA!!', { x: 1470, y: 320, size: 96, rot: 6, fundo: '#FF7AB6', cor: '#FFFFFF' });
+  adesivo(F('olhou a menina'), F('e esperou') - .05, 'ESPERA OU VAI?', { pos: 'centro', top: 200, cor: '#FFFFFF', som: 'tique' });
+  // ---------------- dia 2 · Bia ----------------
+  onoma(F('unha pintada') + .1, 'UNHA PINTADA?!', { x: 1430, y: 330, size: 66, rot: -6, fundo: '#FF7AB6', cor: '#FFFFFF' });
+  adesivo(F('celular desbloqueia'), F('e a tela mostra') + .3, 'DESBLOQUEADO PELO ROSTO', { icone: 'fone', pos: 'esq', top: 240 });
+  adesivo(F('o lugar onde as pessoas'), F('e assim que o') + .2, 'HEMOCENTRO = ONDE SE DOA SANGUE', { icone: 'gota', pos: 'dir', top: 240 });
+  adesivo(F('cirurgia marcada'), F('o sangue o negativo é') - .2, 'CIRURGIA EM 5 DIAS', { icone: 'relogio', pos: 'esq', top: 240, cor: '#FFDADA' });
+  lista(F('ninguém atendia') - .2, F('até que ele teve') - .1, 'LIGAÇÕES', [[F('ninguém atendia'), 'NINGUÉM ATENDE', 'x'], [F('caixa postal'), 'CAIXA POSTAL', 'x'], [F('número errado'), 'NÚMERO ERRADO', 'x'], [F('achou que era golpe'), '"É GOLPE!"', 'x']], { pos: 'dir', top: 190, cor: '#FF7AB6' });
+  onoma(F('teve uma ideia'), 'IDEIA!', { x: 1460, y: 330, size: 110, rot: 6, fundo: '#FFE45A', cor: '#1B1420', som: 'ding' });
+  // ---------------- dia 3 · Rafa ----------------
+  adesivo(F('pôster de time'), F('e no espelho a') - .1, 'QUARTO DE QUEM?', { pos: 'dir', top: 240, cor: '#C4D2EC' });
+  onoma(F('não não não') + .1, 'NÃÃÃO!', { x: 1450, y: 330, size: 120, rot: -8, fundo: '#9DB4D6', cor: '#FFFFFF' });
+  lista(F('que ninguém sabia') - .3, F('e no celular dele') - .1, 'O QUE NINGUÉM SABIA', [[F('geladeira'), 'GELADEIRA VAZIA', 'alerta'], [F('o pai tinha'), 'O PAI FOI EMBORA', 'alerta'], [F('a mãe trabalhava'), 'MÃE COM 2 EMPREGOS', 'alerta'], [F('lavando carro'), 'LAVA CARRO À NOITE', 'alerta']], { pos: 'dir', top: 190, cor: '#9DB4D6' });
+  onoma(F('melhora de quê'), '?!', { x: 1480, y: 320, size: 160, rot: 8, fundo: '#9DB4D6', cor: '#FFFFFF' });
+  lista(F('duas coisas') - .1, F('e ele dentro do corpo') + .2, 'A ESCOLA SÓ FALA DE', [[F('o vídeo viral'), 'O VÍDEO VIRAL', 'fone'], [F('tava faltando'), 'O GUILHERME SUMIDO', 'alerta']], { pos: 'esq', top: 190, cor: '#FFD23C' });
+  onoma(F('não entendeu nenhuma') + .3, '??', { x: 1480, y: 320, size: 150, rot: -6, fundo: '#FFFFFF', cor: '#1B1420' });
+  onoma(F('negativo ele foi direto') - .2, 'O NEGATIVO!', { x: 1430, y: 320, size: 70, rot: -6, fundo: '#E8323A', cor: '#FFFFFF', som: 'tumGrande' });
+  adesivo(F('o guilherme levou o formulário'), F('foi dormir no colchão') + .1, 'FALTA 1 ASSINATURA', { icone: 'alerta', pos: 'esq', top: 240 });
+  adesivo(F('maior inimigo dele'), F('e à meia-noite o bipe agora') - .2, 'NA CAMA DO INIMIGO', { icone: 'zzz', pos: 'dir', top: 240, cor: '#C4D2EC' });
+  // ---------------- dia 4 · Dona Sônia ----------------
+  onoma(F('com o pé doendo'), 'AI, O PÉ!', { x: 1460, y: 330, size: 84, rot: 8, fundo: '#FFD23C', cor: '#1B1420' });
+  adesivo(F('comendo pão puro'), F('mãe eu deixei') - .1, 'CAFÉ DA MANHÃ: PÃO PURO', { pos: 'esq', top: 240, cor: '#FFF0C0' });
+  adesivo(F('eu queria doar'), F('e o guilherme no corpo da mãe') + .3, 'ELE QUER DOAR!', { icone: 'gota', pos: 'dir', top: 240, som: 'ding' });
+  onoma(F('assinou o papel'), 'ASSINADO!', { x: 1450, y: 330, size: 84, rot: -8, fundo: '#38D27A', cor: '#FFFFFF', som: 'check' });
+  adesivo(F('orgulho de você'), F('que isso mãe') - .1, 'ORGULHO', { icone: 'coracao', pos: 'esq', top: 240, cor: '#FFE8F0' });
+  adesivo(F('abraço desajeitado'), F('e o guilherme dentro daquele') + 1.0, 'ABRAÇO DESAJEITADO', { icone: 'coracao', pos: 'dir', top: 240 });
+  // ---------------- dia 5 · Helena ----------------
+  onoma(F('olho ardendo') - .2, 'BZZZT', { x: 1470, y: 320, size: 90, rot: -6, fundo: '#5CD68A', cor: '#FFFFFF' });
+  onoma(F('doutora helena centro') - .1, 'DOUTORA HELENA!', { x: 470, y: 320, size: 56, rot: 6, fundo: '#FFFFFF', cor: '#1B1420', dur: 1.6 });
+  adesivo(F('carta de demissão pronta'), F('ela ia largar') + 1.2, 'CARTA DE DEMISSÃO: PRONTA', { icone: 'alerta', pos: 'dir', top: 240, cor: '#FFDADA' });
+  onoma(F('errando nome de remédio'), 'ERRO!', { x: 470, y: 330, size: 110, rot: -8, fundo: '#FF2A2A', cor: '#FFFFFF' });
+  lista(F('apagou a carta') - .2, F('dormiu a tarde inteira') - .1, 'O QUE ELE FEZ', [[F('apagou a carta'), 'APAGOU A DEMISSÃO', 'check'], [F('ligou pra chefia'), 'PEDIU FOLGA', 'check'], [F('desligou o celular'), 'DESLIGOU O CELULAR', 'check'], [F('e foi pra casa'), 'FOI DORMIR', 'check']], { pos: 'dir', top: 190, cor: '#5CD68A' });
+  onoma(F('dormiu a tarde inteira'), 'ZZZ…', { x: 1470, y: 330, size: 110, rot: 6, fundo: '#9FD8FF', cor: '#FFFFFF', som: 'swell' });
+  // ---------------- dia 6 · Dona Ana ----------------
+  lista(F('não sente dor') - .2, F('ele sente o cheiro') - .05, 'HOJE NÃO TEM', [[F('não sente dor'), 'DOR', 'x'], [F('nem bigode'), 'BIGODE', 'x'], [F('nem cabelo comprido'), 'CABELO COMPRIDO', 'x']], { pos: 'dir', top: 190, cor: '#EAF3FF' });
+  adesivo(F('cheiro de álcool'), F('e escuta o bipe') - .1, 'CHEIRO DE HOSPITAL', { pos: 'esq', top: 240, cor: '#EAF3FF' });
+  adesivo(F('nunca trocou de corpo'), F('o corpo dele tava') + .2, 'NÃO FOI POR ACASO', { icone: 'alerta', pos: 'centro', top: 200, cor: '#FFFFFF', som: 'swell' });
+  adesivo(F('era o monitor'), F('dona ana a senhora') - .1, 'O BIPE = O CORAÇÃO DELE', { icone: 'coracao', pos: 'centro', top: 200, cor: '#DFFFE8', som: 'tumGrande' });
+  adesivo(F('esperando o sangue'), F('e o guilherme no corpo da própria') + .3, 'SANGUE: AINDA NÃO CHEGOU', { icone: 'gota', pos: 'dir', top: 240, cor: '#FFDADA' });
+  adesivo(F('tentando se salvar'), F('mas ainda faltava') + .2, 'ELE TAVA SE SALVANDO', { pos: 'centro', top: 200, cor: '#FFD23C', som: 'swell' });
+  adesivo(F('às onze da noite'), F('alguém bateu') + .1, '23:00', { icone: 'relogio', pos: 'esq', top: 240 });
+  onoma(F('alguém bateu na porta'), 'TOC TOC', { x: 1460, y: 330, size: 96, rot: -6, fundo: '#FFFFFF', cor: '#1B1420', som: null });
+  adesivo(F('com um curativo no braço'), F('o rafa dona') + .2, 'CURATIVO NO BRAÇO = DOOU', { icone: 'gota', pos: 'esq', top: 240, cor: '#FFDADA' });
+  onoma(F('meu sangue é o negativo'), 'O NEGATIVO!', { x: 1430, y: 320, size: 70, rot: 6, fundo: '#E8323A', cor: '#FFFFFF', som: 'tumGrande' });
+  adesivo(F('só levantou e abraçou'), F('e à meia-noite pela') + .1, 'O MESMO ABRAÇO', { icone: 'coracao', pos: 'dir', top: 240 });
+  // ---------------- dia 7 ----------------
+  adesivo(F('a cirurgia deu certo'), F('na porta do quarto', 560) + .3, 'CIRURGIA: DEU CERTO', { icone: 'check', pos: 'esq', top: 240, cor: '#DFFFE8', som: 'ding' });
+  adesivo(F('descansada'), F('a bia a estagiária') + .1, 'DRA. HELENA · DESCANSADA', { icone: 'check', pos: 'dir', top: 240, cor: '#DFFFE8' });
+  adesivo(F('o seu valdir que ouviu'), F('e lá atrás') + .1, 'SEU VALDIR · NO ALMOÇO', { icone: 'check', pos: 'dir', top: 240, cor: '#FFE6C0' });
+  adesivo(F('sem saber se podia'), F('engraçado menino') - .05, 'O RAFA TAMBÉM VEIO', { icone: 'coracao', pos: 'esq', top: 240 });
+  adesivo(F('um residente sem experiência') - .2, F('e aí deitado') + .1, 'SE ELA TIVESSE IDO…', { icone: 'alerta', pos: 'dir', top: 240, cor: '#FFDADA' });
+  onoma(F('para mano palito') + .3, 'PALITO!', { x: 1460, y: 330, size: 96, rot: -8, fundo: '#9DB4D6', cor: '#FFFFFF' });
+  adesivo(F('quem ia acreditar'), F('mas ele aprendeu') + .1, 'QUEM IA ACREDITAR?', { pos: 'centro', top: 200, cor: '#FFFFFF', som: 'tique' });
   const css = `
 @font-face{font-family:'Caveat';src:url('assets/fonts/caveat-700.woff2');font-weight:700}
 .capg{top:868px!important}
@@ -233,6 +360,15 @@ export function envUI(W) {
 .leque{position:absolute;left:0;width:1920px;display:flex;justify-content:center;gap:18px}
 .lqc{width:200px;height:230px;background:#0A0E16EE;border:4px solid;border-radius:18px;font:900 34px Inter;color:#fff;text-align:center;overflow:hidden;box-shadow:0 10px 26px #000a}.lqd{font:900 26px 'IBM Plex Mono',monospace;color:#1B1420;padding:10px 0;margin-bottom:58px}
 .cmt{position:absolute;left:0;width:1920px;text-align:center}.cmtb{display:inline-flex;align-items:center;gap:24px;background:#0A0E16EE;border:3px solid #ffffff55;border-radius:28px;padding:12px 34px}.cmtb svg{width:90px;height:80px}.cmtb span{font:900 46px Inter;color:#fff}
+.ade{position:absolute}.adeb{display:inline-flex;align-items:center;gap:16px;border:6px solid #1B1420;border-radius:22px;padding:14px 28px;box-shadow:8px 10px 0 #1B1420AA;white-space:nowrap}
+.adeb svg{width:64px;height:64px;flex:none}.adet{font:900 46px/1.05 Inter;letter-spacing:-.01em;white-space:nowrap}.ades{font:800 30px Inter;opacity:.75;margin-top:4px}
+.ono{position:absolute;width:440px;height:400px}.onos{position:absolute;inset:0;width:440px;height:400px;filter:drop-shadow(0 10px 0 #0006)}
+.onot{position:absolute;left:0;top:0;width:440px;height:400px;display:flex;align-items:center;justify-content:center;font-family:Inter;font-weight:900;letter-spacing:-.02em;-webkit-text-stroke:12px #1B1420;paint-order:stroke fill;white-space:nowrap}
+.bal{position:absolute}.balb{background:#fff;border:6px solid #1B1420;border-radius:60px;padding:24px 34px;font:700 54px/1.1 Caveat;color:#1B1420;box-shadow:6px 8px 0 #0005;text-align:center}
+.bal1,.bal2,.balr{position:absolute;display:block;background:#fff;border:5px solid #1B1420;border-radius:50%}.bal1{width:40px;height:40px;left:60px;bottom:-46px}.bal2{width:22px;height:22px;left:34px;bottom:-78px}
+.balr{width:0;height:0;border-radius:0;border:0;border-left:26px solid transparent;border-right:26px solid transparent;border-top:44px solid #1B1420;left:70px;bottom:-40px;background:none}
+.lis{position:absolute}.lisb{width:600px;background:#0A0E16EE;border:5px solid;border-radius:22px;padding:16px 24px 20px;box-shadow:0 14px 34px #000a}.lish{font:900 30px 'IBM Plex Mono',monospace;letter-spacing:.1em}
+.lisi{display:flex;align-items:center;gap:16px;margin-top:14px;font:900 44px Inter;color:#fff;white-space:nowrap}.lisi svg{width:54px;height:54px;flex:none}
 `;
   return { H, J, R, css, SFX, T };
 }

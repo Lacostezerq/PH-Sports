@@ -5,7 +5,11 @@ import { sentado } from './cf.js';
 export { sentado };
 
 /** Ponto no espaço da cabeça do personagem (x lado, y altura, z frente) → mundo [x,y,z]. */
-export const P = (k, x = 0, y = .25, z = 0) => { k.headG.updateWorldMatrix(true, false); const v = k.headG.localToWorld(new THREE.Vector3(x, y, z)); return [v.x, v.y, v.z]; };
+export const P = (k, x = 0, y = .25, z = 0) => { // a mira ignora o balanço automático (vida/energia): a câmera não chacoalha junto com a cabeça
+  const H = k.headG.rotation, To = k.torsoG.rotation, V = k._viva && k._viva.d, en = k._en || { dx: 0, dy: 0, dz: 0 }; const s = [H.x, H.y, H.z, To.x, To.y, To.z];
+  if (V) { H.x -= V[0]; H.y -= V[1]; H.z -= V[2]; To.x -= V[3]; To.z -= V[4]; } To.x -= en.dx; To.y -= en.dy; To.z -= en.dz;
+  k.headG.updateWorldMatrix(true, false); const v = k.headG.localToWorld(new THREE.Vector3(x, y, z));
+  H.set(s[0], s[1], s[2]); To.set(s[3], s[4], s[5]); k.headG.updateWorldMatrix(true, false); return [v.x, v.y, v.z]; };
 /** Ponto no espaço de uma mão. */
 export const PM = (k, lado = 'R', x = 0, y = -.06, z = 0) => { const h = k.hands[lado]; h.updateWorldMatrix(true, false); const v = h.localToWorld(new THREE.Vector3(x, y, z)); return [v.x, v.y, v.z]; };
 /** Ponto no espaço do corpo (raiz). */

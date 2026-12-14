@@ -17,3 +17,6 @@ export const falando = (quem, t) => F.falas.some(f => f.quem === quem && t >= f.
 /** Tempo de início da palavra de índice i (ver PALAVRAS_IDX.txt). */
 export const w = (i) => W[i].start;
 export const we = (i) => W[i].end;
+
+/** Envelope suave 0..1 de quem está falando (sobe e desce em .3 s, sem tremer sílaba a sílaba). */
+export function envFala(quem, t) { let m = 0; for (const f of F.falas) { if (f.quem !== quem || t < f.start - .3 || t > f.end + .4) continue; const a = Math.min(1, (t - f.start + .3) / .45, (f.end + .4 - t) / .5); if (a > m) m = a; } return m * m * (3 - 2 * m); }

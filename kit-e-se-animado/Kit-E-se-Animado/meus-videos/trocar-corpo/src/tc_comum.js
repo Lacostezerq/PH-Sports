@@ -66,3 +66,6 @@ export function deLado(k, x, y, z, ry = 0) { k.root.rotation.order = 'YXZ'; k.ro
 export const squash = (k, t, t0, f = 1) => { const u = clamp((t - t0) / .45); const s = u > 0 && u < 1 ? Math.sin(u * Math.PI * 2) * Math.exp(-u * 3) * .18 * f : 0; k.headG.scale.set(1 - s * .6, 1 + s, 1 - s * .6); };
 /** Respiração visível no peito. */
 export const respira = (t, f = 1, hz = .3) => ({ bob: Math.sin(t * hz * 6.28) * .006 * f, lean: Math.sin(t * hz * 6.28) * 1.2 * f });
+
+/** Esconde quem estiver colado na câmera (corpo a menos de d metros), menos os da lista "fica". */
+export function tiraDaFrente(c, cm, fica = [], d = 1.1) { const v = new THREE.Vector3(); c.traverse((n) => { const k = n.userData && n.userData.ator; if (!k || fica.includes(k)) return; k.torsoG.getWorldPosition(v); if (v.distanceTo(cm.position) < d) k.root.visible = false; }); }

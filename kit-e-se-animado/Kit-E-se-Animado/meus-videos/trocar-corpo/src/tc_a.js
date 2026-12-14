@@ -1,7 +1,7 @@
 // BLOCO A — abertura (0 a 30 s) e dia 1 no corpo do Valdir: quarto, banheiro, colega, ônibus e a Bia (até 110.9 s).
 import * as THREE from 'three';
 import { cena, cam, ator, rosto, clamp, lerp, smooth, easeIO, easeOut, deitado, emPe, fixo, traj, G, soma, vivo, vivoS, andar, correr, sprite, jato, chacoalha,
-  D1, D1N, MEMO, almaOn, almaGui, lembraPose, squash, respira } from './tc_comum.js';
+  D1, D1N, MEMO, almaOn, almaGui, lembraPose, squash, respira, tiraDaFrente } from './tc_comum.js';
 import * as L from './tc_lugares.js';
 import * as E from './tc_elenco.js';
 import { P, PM, PR, vai, mixP, vazioAzul, fechaOlho, meiaNoite, sentado } from './tc_planos.js';
@@ -151,7 +151,7 @@ export const ONIBUS = [
   // 71.2–74.5 "com cinquenta pessoas atrás olhando o relógio": a câmera gira para trás, todos olham o relógio juntos; o dominó balança no retrovisor
   cena(71.2, 74.5, { fov: 46 }, (c) => { const S = cenaOnibus(c, { passageiros: 20 });
     return (t, k, cm, u) => { S.R.g.position.z = u * 1.5; S.bus.anda(t, u * 1.5); dirige(S, t); rosto(S.v, null, t, 'medo'); const r = smooth(clamp((t - 72.6) / .35)); passageiros(S, t, { relogio: r });
-      const a = lerp(-.3, PI - .1, easeIO(clamp(u / 1.4))); const cx = BUS_X + .05, cz = -4.6; cam(cm, [[0, [cx + Math.sin(a) * .5, 1.95, cz - Math.cos(a) * .5]], [1, [cx + Math.sin(a) * .5, 1.95, cz - Math.cos(a) * .5]]], [[0, [cx + Math.sin(a) * 4, 1.4, cz - Math.cos(a) * 4]], [1, [cx + Math.sin(a) * 4, 1.4, cz - Math.cos(a) * 4]]], 0, 0, 0); return D1; }; }),
+      const a = lerp(-.3, PI - .1, easeIO(clamp((u - .3) / .55))); const cx = BUS_X + .05, cz = -3.7; cam(cm, [[0, [cx + Math.sin(a) * .12, 1.9, cz - Math.cos(a) * .12]], [1, [cx + Math.sin(a) * .12, 1.9, cz - Math.cos(a) * .12]]], [[0, [cx + Math.sin(a) * 4, 1.4, cz - Math.cos(a) * 4]], [1, [cx + Math.sin(a) * 4, 1.4, cz - Math.cos(a) * 4]]], 0, 0, 0); return D1; }; }),
   // 74.5–77.7 "deixou o ônibus morrer três vezes na primeira esquina": três trancos, todo mundo vai pra frente junto (contador UI 1-2-3)
   cena(74.5, 77.7, { fov: 44 }, (c) => { const S = cenaOnibus(c, { passageiros: 16 });
     return (t, k, cm) => { const tr = [75.4, 75.8 + .35, 76.4 + .5].reduce((s, t0) => s + (t > t0 ? Math.exp(-(t - t0) * 7) * Math.sin(clamp((t - t0) / .3) * PI) : 0), 0); S.bus.anda(t, 0, 1 + tr * 3); S.bus.position.z = -tr * .08;
@@ -170,14 +170,14 @@ export const ONIBUS = [
   // 81.1–82.9 PASSAGEIRO: "Ô, motorista, tá bêbado?": de terno, segurando a barra e apontando o relógio
   cena(81.1, 82.9, { fov: 34 }, (c) => { const S = cenaOnibus(c, { passageiros: 8 }); const p = ator(c, E.PASSAGEIRO, BUS_X + .05, -3.3, PI);
     return (t, k, cm) => { S.bus.anda(t, 0); passageiros(S, t); dirige(S, t); p.pose({ shR: [168, 8], elR: 20, shL: [70, -30], elL: 95, lean: -4, headX: -4 }); alcanca(p, 'R', [BUS_X + .42, 2.3, -3.25], { shR: [160, 10], elR: 20 }, { cot: 10 }); rosto(p, 'pa', t, 'bravo');
-      vai(cm, P(p, .45, .1, 1.5), P(p, .35, .1, 1.25), P(p, 0, 0, 0), P(p, 0, 0, 0), k); return D1; }; }),
+      const h = P(p, 0, .1, 0); vai(cm, [BUS_X + .12, h[1] - .05, -4.85], [BUS_X + .08, h[1] - .02, -4.5], h, h, k); tiraDaFrente(c, cm, [p], 1.15); return D1; }; }),
   // 82.9–86.0 "Mas foi no ponto do hospital": o ônibus parando no ponto HOSPITAL / HEMOCENTRO, prédio branco atrás
   cena(82.9, 86.0, { fov: 40 }, (c) => { const S = cenaOnibus(c, { passageiros: 0, zPonto: -12, ponto: true }); S.R.ponto.rotation.y = PI / 2;
     return (t, k, cm, u) => { const q = easeOut(clamp(u / 2.4)); const z = lerp(14, -9.5, q); S.bus.position.set(BUS_X + .4, 0, z); S.bus.anda(t, -z); dirige(S, t);
       traj(cm, [-1.5, 1.5, -19], [-1, 1.6, -18], [4, 2.5, -8], [4.5, 2.2, -10], easeIO(k)); return { ...D1, sat: 1.05 }; }; }),
   // 86.0–88.0 "que parecia não ter importância nenhuma": Valdir solta o ar, aliviado (câmera parada demais? não: desliza)
   cena(86.0, 88.0, { fov: 36 }, (c) => { const S = cenaOnibus(c, { passageiros: 6 });
-    return (t, k, cm) => { S.bus.anda(t, 0, .2); dirige(S, t, { lean: 0, headX: -6 }); rosto(S.v, null, t, 'feliz', { mouth: { open: .2, round: 1 } }); passageiros(S, t); vai(cm, P(S.v, .5, .25, .95), P(S.v, .35, .2, .8), P(S.v, 0, .05, 0), P(S.v, 0, .05, 0), k); return D1; }; }),
+    return (t, k, cm) => { S.bus.anda(t, 0, .2); dirige(S, t, { lean: 0, headX: -6 }); rosto(S.v, null, t, 'feliz', { mouth: { open: .2, round: 1 } }); passageiros(S, t); vai(cm, P(S.v, .12, .25, .95), P(S.v, .06, .2, .8), P(S.v, 0, .05, 0), P(S.v, 0, .05, 0), k); return D1; }; }),
   // 88.0–89.5 "ele já tava fechando a porta": o dedo aperta o botão, a porta começa a fechar
   cena(88.0, 89.5, { fov: 30 }, (c) => { const S = cenaOnibus(c, { passageiros: 0 });
     return (t, k, cm, u) => { S.bus.anda(t, 0, .2); dirige(S, t, { soltaR: true, pose: { shR: [50, -20], elR: 40 } }); S.bus.updateMatrixWorld(true); const b = S.U.botao.getWorldPosition(new THREE.Vector3()).toArray(); const ap = clamp((u - .3) / .2);

@@ -36,15 +36,15 @@ export function cam(c, P, Q, u, roll = 0, viva = CUR.viva) {
   if (viva > 0) { const t = uT.value, d = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
     const k = Math.min(1, Math.max(0, (t - CUR.t0) / Math.max(.5, CUR.t1 - CUR.t0)));
     const longo = CUR.t1 - CUR.t0 > 6.5 && k > .5 ? .2 * viva : 0; // plano longo: corte de aproximação no meio
-    const push = .05 * viva * (k * k * (3 - 2 * k)) + longo; for (let i = 0; i < 3; i++) p[i] += (q[i] - p[i]) * push;
-    const a = d * .011 * viva; p[0] += nz(t, 1) * a; p[1] += nz(t, 4) * a * .7; p[2] += nz(t, 7) * a * .5; q[0] += nz(t, 9) * a * .35; q[1] += nz(t, 12) * a * .3;
+    const push = .09 * viva * (k * k * (3 - 2 * k)) + longo; for (let i = 0; i < 3; i++) p[i] += (q[i] - p[i]) * push;
+    const a = d * .016 * viva; p[0] += nz(t, 1) * a; p[1] += nz(t, 4) * a * .7; p[2] += nz(t, 7) * a * .5; q[0] += nz(t, 9) * a * .35; q[1] += nz(t, 12) * a * .3;
     roll += nz(t, 15) * .006 * viva; }
   // rosto na mira: afasta a câmera até a cabeça ocupar no máximo ~40% da altura da tela
   if (CUR.scene && CUR.perto !== true) { const L = atoresDa(CUR.scene); for (const k of L) { if (!k.root.visible) continue; k.headG.getWorldPosition(_v); _v.y += .26 * (k.root.scale.x || 1);
       if (Math.hypot(_v.x - q[0], _v.y - q[1], _v.z - q[2]) < .45) { const mn = (CUR.perto || .71 * (k.root.scale.x || 1)) / Math.tan(c.fov * Math.PI / 360); const d = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); if (d < mn && d > 1e-3) for (let i = 0; i < 3; i++) p[i] = q[i] + (p[i] - q[i]) * mn / d; break; } } }
   aim(c, p, q, roll); c.userData.alvo = q; }
 import { makeChar3D, pisca } from './motor/char3d.js';
-import { boca } from './fala.js';
+import { boca, envFala } from './fala.js';
 /** Coloca um personagem na cena. */
 export function ator(c, def, x = 0, z = 0, ry = 0, y = 0) { const k = makeChar3D(def); k.place(x, z, y, ry); c.add(k.root); k.seed = Math.abs((x * 13 + z * 7) | 0) % 9; if (def.cicatriz) aplicaCicatriz(k, def.pele); else k.brilho = () => {}; return k; }
 import { aplicaCicatriz } from './cicatriz.js';
@@ -76,7 +76,9 @@ export function rosto(k, quem, t, emo = 'neutro', extra = {}) {
   if (V && H.x === V.r[0] && H.y === V.r[1] && H.z === V.r[2] && To.x === V.r[3] && To.z === V.r[4]) { H.x -= V.d[0]; H.y -= V.d[1]; H.z -= V.d[2]; To.x -= V.d[3]; To.z -= V.d[4]; }
   if (!k.congelado && extra.vivo !== false) { const sd = (k.seed || 0) * 1.7, tl = t * (extra.lento ?? 1), fala = b.open || 0;
     const ol = sacada(tl, sd + 3, 1); const d = [.045 * Math.sin(tl * 1.05 + sd) + fala * .11 * (.6 + .4 * Math.sin(tl * 7.3 + sd)) + ol[1] * .06, .065 * Math.sin(tl * .63 + sd * 2) + fala * .06 * Math.sin(tl * 3.1 + sd) + ol[0] * .12, .04 * Math.sin(tl * .81 + sd * 3) + .03 * Math.sin(tl * 1.9 + sd), .025 * Math.sin(tl * 2.2 + sd), .016 * Math.sin(tl * .9 + sd)];
+    for (let i = 0; i < 5; i++) d[i] *= 1.6;
     H.x += d[0]; H.y += d[1]; H.z += d[2]; To.x += d[3]; To.z += d[4]; k._viva = { d, r: [H.x, H.y, H.z, To.x, To.z] }; } else k._viva = null;
+  energia(k, quem, t, extra);
 
   return k;
 }
@@ -106,3 +108,35 @@ export function fala(k, quem, t, emo = 'neutro', base = {}, amp = 1, extra = {})
 /** Efeitos de cor prontos. */
 export const SEPIA = { sat: .45, tint: '#F4DDB8', vig: .45 };
 export const NOITE = { tint: '#D6DEFF' };
+
+/** ENERGIA: camada extra de movimento em todo boneco (chamada pelo rosto a cada quadro).
+ *  Quem fala gesticula com os braços livres, balança o tronco e acena a cabeça; quem não fala troca o peso, mexe os ombros e olha em volta.
+ *  Só mexe em braço "solto" (pendurado e sem nada na mão) e nunca em quem está deitado: não atravessa objetos nem desfaz abraço/pegada. */
+export let ENERGIA = 1;
+export const setEnergia = (v) => { ENERGIA = v; };
+const _A = ['L', 'R'];
+function energia(k, quem, t, extra) {
+  const R = k.arms && k.arms.L ? k.arms : null; if (!R) return;
+  // só soma quando a pose foi reaplicada neste quadro (assim nunca acumula de um quadro pro outro)
+  if (!k._posou) return; k._posou = false; k._en = null;
+  if (k.congelado || extra.vivo === false || extra.energia === 0 || ENERGIA <= 0 || k.semEnergia) return;
+  let deitado = false; for (let p = k.root; p; p = p.parent) if (Math.abs(p.rotation.x) > .35 || Math.abs(p.rotation.z) > .35) { deitado = true; break; } if (deitado) return;
+  if (!k._hc0) k._hc0 = { L: k.hands.L.children.length, R: k.hands.R.children.length };
+  const sd = (k.seed || 0) * 1.37 + 2, amp = ENERGIA * (extra.energia ?? 1), env = quem ? envFala(quem, t) : 0;
+  // braços soltos: falando, sobem pra frente, dobram e "desenham" a fala; parado, balançam com a respiração
+  for (const s of _A) { const A = R[s], w = s === 'L' ? 1 : -1, sx = A.sh.rotation.x, el = A.el.rotation.x;
+    const livre = sx > -.45 && sx < .3 && el > -.75 && Math.abs(A.sh.rotation.z) < .5 && k.hands[s].children.length <= k._hc0[s];
+    if (!livre) continue; const dom = s === 'R' ? 1 : .6, ph = s === 'R' ? 0 : 1.9;
+    const lift = env * dom * (.45 + .32 * Math.sin(t * 2.4 + sd + ph) + .14 * Math.sin(t * 5.3 + sd)) + (1 - env) * .12 * Math.sin(t * 1.3 + sd + ph);
+    const abre = env * dom * (.18 + .12 * Math.sin(t * 1.9 + sd + ph)) + (1 - env) * .03 * Math.sin(t * .9 + sd);
+    const dob = env * dom * (.8 + .38 * Math.sin(t * 3.1 + sd + ph)) + (1 - env) * .06 * (1 + Math.sin(t * 1.3 + sd + ph));
+    A.sh.rotation.x -= lift * amp; A.sh.rotation.z += w * abre * amp; A.el.rotation.x -= dob * amp; }
+  // o CORPO fala junto: tronco inclina pra frente nas ênfases, balança de lado (troca o peso) e gira pros lados
+  const To = k.torsoG.rotation;
+  const dx = (env * (.06 + .06 * Math.sin(t * 3.3 + sd) + .03 * Math.sin(t * 7.1 + sd)) + (1 - env) * .02 * Math.sin(t * 1.1 + sd)) * amp;
+  const dz = (env * .08 * Math.sin(t * 1.6 + sd) + (1 - env) * .05 * Math.sin(t * .7 + sd)) * amp;
+  const dy = (env * .14 * Math.sin(t * 1.7 + sd) + (1 - env) * .1 * Math.sin(t * .55 + sd)) * amp;
+  To.x += dx; To.z += dz; To.y += dy;
+  if (k._viva) { k._viva.r[3] = To.x; k._viva.r[4] = To.z; }
+  k._en = { dx, dy, dz };
+}
