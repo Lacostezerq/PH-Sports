@@ -278,13 +278,13 @@ export function envUI(W) {
   // =========================================================================================================
   visao(F('o rastro desceu'), F('uma hora duas') - .05, 'cachorro', 'CACHORRO');
   contador(F('vinte e dois quilometros'), F('na quarta hora') - .1, 0, 22, { sufixo: ' KM', size: 130, top: 140, dur: 1.4 });
-  impacto(F('e nao lembrava mais'), T.e(13) + .7, 'ESQUECEU O <span style="color:#FF5A4A">ENDEREÇO</span>', { size: 110, top: 300 });
+  impacto(F('e nao lembrava mais'), T.e(13) + .7, 'ESQUECEU O <span style="color:#FF5A4A">ENDEREÇO</span>', { size: 104, top: 690 });
   // =========================================================================================================
   // CENA 12 — chácara e revelação
   // =========================================================================================================
   impacto(F('o casaco ainda tava quente'), F('em marco de dois mil', F('o casaco ainda')) - .1, 'O CASACO AINDA<br>TAVA <span style="color:#FF8A2A">QUENTE</span>', { size: 100, top: 120 });
   visao(F('o casaco ainda tava quente') + .1, F('em marco de dois mil', F('o casaco ainda')) - .1, 'cachorro', 'CACHORRO');
-  impacto(F('o otavio era igual'), F('e na madrugada do', F('o otavio era igual')) - .1, 'ELE É <span style="color:#FFD45A">IGUAL</span> A ELE', { size: 130, top: 300 });
+  impacto(F('o otavio era igual'), F('e na madrugada do', F('o otavio era igual')) - .1, 'ELE É <span style="color:#FFD45A">IGUAL</span> A ELE', { size: 116, top: 690 });
   { const a = F('nao escondia um doleiro'), tr = F('ele usava o espiao'), b = F('alguem que ja tinha') - .05; const i = clip('imp', a, b, `<span class="impt de1" style="font-size:120px;color:#fff">DOLEIRO</span><span class="impt de2" style="font-size:120px;color:#FF5A4A">ESPIÃO</span>`, 'top:140px');
     J.push(`tl.set("#${i} .de2",{opacity:0,position:"absolute",left:0,right:0},0);tl.fromTo("#${i} .de1",{opacity:0,y:20},{opacity:1,y:0,duration:.3},${f2(a)});tl.to("#${i} .de1",{opacity:0,rotation:-12,y:60,duration:.25},${f2(tr - .05)});tl.fromTo("#${i} .de2",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.18,ease:"power4.in",immediateRender:false},${f2(tr)});`);
     tremida(`#${i} .de2`, tr + .18, 14); SFX.push([a, 'pagina'], [tr, 'rasga'], [tr + .05, 'tum']); fadeOut(`#${i}`, b, .3); R.push({ id: 'doleiro', a, b, r: [560, 140, 1360, 290] }); }
@@ -335,7 +335,7 @@ export function envUI(W) {
   { const a = F('se inscreve'), b = F('o mais pedido') - .05; const i = clip('lkx', a, b, `<div class="lkb2 insc">INSCREVER-SE</div>`, 'top:160px');
     J.push(`tl.fromTo("#${i} .lkb2",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(3)"},${f2(a)});tl.to("#${i} .lkb2",{background:"#5A5E66",duration:.15},${f2(a + .8)});tl.set("#${i} .lkb2",{textContent:"INSCRITO ✓"},${f2(a + .8)});`); fadeOut(`#${i} .lkb2`, b); SFX.push([a, 'pop'], [a + .8, 'ding']); R.push({ id: 'inscreve', a, b, r: [660, 160, 1260, 300] }); }
   onoma(F('o mais pedido') + .3, 'AU!', { x: 1700, y: 330, size: 140, rot: 8, fundo: '#E8A040', cor: '#FFFFFF', som: null });
-  impacto(T.e(23) - .4, 682, 'E SE VOCÊ PUDESSE<br>VIRAR <span style="color:#FFD45A">QUALQUER ANIMAL?</span>', { size: 70, top: 380, lento: true, som: false });
+  impacto(T.e(23) + .05, 682, 'E SE VOCÊ PUDESSE<br>VIRAR <span style="color:#FFD45A">QUALQUER ANIMAL?</span>', { size: 76, top: 90, lento: true, som: false });
   // onomatopeias das transformações (o som "WHOOMP" vem do 3D)
   onoma(F('as penas viraram pele') + .2, 'WHOOMP!', { x: 1460, y: 330, size: 84, rot: -8, fundo: '#FFD25A', cor: '#FFFFFF', som: null });
   onoma(F('saiu um pastor-alemao') + .1, 'WHOOMP!', { x: 470, y: 330, size: 84, rot: 8, fundo: '#FFD25A', cor: '#FFFFFF', som: null });

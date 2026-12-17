@@ -478,7 +478,7 @@ export function interrogatorio(c, o = {}) {
   const mesa = new THREE.Group(); g.add(mesa); mesa.add(rb(1.4, .05, .8, '#9AA0A8', 0, .74, 0, { out: .008 })); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) mesa.add(bx(.05, .72, .05, '#6A7078', a * .64, .36, b * .34)); mesa.add(cyl(.03, .03, .04, '#C8CCD4', 0, .78, -.2, { seg: 8 }));
   for (const z of [-.8, .8]) { const cd = M.cadeira('#5A5E66'); at(cd, 0, 0, z, z > 0 ? Math.PI : 0); g.add(cd); }
   const lp = new THREE.Group(); at(lp, 0, H, 0); g.add(lp); lp.add(cyl(.005, .005, .6, '#2A2A30', 0, -.3, 0, { seg: 4 })); lp.add(tm(new THREE.ConeGeometry(.3, .2, 20, 1, true), toon('#3A3E44', { side: THREE.DoubleSide }), { pos: [0, -.68, 0] }));
-  const sp = new THREE.SpotLight('#E8F4FF', 11, 4, .7, .5, 1.3); sp.position.set(0, H - .7, 0); sp.target.position.set(0, 0, 0); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); g.add(sp, sp.target);
+  const sp = new THREE.SpotLight('#E8F4FF', 7.5, 4, .7, .5, 1.3); sp.position.set(0, H - .45, 0); sp.target.position.set(0, 0, 0); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); g.add(sp, sp.target);
   const esp = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.0), new THREE.MeshStandardMaterial({ color: '#1A1E24', roughness: .1, metalness: .8 })); esp.position.set(W / 2 - .015, 1.5, 0); esp.rotation.y = -Math.PI / 2; g.add(esp);
   return { g, mesa, otavio: [0, 0, -.8], karen: [0, 0, .8], tampo: .77 };
 }
