@@ -76,7 +76,7 @@ export const RASTRO = seq([
   [F(13, 'num pais de'), (a, b) => tela2D(a, b, (x, w, h, t, k) => { x.fillStyle = '#0A1A2E'; x.fillRect(0, 0, w, h); const z = lerp(2.0, .9, smooth(k)); const cx = w / 2, cy = h / 2;
     const bw = h * .95 * z, bh = h * .95 * z, ox = cx - bw * .78, oy = cy - bh * .3; x.fillStyle = '#2E6A3E'; x.strokeStyle = '#8AE0A0'; x.lineWidth = 3; x.beginPath(); BR.forEach(([px, py], i) => x[i ? 'lineTo' : 'moveTo'](ox + px * bw, oy + py * bh)); x.closePath(); x.fill(); x.stroke();
     x.fillStyle = '#FF3A3A'; x.beginPath(); x.arc(cx, cy, 4, 0, 7); x.fill(); x.strokeStyle = '#FF3A3A'; x.lineWidth = 2; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx, cy - 22); x.stroke();
-    x.fillStyle = '#FFFFFF'; x.font = '800 44px Inter'; x.textAlign = 'center'; x.globalAlpha = clamp(k * 3 - .6); x.fillText('8.500.000 km²', w / 2, h * .92); x.globalAlpha = 1; }, { zoom: .02 })],
+    x.fillStyle = '#FFFFFF'; x.font = '800 44px Inter'; x.textAlign = 'center'; x.globalAlpha = clamp(k * 3 - .6); x.fillText('8.500.000 km²', w / 2, h * .74); x.globalAlpha = 1; }, { zoom: .02 })],
   // "mas na madrugada do décimo quarto andar, o Otávio tinha segurado a mala pela alça, sem luva": FLASH em câmera lenta da mão
   [F(13, 'mas na madrugada'), (a, b) => cena(a, b, { fov: 26, bg: '#06070C' }, (c) => { c.add(new THREE.AmbientLight('#5A6080', .5)); const sp = new THREE.SpotLight('#FFE8C8', 22, 6, .45, .6, 1.4); sp.position.set(.8, 2.4, 1.4); c.add(sp, sp.target);
     const ot = ator(c, E.OTAVIO, 0, 0, -.3); const m = X.mala({ dinheiro: false }); m.rotation.x = -PI / 2; c.add(m); const R = new THREE.PointLight('#FF4040', .4, .8, 2); c.add(R);

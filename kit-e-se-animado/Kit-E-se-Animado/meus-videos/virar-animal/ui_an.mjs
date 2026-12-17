@@ -6,7 +6,7 @@ export function envUI(W) {
   const T = criaT(W); const H = [], J = [], R = [], SFX = []; let n = 0; const id = (p) => `${p}${n++}`;
   const f2 = (x) => (+x).toFixed(2);
   const fadeOut = (sel, b, d = .3) => J.push(`tl.to("${sel}",{opacity:0,duration:${d}},${f2(b - d)});`);
-  const clip = (cls, a, b, inner, style = '') => { const i = id(cls); H.push(`<div id="${i}" class="clip ${cls}" data-start="${f2(a)}" data-duration="${f2(b - a)}" style="${style}">${inner}</div>`); return i; };
+  const clip = (cls, a, b, inner, style = '') => { const i = id(cls.replace(/\s+/g, '_')); H.push(`<div id="${i}" class="clip ${cls}" data-start="${f2(a)}" data-duration="${f2(b - a)}" style="${style}">${inner}</div>`); return i; };
   const tremida = (sel, t, f = 16) => J.push(`tl.to("${sel}",{keyframes:[{x:"+=${-f}",duration:.04},{x:"+=${2 * f}",duration:.04},{x:"+=${-1.5 * f}",duration:.04},{x:"+=${f}",duration:.04},{x:"+=${-f / 2}",duration:.04}]},${f2(t)});`);
   const pisca = (sel, a, b, per = .3, min = .2) => J.push(`tl.to("${sel}",{opacity:${min},duration:${per / 2},repeat:${Math.max(1, Math.floor((b - a) / per) * 2 - 1)},yoyo:true},${f2(a)});`);
 
@@ -162,7 +162,6 @@ export function envUI(W) {
   // =========================================================================================================
   led(F('tres e doze'), F('decimo quarto andar') + .6, '03:12');
   impacto(F('esse homem morreu'), F('e o fbi paga') - .1, 'MORTO DESDE <span style="color:#FF5A4A">2024</span>', { size: 100, top: 120 });
-  impacto(F('cinco milhoes de dolares'), F('tres e treze') - .1, 'US$ <span style="color:#FFD45A">5 MILHÕES</span>', { size: 120, top: 120, sub: 'POR QUALQUER PISTA' });
   led(F('tres e treze'), F('para de contar') + .8, '03:13');
   impacto(F('o pombo era o guilherme') + .1, F('e aquele sorriso') + .4, 'O POMBO ERA <span style="color:#FFD45A">ELE</span>', { size: 140, top: 140 });
   led(F('quase seis horas'), F('quinze dias antes') - .05, '5:58', { lado: 'dir', pisc: true });
@@ -172,7 +171,7 @@ export function envUI(W) {
   { const a = F('quinze dias antes'), b = a + 2.3; const i = clip('reb', a, b, `<div class="rebb"><svg viewBox="0 0 60 40"><path d="M30 4L4 20L30 36ZM56 4L30 20L56 36Z" fill="#fff"/></svg>15 DIAS ANTES</div>`, 'top:140px');
     J.push(`tl.fromTo("#${i} .rebb",{opacity:0,x:200},{opacity:1,x:0,duration:.3,ease:"power3.out"},${f2(a)});tl.fromTo("#${i} svg",{x:0},{x:-14,duration:.25,repeat:6,yoyo:true},${f2(a + .3)});`); fadeOut(`#${i}`, b, .3); SFX.push([a, 'rebobina']);
     R.push({ id: '15 dias', a, b, r: [560, 140, 1360, 270] }); }
-  fato(F('o guilherme dezenove'), F('segurou um gato') - .1, 'GUILHERME', '19 ANOS · AUXILIAR VETERINÁRIO', { top: 150 });
+  fato(F('o guilherme dezenove'), F('segurou um gato') - .1, 'GUILHERME', '19 ANOS · AUXILIAR VETERINÁRIO', { top: 310 });
   onoma(F('sentiu um choque') + .1, 'ZAP!', { x: 1460, y: 330, size: 120, rot: -8, fundo: '#FFD25A', cor: '#FFFFFF', som: 'choque' });
   onoma(F('quatro patas e bigode') + .1, 'MIAU?!', { x: 470, y: 330, size: 100, rot: 8, fundo: '#FFFFFF', cor: '#1B1420', som: null });
   impacto(F('primeira so vira'), F('segunda quando volta') - .1, 'REGRA 1<br><span style="font-size:70px;color:#FFD45A">SÓ VIRA BICHO QUE JÁ TOCOU</span>', { size: 110, top: 110 });
@@ -192,7 +191,7 @@ export function envUI(W) {
   fato(F('o bicho que mergulha'), F('os pombos da praca') - .1, 'MERGULHO DO FALCÃO', 'ATÉ ~389 KM/H', { lado: 'dir', top: 170 });
   selecao(F('os pombos da praca'), F('e um gamba que') - .05, 'POMBO', 'INVISÍVEL NA CIDADE', '#B8C0CC', 'ave');
   selecao(F('e um gamba que'), F('caiu duro') + .2, 'GAMBÁ', '??? (ESPERA)', '#D8D8E0', 'gamba');
-  onoma(F('caiu duro') + .05, 'PLOFT!', { x: 1460, y: 330, size: 110, rot: 8, fundo: '#FFFFFF', cor: '#1B1420' });
+  onoma(F('caiu duro') + .05, 'PLOFT!', { x: 1460, y: 520, size: 110, rot: 8, fundo: '#FFFFFF', cor: '#1B1420' });
   fato(F('e tanatose'), T.e(1) + 1.0, 'TANATOSE', 'FINGIR DE MORTO PRA ESCAPAR DE PREDADOR', { lado: 'dir', top: 170 });
   // =========================================================================================================
   // CENA 4 — a pesquisa
@@ -200,7 +199,7 @@ export function envUI(W) {
   led(T(2, 0), F('enrolado num lencol') + 1.2, '04:00');
   impacto(F('morto em marco'), F('quando o bimotor') - .1, 'MORTO EM <span style="color:#FF5A4A">2024</span>', { size: 110, top: 120 });
   impacto(F('nao acharam o corpo'), F('e na foto da') - .1, 'CORPO: <span style="color:#FF5A4A">NUNCA ENCONTRADO</span>', { size: 92, top: 120 });
-  impacto(F('o delegado ivan fontes'), F('as oito da manha') - .1, 'O MESMO <span style="color:#FFD45A">DELEGADO</span>', { size: 130, top: 120 });
+  impacto(F('o delegado ivan fontes'), F('as oito da manha') - .1, 'O MESMO <span style="color:#FFD45A">DELEGADO</span>', { size: 120, top: 640 });
   led(F('as oito da manha'), F('o guilherme ligou') + .6, '08:00');
   // =========================================================================================================
   // CENA 5 — 4 pessoas, 38 minutos, a fuga
@@ -221,9 +220,9 @@ export function envUI(W) {
   // CENA 6 — o telhado e o jornal
   // =========================================================================================================
   visao(F('o rato correu'), F('saiu num bueiro') + .3, 'rato', 'RATO');
-  visao(F('virou gato atras') + 1.0, F('e passou o dia') - .05, 'gato', 'GATO');
+  visao(F('e passou o dia') + .5, F('as seis da tarde') - .1, 'gato', 'GATO');
   led(F('as seis da tarde'), F('a cara dele apareceu'), '18:00');
-  jornal(F('a cara dele apareceu') + .4, F('uma clinica com jiboia') + .2, 'PROCURADO: TRÁFICO DE ANIMAIS SILVESTRES');
+  jornal(F('a cara dele apareceu') + .4, F('uma clinica com jiboia') + .2, 'PROCURADO: TRÁFICO DE ANIMAIS SILVESTRES', { top: 110 });
   // =========================================================================================================
   // CENA 7 — a armação e o FBI
   // =========================================================================================================
@@ -249,7 +248,7 @@ export function envUI(W) {
   // CENA 10 — garagem, o cheiro e o começo do HUD
   // =========================================================================================================
   impacto(F('oito milhoes de quilometros'), F('mas na madrugada do') - .1, '8 MILHÕES DE KM²', { size: 120, top: 120, sub: 'E UM ÚNICO ENDEREÇO' });
-  led(F('meia-noite e vinte'), F('um rato subiu') + .3, '00:20');
+  led(F('meia-noite e vinte'), F('um rato subiu') + .3, '00:20', { top: 120 });
   visao(F('um rato subiu'), F('e la dentro em cima') - .05, 'rato', 'RATO');
   visao(F('e puxou o ar'), F('no pulso da karen') - .05, 'cachorro', 'CACHORRO');
   impacto(F('de mato de lama'), F('no pulso da karen') - .1, 'CHEIRO DE <span style="color:#FF8A2A">BICHO</span>?', { size: 120, top: 150 });
@@ -279,27 +278,27 @@ export function envUI(W) {
   // =========================================================================================================
   visao(F('o rastro desceu'), F('uma hora duas') - .05, 'cachorro', 'CACHORRO');
   contador(F('vinte e dois quilometros'), F('na quarta hora') - .1, 0, 22, { sufixo: ' KM', size: 130, top: 140, dur: 1.4 });
-  impacto(F('e nao lembrava mais'), T.e(13) + .7, 'ESQUECEU O <span style="color:#FF5A4A">ENDEREÇO</span>', { size: 110, top: 140 });
+  impacto(F('e nao lembrava mais'), T.e(13) + .7, 'ESQUECEU O <span style="color:#FF5A4A">ENDEREÇO</span>', { size: 110, top: 300 });
   // =========================================================================================================
   // CENA 12 — chácara e revelação
   // =========================================================================================================
   impacto(F('o casaco ainda tava quente'), F('em marco de dois mil', F('o casaco ainda')) - .1, 'O CASACO AINDA<br>TAVA <span style="color:#FF8A2A">QUENTE</span>', { size: 100, top: 120 });
   visao(F('o casaco ainda tava quente') + .1, F('em marco de dois mil', F('o casaco ainda')) - .1, 'cachorro', 'CACHORRO');
-  impacto(F('o otavio era igual'), F('e na madrugada do', F('o otavio era igual')) - .1, 'ELE É <span style="color:#FFD45A">IGUAL</span> A ELE', { size: 130, top: 130 });
+  impacto(F('o otavio era igual'), F('e na madrugada do', F('o otavio era igual')) - .1, 'ELE É <span style="color:#FFD45A">IGUAL</span> A ELE', { size: 130, top: 300 });
   { const a = F('nao escondia um doleiro'), tr = F('ele usava o espiao'), b = F('alguem que ja tinha') - .05; const i = clip('imp', a, b, `<span class="impt de1" style="font-size:120px;color:#fff">DOLEIRO</span><span class="impt de2" style="font-size:120px;color:#FF5A4A">ESPIÃO</span>`, 'top:140px');
     J.push(`tl.set("#${i} .de2",{opacity:0,position:"absolute",left:0,right:0},0);tl.fromTo("#${i} .de1",{opacity:0,y:20},{opacity:1,y:0,duration:.3},${f2(a)});tl.to("#${i} .de1",{opacity:0,rotation:-12,y:60,duration:.25},${f2(tr - .05)});tl.fromTo("#${i} .de2",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.18,ease:"power4.in",immediateRender:false},${f2(tr)});`);
     tremida(`#${i} .de2`, tr + .18, 14); SFX.push([a, 'pagina'], [tr, 'rasga'], [tr + .05, 'tum']); fadeOut(`#${i}`, b, .3); R.push({ id: 'doleiro', a, b, r: [560, 140, 1360, 290] }); }
   // =========================================================================================================
   // CENA 13 — a onça
   // =========================================================================================================
-  onoma(F('um ronco grave') + .2, 'GRRRR…', { x: 1460, y: 330, size: 90, rot: -6, fundo: '#2A2A30', cor: '#FFD25A', som: null });
+  onoma(F('um ronco grave') + .2, 'GRRRR…', { x: 1460, y: 470, size: 90, rot: -6, fundo: '#2A2A30', cor: '#FFD25A', som: null });
   fato(F('uma onca-pintada'), F('uma mordida que fura'), 'ONÇA-PINTADA', 'MAIOR FELINO DAS AMÉRICAS · MORDIDA MAIS FORTE DOS GRANDES GATOS PRO TAMANHO', { top: 250 });
   impacto(F('tres centimetros'), F('no cronometro cinco') - .1, '3 CM', { size: 170, top: 140, cor: '#FF5A4A' });
   { const it = [['FALCÃO', F('falcao pra fugir')], ['JIBOIA', F('jiboia pra se esconder')], ['RATO', F('rato pra entrar')]]; const a = it[0][1] - .1, b = F('porque se a corregedoria') - .05;
-    const i = clip('xx', a, b, it.map(([s], k) => `<div class="xxi" id="xx${n}_${k}">${s}<b>✕</b></div>`).join(''), 'top:150px'); const kk = n - 1;
+    const i = clip('xx', a, b, it.map(([s], k) => `<div class="xxi" id="xx${n}_${k}">${s}<b>✕</b></div>`).join(''), 'top:300px'); const kk = n - 1;
     it.forEach(([, t], k) => { J.push(`tl.fromTo("#xx${kk}_${k}",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(3)",immediateRender:${k === 0}},${f2(t)});tl.fromTo("#xx${kk}_${k} b",{scale:3,opacity:0},{scale:1,opacity:1,duration:.18,ease:"power4.in",immediateRender:false},${f2(t + .45)});`); SFX.push([t + .45, 'erro']); });
-    J.push(`tl.set("#xx${kk}_1,#xx${kk}_2",{opacity:0},0);`); fadeOut(`#${i}`, b, .3); R.push({ id: 'riscados', a, b, r: [360, 150, 1560, 300] }); }
-  impacto(F('o guilherme precisava'), F('entao ele parou') - .1, 'ELE PRECISA QUE ELA<br><span style="color:#FFD45A">VIRE GENTE</span>', { size: 92, top: 120 });
+    J.push(`tl.set("#xx${kk}_1,#xx${kk}_2",{opacity:0},0);`); fadeOut(`#${i}`, b, .3); R.push({ id: 'riscados', a, b, r: [360, 300, 1560, 450] }); }
+  impacto(F('o guilherme precisava'), F('entao ele parou') - .1, 'ELE PRECISA QUE ELA<br><span style="color:#FFD45A">VIRE GENTE</span>', { size: 92, top: 300 });
   // =========================================================================================================
   // CENA 14 — o gambá
   // =========================================================================================================
@@ -310,7 +309,6 @@ export function envUI(W) {
   // CENA 15 — a invasão
   // =========================================================================================================
   contador(F('seis agentes'), F('pelado de joelhos') - .1, 0, 6, { sufixo: ' AGENTES', size: 100, top: 130, dur: .9 });
-  carimbo(F('um homem que tinha morrido'), T(16, 0) - .05, 'ENCONTRADO', { top: 260, cor: '#38D27A' });
   // =========================================================================================================
   // CENA 16 — resolução
   // =========================================================================================================
@@ -321,8 +319,8 @@ export function envUI(W) {
   // =========================================================================================================
   // CENA 17 — depois
   // =========================================================================================================
-  { const a = F('tres semanas depois'), b = a + 2.2; const i = clip('reb', a, b, `<div class="rebb" style="background:#0A0E16EE">3 SEMANAS DEPOIS</div>`, 'top:140px');
-    J.push(`tl.fromTo("#${i} .rebb",{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"power2.out"},${f2(a)});`); fadeOut(`#${i}`, b, .3); SFX.push([a, 'swell']); R.push({ id: '3 semanas', a, b, r: [560, 140, 1360, 270] }); }
+  { const a = F('tres semanas depois'), b = a + 2.2; const i = clip('reb', a, b, `<div class="rebb" style="background:#0A0E16EE">3 SEMANAS DEPOIS</div>`, 'top:36px');
+    J.push(`tl.fromTo("#${i} .rebb",{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:"power2.out"},${f2(a)});`); fadeOut(`#${i}`, b, .3); SFX.push([a, 'swell']); R.push({ id: '3 semanas', a, b, r: [560, 36, 1360, 166] }); }
   carimbo(F('foi arquivada'), F('o jornal da tv gastou') - .05, 'ARQUIVADO', { top: 250, cor: '#5AB8FF', size: 120 });
   jornal(F('com um erro de') - .2, F('e o relatorio da') + .2, 'ERRO DE INVESTIGAÇÃO', { pequena: true, sub: 'NOTA RÁPIDA' });
   // =========================================================================================================
@@ -332,11 +330,11 @@ export function envUI(W) {
   impacto(F('qual voce viraria'), F('escreve aqui') - .05, 'QUAL ANIMAL VOCÊ VIRARIA<br><span style="color:#FFD45A">PRA ESCAPAR?</span>', { size: 92, top: 110, lento: true });
   { const a = F('escreve aqui'), b = F('se voce chegou') - .05; const i = clip('cmt', a, b, `<div class="cmtb"><svg viewBox="0 0 100 90"><path d="M10 10h80v52H44l-20 18V62H10z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg><span>COMENTA: QUAL BICHO?</span></div>`, 'top:150px');
     J.push(`tl.fromTo("#${i} .cmtb",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.35,ease:"back.out(3)"},${f2(a)});tl.to("#${i} svg",{scale:1.15,duration:.35,repeat:${Math.max(1, Math.floor((b - a) / .35) - 1)},yoyo:true},${f2(a + .4)});`); fadeOut(`#${i} .cmtb`, b); SFX.push([a, 'pop']); R.push({ id: 'comenta', a, b, r: [460, 150, 1460, 270] }); }
-  { const a = F('deixa o like'), b = F('se inscreve') - .05; const i = clip('lk', a, b, `<div class="lkb2"><svg viewBox="0 0 64 64"><path d="M8 28h12v28H8zM24 56h22c4 0 7-3 8-6l6-18c1-4-2-8-6-8H40l3-12c1-4-3-8-7-6L24 28z" fill="#fff" stroke="#1B1420" stroke-width="4" stroke-linejoin="round"/></svg>LIKE</div>`, 'top:160px');
+  { const a = F('deixa o like'), b = F('se inscreve') - .05; const i = clip('lkx', a, b, `<div class="lkb2"><svg viewBox="0 0 64 64"><path d="M8 28h12v28H8zM24 56h22c4 0 7-3 8-6l6-18c1-4-2-8-6-8H40l3-12c1-4-3-8-7-6L24 28z" fill="#fff" stroke="#1B1420" stroke-width="4" stroke-linejoin="round"/></svg>LIKE</div>`, 'top:160px');
     J.push(`tl.fromTo("#${i} .lkb2",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(3)"},${f2(a)});tl.to("#${i} .lkb2",{background:"#3EA6FF",scale:.92,duration:.12,yoyo:true,repeat:1},${f2(a + .9)});`); fadeOut(`#${i} .lkb2`, b); SFX.push([a, 'pop'], [a + .9, 'ding']); R.push({ id: 'like', a, b, r: [760, 160, 1160, 300] }); }
-  { const a = F('se inscreve'), b = F('o mais pedido') - .05; const i = clip('lk', a, b, `<div class="lkb2 insc">INSCREVER-SE</div>`, 'top:160px');
+  { const a = F('se inscreve'), b = F('o mais pedido') - .05; const i = clip('lkx', a, b, `<div class="lkb2 insc">INSCREVER-SE</div>`, 'top:160px');
     J.push(`tl.fromTo("#${i} .lkb2",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(3)"},${f2(a)});tl.to("#${i} .lkb2",{background:"#5A5E66",duration:.15},${f2(a + .8)});tl.set("#${i} .lkb2",{textContent:"INSCRITO ✓"},${f2(a + .8)});`); fadeOut(`#${i} .lkb2`, b); SFX.push([a, 'pop'], [a + .8, 'ding']); R.push({ id: 'inscreve', a, b, r: [660, 160, 1260, 300] }); }
-  onoma(F('o mais pedido') + .3, 'AU!', { x: 1460, y: 330, size: 140, rot: 8, fundo: '#E8A040', cor: '#FFFFFF', som: null });
+  onoma(F('o mais pedido') + .3, 'AU!', { x: 1700, y: 330, size: 140, rot: 8, fundo: '#E8A040', cor: '#FFFFFF', som: null });
   impacto(T.e(23) - .4, 682, 'E SE VOCÊ PUDESSE<br>VIRAR <span style="color:#FFD45A">QUALQUER ANIMAL?</span>', { size: 70, top: 380, lento: true, som: false });
   // onomatopeias das transformações (o som "WHOOMP" vem do 3D)
   onoma(F('as penas viraram pele') + .2, 'WHOOMP!', { x: 1460, y: 330, size: 84, rot: -8, fundo: '#FFD25A', cor: '#FFFFFF', som: null });
@@ -375,7 +373,7 @@ export function envUI(W) {
 .jor{position:absolute;left:60px;width:1800px}.jorb{display:flex;align-items:stretch;height:112px;box-shadow:0 10px 30px #000a}.jort{background:#FFFFFF;color:#C81E26;font:900 44px/112px Inter;padding:0 30px;letter-spacing:.04em}
 .jorm{flex:1;background:linear-gradient(#E2202A,#B8121C);color:#fff;font:900 54px/112px Inter;padding:0 34px;white-space:nowrap;overflow:hidden}.jors{display:inline-block;background:#0A0E16;color:#fff;font:800 28px Inter;padding:6px 20px;letter-spacing:.08em}
 .jorp{height:76px;width:900px}.jorp .jort{font-size:32px;line-height:76px}.jorp .jorm{font-size:38px;line-height:76px}
-.vis{position:absolute;inset:0;pointer-events:none}.visc{position:absolute;left:40px;top:40px;display:flex;align-items:center;gap:12px;background:#0A0E16CC;border-radius:30px;padding:8px 22px 8px 14px;font:900 30px Inter;color:#fff;letter-spacing:.06em}.visc svg{width:48px;height:30px}
+.vis{position:absolute;inset:0;pointer-events:none}.capg{z-index:20}.visc{position:absolute;left:40px;top:40px;display:flex;align-items:center;gap:12px;background:#0A0E16CC;border-radius:30px;padding:8px 22px 8px 14px;font:900 30px Inter;color:#fff;letter-spacing:.06em}.visc svg{width:48px;height:30px}
 .vpo{background:radial-gradient(ellipse 72% 80% at 50% 50%,#0000 58%,#0008 76%,#000 98%);box-shadow:inset 0 0 120px 30px #6A2AFF33}
 .vra{background:radial-gradient(ellipse 46% 52% at 50% 55%,#0000 30%,#000C 70%,#000 100%)}.ond{position:absolute;left:810px;top:640px;width:300px;height:300px;border-radius:50%;border:5px solid #CFE8FF;box-shadow:0 0 20px #9AD0FF}
 .vga{background:radial-gradient(ellipse 70% 75% at 50% 50%,#0000 50%,#021a06D0 100%);box-shadow:inset 0 0 0 2000px #20FF6018}.vga b{position:absolute;top:0;width:960px;height:1080px;background:#000}.fenda1{left:0}.fenda2{left:960px}
@@ -391,7 +389,7 @@ export function envUI(W) {
 .hudm{display:flex;align-items:center;gap:12px;margin-top:10px}.hudm span{font:900 22px 'IBM Plex Mono',monospace;color:#fff;letter-spacing:.08em}.hudt{flex:1;height:22px;background:#ffffff1c;border-radius:11px;overflow:hidden}.hudf{height:100%;width:100%;background:#5CE08A;border-radius:11px}.hudm b{width:80px;text-align:right;font:900 28px Inter;color:#5CE08A}
 .equ{position:absolute}.equ span{display:inline-block;font:900 34px 'IBM Plex Mono',monospace;color:#fff;background:#1E2A4AE6;border:3px solid #5AB8FF;border-radius:14px;padding:6px 20px}.equ b{color:#5AB8FF}
 .cmt{position:absolute;left:0;width:1920px;text-align:center}.cmtb{display:inline-flex;align-items:center;gap:24px;background:#0A0E16EE;border:3px solid #ffffff55;border-radius:28px;padding:12px 34px}.cmtb svg{width:90px;height:80px}.cmtb span{font:900 52px Inter;color:#fff}
-.lk{position:absolute;left:0;width:1920px;text-align:center}.lkb2{display:inline-flex;align-items:center;gap:20px;font:900 64px Inter;color:#fff;background:#2A2E3A;border:6px solid #1B1420;border-radius:70px;padding:16px 46px;box-shadow:0 10px 0 #0008}.lkb2 svg{width:76px;height:76px}.insc{background:#E2202A}
+.lkx{position:absolute;left:0;width:1920px;text-align:center}.lkb2{display:inline-flex;align-items:center;gap:20px;font:900 64px Inter;color:#fff;background:#2A2E3A;border:6px solid #1B1420;border-radius:70px;padding:16px 46px;box-shadow:0 10px 0 #0008}.lkb2 svg{width:76px;height:76px}.insc{background:#E2202A}
 `;
   return { H, J, R, css, SFX, T };
 }
