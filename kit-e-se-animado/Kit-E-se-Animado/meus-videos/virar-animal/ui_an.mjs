@@ -175,7 +175,7 @@ export function envUI(W) {
   onoma(F('sentiu um choque') + .1, 'ZAP!', { x: 1460, y: 330, size: 120, rot: -8, fundo: '#FFD25A', cor: '#FFFFFF', som: 'choque' });
   onoma(F('quatro patas e bigode') + .1, 'MIAU?!', { x: 470, y: 330, size: 100, rot: 8, fundo: '#FFFFFF', cor: '#1B1420', som: null });
   impacto(F('primeira so vira'), F('segunda quando volta') - .1, 'REGRA 1<br><span style="font-size:70px;color:#FFD45A">SÓ VIRA BICHO QUE JÁ TOCOU</span>', { size: 110, top: 110 });
-  impacto(F('segunda quando volta'), F('terceira depois') - .1, 'REGRA 2<br><span style="font-size:70px;color:#FFD45A">VOLTA SEM ROUPA</span>', { size: 110, top: 110 });
+  impacto(F('segunda quando volta'), F('por isso a mochila') - .1, 'REGRA 2<br><span style="font-size:70px;color:#FFD45A">VOLTA SEM ROUPA</span>', { size: 110, top: 110 });
   impacto(F('terceira depois'), F('primeiro o endereco') - .1, 'REGRA 3<br><span style="font-size:70px;color:#FF5A4A">6 HORAS = ESQUECE</span>', { size: 110, top: 110 });
   { const ws = [['ENDEREÇO', F('primeiro o endereco')], ['MÃE', F('depois o nome da mae')], ['GUILHERME', F('depois o proprio nome')]]; const a = ws[0][1], b = F('e numa clinica') - .05;
     const i = clip('esq', a, b, ws.map(([s], k) => `<span id="eq${n}_${k}">${s}</span>`).join(''), 'top:150px'); const kk = n - 1;
@@ -380,7 +380,7 @@ export function envUI(W) {
 .vca{background:radial-gradient(ellipse 80% 85% at 50% 50%,#0000 62%,#0A1A40AA 100%)}
 .vgb{background:radial-gradient(ellipse 55% 60% at 50% 50%,#0000 30%,#000000E8 85%,#000 100%)}
 .reb{position:absolute;left:0;width:1920px;text-align:center}.rebb{display:inline-flex;align-items:center;gap:20px;font:900 84px/1 Inter;color:#fff;background:#1B1420E8;border:4px solid #fff;border-radius:20px;padding:16px 40px;letter-spacing:.02em}.rebb svg{width:72px;height:48px}
-.esq{position:absolute;left:0;width:1920px;display:flex;justify-content:center;gap:60px}.esq span{font:900 96px Inter;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill}
+.esq{position:absolute;left:0;width:1920px;display:flex;justify-content:center;gap:20px}.esq span{flex:0 0 520px;text-align:center;white-space:nowrap;font:900 80px Inter;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill}
 .qp{position:absolute;left:0;width:1920px;display:flex;justify-content:center;gap:40px}.qpi{width:250px;text-align:center;color:#4A5060;border:4px solid #4A5060;border-radius:20px;background:#0A0E16DD;padding:16px 0 12px}
 .qps svg{width:110px;height:140px}.qpn{font:900 30px Inter;opacity:0;margin-top:6px;white-space:nowrap}
 .xx{position:absolute;left:0;width:1920px;display:flex;justify-content:center;gap:40px}.xxi{position:relative;font:900 70px Inter;color:#fff;background:#0A0E16DD;border-radius:18px;padding:12px 34px}.xxi b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#FF3A2A;font-size:150px;-webkit-text-stroke:8px #000;paint-order:stroke fill}

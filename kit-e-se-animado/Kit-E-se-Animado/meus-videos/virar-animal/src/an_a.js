@@ -163,20 +163,20 @@ export const ORIGEM = seq([
       orbita(cm, P(g, 0, -.3, 0), 1.9, .45, -40, 10, k); return CLIN; }; })],
   // "primeira, só vira um animal que já tocou com a mão": imaginação branca — a mão tocando o focinho do Major
   [F(0, 'primeira'), (a, b) => cena(a, b, { fov: 32, bg: '#F4F6FF' }, (c) => { imagina(c); const g = ator(c, E.GUI, -.45, 0, PI / 2); const d = B.pastorAlemao(); d.g.position.set(.45, 0, 0); d.g.rotation.y = -PI / 2; c.add(d.g);
-    return (t, k, cm, u) => { const e = ss(u, .3, .6); g.pose(soma({ shR: [lerp(20, 70, e), 8], elR: lerp(30, 10, e), lean: 6 * e }, vivo(t, 1))); rosto(g, null, t, 'feliz'); d.pose(t, { rabo: .9, olha: .2 }); orbita(cm, [0, .7, 0], 2.0, .4, 160, 200, k); return IMAG; }; })],
+    return (t, k, cm, u) => { const e = ss(u, .3, .6); g.pose(soma({ shR: [lerp(20, 70, e), 8], elR: lerp(30, 10, e), lean: 6 * e }, vivo(t, 1))); rosto(g, null, t, 'feliz'); d.pose(t, { rabo: .9, olha: .2 }); orbita(cm, [0, .95, 0], 2.6, .25, 160, 200, k); return IMAG; }; })],
   // "segunda, quando volta a ser gente, volta sem roupa": a roupa cai no chão e ele aparece atrás de uma meia-parede (do ombro pra cima), vermelho de vergonha
   [F(0, 'segunda'), (a, b) => cena(a, b, { fov: 34, bg: '#F4F6FF' }, (c) => { imagina(c); const r = X.roupaChao(); r.position.set(-.5, 0, .5); c.add(r); const g = ator(c, E.GUI_NU, .3, -.5, 0);
     const mp = new THREE.Mesh(new THREE.BoxGeometry(1.6, .86, .1), new THREE.MeshToonMaterial({ color: '#D8DEEC' })); mp.position.set(.3, .43, -.25); mp.castShadow = true; c.add(mp);
     const pen = X.explodePenas(c, [-.5, .3, .5], { n: 30, cores: ['#B8BCC8', '#F4F4F8'] });
     return (t, k, cm, u) => { pen(u); r.position.y = Math.max(0, .6 - u * 2) ; g.pose(soma({ shL: [70, 10], elL: 100, shR: [70, 10], elR: 100, headX: 8 }, vivo(t, 1, 1.3))); rosto(g, null, t, 'medo', { blush: 1 });
-      move(cm, [-1.4, 1.1, 2.4], [-.9, 1.15, 2.0], [-.2, .6, .2], [.3, 1.15, -.4], k); return IMAG; }; })],
+      move(cm, [-1.4, 1.1, 2.4], [-.9, 1.15, 2.0], [-.2, 1.0, .2], [.3, 1.35, -.4], k); return IMAG; }; })],
   // "por isso a mochila com uma muda de roupa nunca sai das costas dele": close na mochila preta, ele fecha o zíper e põe nas costas
-  [F(0, 'por isso a mochila'), (a, b) => cena(a, b, { fov: 32 }, (c) => { const S = L.salaExame(c); const g = ator(c, E.GUI, 0, .6, PI);
-    return (t, k, cm, u) => { g.pose(soma({ shR: [-20 + Math.sin(t * 3) * 10, 30], elR: 60, shL: [-10, 25], elL: 50 }, vivo(t, 1, 1.2))); rosto(g, null, t, 'feliz'); orbita(cm, P(g, 0, -.4, 0), 1.5, .2, -70, 50, k); return CLIN; }; })],
+  [F(0, 'por isso a mochila'), (a, b) => cena(a, b, { fov: 44 }, (c) => { const S = L.salaExame(c); const g = ator(c, E.GUI, 0, .6, PI);
+    return (t, k, cm, u) => { g.pose(soma({ shR: [-20 + Math.sin(t * 3) * 10, 30], elR: 60, shL: [-10, 25], elL: 50 }, vivo(t, 1, 1.2))); rosto(g, null, t, 'feliz'); orbita(cm, P(g, 0, -.1, 0), 1.5, .05, -70, 5, k); return CLIN; }; })],
   // "terceira, depois de seis horas como bicho, ele começa a esquecer": o rosto perdendo a cor
   [F(0, 'terceira'), (a, b) => cena(a, b, { fov: 28, bg: '#02030A' }, (c) => { c.add(new THREE.AmbientLight('#C8D4FF', .5)); const l = new THREE.DirectionalLight('#FFF', 1.4); l.position.set(-1, 2, 2); c.add(l); const g = ator(c, E.GUI, 0, 0, 0); g.noChao = true;
     const pen = penasAr(c, [0, 1.4, 0, 3, 2, 2], { n: 30, cor: '#E8ECF4' });
-    return (t, k, cm) => { pen(t); g.pose(vivo(t, 1, .5)); rosto(g, null, t, k < .5 ? 'preocupado' : 'triste', { lento: .4 }); move(cm, P(g, -.3, .25, 1.6), P(g, -.1, .25, .9), P(g, 0, .25, 0), P(g, 0, .25, 0), k); return { sat: lerp(1, 0, k), vig: lerp(.5, 1.1, k), exposure: lerp(1, .8, k) }; }; })],
+    return (t, k, cm) => { pen(t); g.pose(vivo(t, 1, .5)); rosto(g, null, t, k < .5 ? 'preocupado' : 'triste', { lento: .4 }); move(cm, P(g, -.3, .25, 1.8), P(g, -.1, .25, 1.15), P(g, 0, .38, 0), P(g, 0, .36, 0), k); return { sat: lerp(1, 0, k), vig: lerp(.5, 1.1, k), exposure: lerp(1, .8, k) }; }; })],
 ], F(0, 'e numa clinica'));
 
 // ------------------------------------------------------------------ OS BICHOS DA CLÍNICA
