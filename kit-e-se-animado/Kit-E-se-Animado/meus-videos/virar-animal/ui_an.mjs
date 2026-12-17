@@ -235,7 +235,7 @@ export function envUI(W) {
   // CENA 8 — o pombo no carro
   // =========================================================================================================
   onoma(F('ela xingou em ingles') + .1, 'WHAT?!', { x: 470, y: 330, size: 110, rot: -8, fundo: '#FFD25A', cor: '#1B1420', som: null });
-  contador(F('em quatro segundos'), T(7, 0) - .1, 1, 4, { sufixo: ' SEGUNDOS', size: 110, top: 130, dur: 1.6 });
+  contador(F('em quatro segundos'), T(7, 0) - .1, 1, 4, { sufixo: ' SEGUNDOS', size: 100, top: 40, dur: 1.6 });
   contador(F('onze segundos'), T.e(9) + .6, 0, 11, { size: 150, top: 120, dur: 1.4, cor: '#FFFFFF' });
   fato(F('policia estrangeira'), F('eu preciso de um') - .05, 'LEI', 'POLÍCIA ESTRANGEIRA NÃO PODE INVESTIGAR NO BRASIL SEM AUTORIZAÇÃO DO GOVERNO', { top: 150 });
   impacto(F('um homem morto vivo'), T.e(10) + .7, 'PROVA = MORTO + VIVO<br>+ DIGITAL + TESTEMUNHA', { size: 76, top: 120, cor: '#FFFFFF' });
@@ -243,7 +243,7 @@ export function envUI(W) {
   // CENA 9 — o telefonema
   // =========================================================================================================
   fato(F('a delegada marina teles'), F('o setor que investiga') + 1.0, 'MARINA TELES', 'DELEGADA · CORREGEDORIA DA PF', { top: 150 });
-  impacto(F('sem endereco nao tem'), T.e(12) + .6, 'SEM ENDEREÇO = <span style="color:#FF5A4A">SEM OPERAÇÃO</span>', { size: 92, top: 120 });
+  impacto(F('sem endereco nao tem'), T.e(12) + .6, 'SEM ENDEREÇO = <span style="color:#FF5A4A">SEM OPERAÇÃO</span>', { size: 88, top: 40 });
   // =========================================================================================================
   // CENA 10 — garagem, o cheiro e o começo do HUD
   // =========================================================================================================

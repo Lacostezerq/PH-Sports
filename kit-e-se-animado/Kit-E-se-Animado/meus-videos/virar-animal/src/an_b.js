@@ -215,8 +215,8 @@ export const FUGA = seq([
     const e = Math.min(1, k * 1.6); x.strokeStyle = '#FF3A3A'; x.lineWidth = 9; x.beginPath(); x.moveTo(w * .25, h * .6); x.quadraticCurveTo(w * .5, h * .25, w * (.25 + .55 * e), h * (.6 - .1 * e)); x.stroke(); x.fillStyle = '#FF3A3A'; x.beginPath(); x.arc(w * (.25 + .55 * e), h * (.6 - .1 * e), 16, 0, 7); x.fill();
     x.fillStyle = '#FFF'; x.font = '900 54px Inter'; x.textAlign = 'center'; x.fillText('FRONTEIRA', w * .55, h * .08 + 30); }, { zoom: .1 })],
   // "tipo um doleiro que fingiu a própria morte": a foto do Otávio na mesa, um X vermelho de "morto" sendo riscado com interrogação
-  [F(6, 'tipo um doleiro'), (a, b) => tela2D(a, b, (x, w, h, t, k) => { x.fillStyle = '#3A2A20'; x.fillRect(0, 0, w, h); x.save(); x.translate(w * .3, h * .1); x.rotate(-.04); x.fillStyle = '#F6F2E8'; x.fillRect(0, 0, w * .4, h * .8); X.retrato('#D2A07C', '#9C988E', '#C8AE84', { barba: 'rgba(90,86,80,.3)', legenda: 'MORTO?' })(x, w * .4, h * .8); x.restore();
-    const e = Math.min(1, k * 2); x.strokeStyle = '#E01E24'; x.lineWidth = 14; x.beginPath(); x.moveTo(w * .32, h * .15); x.lineTo(w * (.32 + .36 * e), h * (.15 + .6 * e)); x.stroke(); if (k > .5) { x.fillStyle = '#FFE14A'; x.font = '900 220px Inter'; x.textAlign = 'center'; x.fillText('?', w * .82, h * .6); } }, { zoom: .12 })],
+  [F(6, 'tipo um doleiro'), (a, b) => tela2D(a, b, (x, w, h, t, k) => { x.fillStyle = '#3A2A20'; x.fillRect(0, 0, w, h); x.save(); x.translate(w * .33, h * .06); x.rotate(-.04); x.fillStyle = '#F6F2E8'; x.fillRect(0, 0, w * .34, h * .68); X.retrato('#D2A07C', '#9C988E', '#C8AE84', { barba: 'rgba(90,86,80,.3)', legenda: 'MORTO?' })(x, w * .34, h * .68); x.restore();
+    const e = Math.min(1, k * 2); x.strokeStyle = '#E01E24'; x.lineWidth = 14; x.beginPath(); x.moveTo(w * .35, h * .12); x.lineTo(w * (.35 + .3 * e), h * (.12 + .5 * e)); x.stroke(); if (k > .5) { x.fillStyle = '#FFE14A'; x.font = '900 220px Inter'; x.textAlign = 'center'; x.fillText('?', w * .82, h * .6); } }, { zoom: .12 })],
   // "a embaixada tem muro": o muro alto, câmera subindo
   [F(6, 'a embaixada tem'), (a, b) => cena(a, b, { fov: 40 }, (c) => { const Em = L.embaixada(c); return (t, k, cm) => { Em.bandeira.upd(t); move(cm, [-6, .5, 2], [-5, 3.6, 1.5], [-3, 1.5, -3], [-3, 3.4, -3], k); return {}; }; })],
   // "câmera": a câmera de segurança girando
@@ -233,7 +233,7 @@ export const FUGA = seq([
     return (t, k, cm, u) => { pb.pose(t, { bob: 1, olhaEmVolta: true }); pb.g.position.x = -1.0 + Math.sin(u * 1.2) * .25; move(cm, [1.2, .35, -16.6], [.2, .3, -16.4], [-1.2, .3, -15.0], [-1.0, .3, -15.1], k); return {}; }; })],
   // "do lado de um sedã com placa diplomática": a placa azul em close, o pombo passa na frente
   [F(6, 'seda com placa'), (a, b) => cena(a, b, { fov: 30 }, (c) => { const Em = L.embaixada(c); const pb = B.pombo(); c.add(pb.g);
-    return (t, k, cm, u) => { pb.g.position.set(.85, 0, lerp(-15.2, -13, k)); pb.g.rotation.y = 0; pb.anda?.(u, t); pb.pose(t, { bob: 1 }); move(cm, [2.2, .55, -14.6], [1.9, .5, -13.8], [.4, .5, -14], [.4, .5, -14], k); return {}; }; })],
+    return (t, k, cm, u) => { pb.g.position.set(-4.85, 0, lerp(-15.3, -13.2, k)); pb.g.rotation.y = 0; pb.anda?.(u, t); pb.pose(t, { bob: 1 }); move(cm, [-5.45, .62, -13.2], [-5.4, .55, -14.6], [-4.3, .45, -14], [-4.3, .45, -14], k); return {}; }; })],
   // "até que uma mulher de terno cinza destravou a porta": Karen andando, o carro pisca
   [F(6, 'ate que uma mulher'), (a, b) => cena(a, b, { fov: 36 }, (c) => { const Em = L.embaixada(c); const ka = ator(c, E.KAREN, 5, -16.0, -PI / 2); const pb = B.pombo(); pb.g.position.set(-1.0, 0, -15.3); c.add(pb.g);
     const pis = [sprite('#FFB040', .5, 0), sprite('#FFB040', .5, 0)]; pis.forEach((s, i) => { s.position.set(-2 + (i ? 2.3 : -2.3), .7, -14 + (i ? .7 : -.7)); c.add(s); });
@@ -283,7 +283,7 @@ export const DIALOGO = seq([
     move(cm, [0, 1.45, -1.05], [-.25, 1.42, -.95], P(Q.ka, 0, .1, 0), P(Q.ka, 0, .12, 0), k); return {}; }, { fov: 32 })],
   // "eu preciso de um policial brasileiro limpo e de uma prova que um juiz aceite": ela conta nos dedos
   [F(10, 'eu preciso'), (a, b) => carro(a, b, (Q) => (t, k, cm) => { kaFala(Q, t, 'desconfiado', { shR: [80, 25], elR: 80, shL: [60, 10], elL: 90 }, 1.4); Q.gu.pose(soma(ABRACA, vivoS(t, 1))); rosto(Q.gu, null, t, 'preocupado', { look: [-.6, 0] });
-    move(cm, [-.2, 1.45, -1.1], [-.05, 1.42, -1.0], P(Q.ka, 0, 0, 0), P(Q.ka, .2, 0, 0), k); return {}; })],
+    move(cm, [-.2, 1.45, -1.1], [-.05, 1.42, -1.0], P(Q.ka, 0, .12, 0), P(Q.ka, .2, .12, 0), k); return {}; })],
   // "um homem morto, vivo, com digital, na frente de testemunha": imaginação — uma digital gigante brilhando sobre a foto do Otávio
   [F(10, 'um homem morto'), (a, b) => tela2D(a, b, (x, w, h, t, k) => { x.fillStyle = '#0A1020'; x.fillRect(0, 0, w, h); x.save(); x.translate(w * .1, h * .12); X.retrato('#D2A07C', '#9C988E', '#C8AE84', { barba: 'rgba(90,86,80,.3)', fundo: '#7A8AA8' })(x, w * .32, h * .76); x.restore();
     const cx = w * .68, cy = h * .5; x.strokeStyle = `rgba(80,220,255,${.4 + .6 * Math.min(1, k * 2)})`; x.lineWidth = 7; for (let i = 0; i < 11; i++) { x.beginPath(); x.ellipse(cx, cy, 30 + i * 18, 44 + i * 22, 0, PI * (1.1 - (i % 3) * .05), PI * (1.9 + (i % 2) * .1)); x.stroke(); }

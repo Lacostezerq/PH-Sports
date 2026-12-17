@@ -50,9 +50,9 @@ export const LIGACAO = seq([
   [T(12, 0) - .05, (a, b) => sacada(a, b, (Q) => (t, k, cm) => { Q.ka.pose(soma({ ...ORELHA, shL: [30, 40], elL: 90 }, vivo(t, 3, 1.6))); rosto(Q.ka, null, t, 'desconfiado', { look: [-.4, -.1] }); const h = P(Q.ka, 0, .1, 0);
     move(cm, [h[0] + .45, h[1] - .02, 1.24], [h[0] + .5, h[1] - .08, 1.2], [h[0] + .28, h[1] - .05, h[2]], [h[0] + .26, h[1] - .05, h[2]], k); return {}; }, { dividida: true, entra: .01 })],
   // "e medalha de mérito": FLASH — foto do Fontes recebendo medalha
-  [F(12, 'e medalha'), (a, b) => tela2D(a, b, (x, w, h, t, k) => { x.fillStyle = '#20242C'; x.fillRect(0, 0, w, h); x.save(); x.translate(w * .3, h * .08); x.rotate(-.03);
-    x.fillStyle = '#F4F1EA'; x.fillRect(0, 0, w * .4, h * .84); x.translate(w * .02, h * .03); X.retrato('#D8A880', '#5A5A60', '#2A2E3A', { fundo: '#5A7A9A', legenda: 'MÉRITO POLICIAL' })(x, w * .36, h * .78);
-    x.fillStyle = '#2A6ACA'; x.fillRect(w * .165, h * .5, w * .03, h * .07); x.fillStyle = '#E8C040'; x.beginPath(); x.arc(w * .18, h * .6, h * .035, 0, 7); x.fill(); x.restore();
+  [F(12, 'e medalha'), (a, b) => tela2D(a, b, (x, w, h, t, k) => { x.fillStyle = '#20242C'; x.fillRect(0, 0, w, h); x.save(); x.translate(w * .33, h * .05); x.rotate(-.03);
+    x.fillStyle = '#F4F1EA'; x.fillRect(0, 0, w * .34, h * .7); x.translate(w * .02, h * .02); X.retrato('#D8A880', '#5A5A60', '#2A2E3A', { fundo: '#5A7A9A', legenda: 'MÉRITO POLICIAL' })(x, w * .3, h * .62);
+    x.fillStyle = '#2A6ACA'; x.fillRect(w * .137, h * .4, w * .025, h * .056); x.fillStyle = '#E8C040'; x.beginPath(); x.arc(w * .15, h * .48, h * .028, 0, 7); x.fill(); x.restore();
     const fl = 1 - clamp(t * 4); if (fl > 0) { x.fillStyle = `rgba(255,255,255,${fl})`; x.fillRect(0, 0, w, h); } }, { zoom: .12 })],
   // "eu não arrisco minha carreira por um menino procurado": a Marina em tela cheia, firme
   [F(12, 'eu nao arrisco'), (a, b) => cena(a, b, { fov: 32, bg: '#1A1E28' }, (c) => { const C = L.corregedoria(c); luzCorr(c); pilhasBaixas(C); const ma = ator(c, E.MARINA_MESA, 0, -1.0, 0); fixaSentado(ma, 0, -1.0, 0, .48); const cel = celular(c, ma);
