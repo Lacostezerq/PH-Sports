@@ -295,9 +295,9 @@ export function envUI(W) {
   fato(F('uma onca-pintada'), F('uma mordida que fura'), 'ONÇA-PINTADA', 'MAIOR FELINO DAS AMÉRICAS · MORDIDA MAIS FORTE DOS GRANDES GATOS PRO TAMANHO', { top: 250 });
   impacto(F('tres centimetros'), F('no cronometro cinco') - .1, '3 CM', { size: 170, top: 140, cor: '#FF5A4A' });
   { const it = [['FALCÃO', F('falcao pra fugir')], ['JIBOIA', F('jiboia pra se esconder')], ['RATO', F('rato pra entrar')]]; const a = it[0][1] - .1, b = F('porque se a corregedoria') - .05;
-    const i = clip('xx', a, b, it.map(([s], k) => `<div class="xxi" id="xx${n}_${k}">${s}<b>✕</b></div>`).join(''), 'top:300px'); const kk = n - 1;
+    const i = clip('xx', a, b, it.map(([s], k) => `<div class="xxw" style="left:${[466, 960, 1454][k]}px"><div class="xxi" id="xx${n}_${k}">${s}<b>✕</b></div></div>`).join(''), 'top:312px'); const kk = n - 1;
     it.forEach(([, t], k) => { J.push(`tl.fromTo("#xx${kk}_${k}",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.22,ease:"back.out(3)",immediateRender:${k === 0}},${f2(t)});tl.fromTo("#xx${kk}_${k} b",{scale:3,opacity:0},{scale:1,opacity:1,duration:.18,ease:"power4.in",immediateRender:false},${f2(t + .45)});`); SFX.push([t + .45, 'erro']); });
-    J.push(`tl.set("#xx${kk}_1,#xx${kk}_2",{opacity:0},0);`); fadeOut(`#${i}`, b, .3); R.push({ id: 'riscados', a, b, r: [360, 300, 1560, 450] }); }
+    J.push(`tl.set("#xx${kk}_1,#xx${kk}_2",{opacity:0},0);`); fadeOut(`#${i}`, b, .3); R.push({ id: 'riscados', a, b, r: [240, 312, 1680, 410] }); }
   impacto(F('o guilherme precisava'), F('entao ele parou') - .1, 'ELE PRECISA QUE ELA<br><span style="color:#FFD45A">VIRE GENTE</span>', { size: 92, top: 300 });
   // =========================================================================================================
   // CENA 14 — o gambá
@@ -383,7 +383,7 @@ export function envUI(W) {
 .esq{position:absolute;left:0;width:1920px;display:flex;justify-content:center;gap:20px}.esq span{flex:0 0 520px;text-align:center;white-space:nowrap;font:900 80px Inter;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill}
 .qp{position:absolute;left:50px;display:flex;flex-direction:column;gap:16px}.qpi{width:250px;text-align:center;color:#4A5060;border:4px solid #4A5060;border-radius:20px;background:#0A0E16DD;padding:16px 0 12px}
 .qps svg{width:110px;height:140px}.qpn{font:900 30px Inter;opacity:0;margin-top:6px;white-space:nowrap}
-.xx{position:absolute;left:0;width:1920px;display:flex;justify-content:center;gap:40px}.xxi{position:relative;font:900 70px Inter;color:#fff;background:#0A0E16DD;border-radius:18px;padding:12px 34px}.xxi b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#FF3A2A;font-size:150px;-webkit-text-stroke:8px #000;paint-order:stroke fill}
+.xx{position:absolute;left:0;width:1920px;height:120px}.xxw{position:absolute;top:0;width:0;display:flex;justify-content:center}.xxi{position:relative;flex:none;white-space:nowrap;font:900 58px Inter;color:#fff;background:#0A0E16DD;border-radius:18px;padding:12px 34px}.xxi b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#FF3A2A;font-size:150px;-webkit-text-stroke:8px #000;paint-order:stroke fill}
 .hud{position:absolute}.hudb{width:450px;background:#0A0E16E6;border:4px solid #ffffff55;border-radius:20px;padding:12px 22px 16px;box-shadow:0 10px 30px #000a}
 .hudr{display:flex;align-items:center;gap:12px;font:900 60px/1 'IBM Plex Mono',monospace;color:#fff}.hudr svg{width:52px;height:56px}.hudr em{font:800 30px 'IBM Plex Mono',monospace;color:#9AA3B2;font-style:normal;margin-left:6px}
 .hudm{display:flex;align-items:center;gap:12px;margin-top:10px}.hudm span{font:900 22px 'IBM Plex Mono',monospace;color:#fff;letter-spacing:.08em}.hudt{flex:1;height:22px;background:#ffffff1c;border-radius:11px;overflow:hidden}.hudf{height:100%;width:100%;background:#5CE08A;border-radius:11px}.hudm b{width:80px;text-align:right;font:900 28px Inter;color:#5CE08A}
