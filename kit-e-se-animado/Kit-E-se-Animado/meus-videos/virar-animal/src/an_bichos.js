@@ -176,7 +176,7 @@ export function gamba(o = {}) {
       const cb = new THREE.Group(); cb.position.set(0, -.01, -.16); corpo.add(cb); const Cd = corrente(cb, 8, .035, .012, .005, rosa, -1); Cd[0].rotation.x = .4; // rabo pelado
       return { cab, mand, lingua, Cd, olhos: [oE, oD],
         cabeca(t, o2) { const m = o2.morto || 0; cab.rotation.x = -(o2.olha || 0) * .5 + m * .3; cab.rotation.y = (o2.vira || 0) + (1 - m) * Math.sin(t * 1.4) * .12; mand.rotation.x = m * .7 + (o2.boca || 0) * .5; lingua.visible = m > .5;
-          [oE, oD].forEach((e, i) => { const fecha = m > .5 ? (o2.espia && i === 0 ? .1 : .85) : (((t * .29) % 1) < .04 ? 1 : 0); e.scale.y = 1 - fecha; });
+          [oE, oD].forEach((e, i) => { const fecha = m > .5 ? (o2.espia && i === 0 ? .1 : .85) : (((t * .29) % 1) < .04 ? 1 : 0); e.scale.y = Math.max(.08, 1 - fecha); });
           Cd.forEach((j, i) => { j.rotation.y = (1 - m) * Math.sin(t * 2 + i * .5) * .25; j.rotation.x = i ? (m ? .02 : -.08) : .4; }); },
       };
     } });
@@ -300,6 +300,6 @@ export function jiboia(o = {}) {
     /** Serpenteia: cada junta dobra em y com onda. o.enrola: dobra em espiral (no braço / no galho). */
     pose(t, o2 = {}) { const en = o2.enrola || 0, am = o2.amp ?? .35;
       J.forEach((j, i) => { j.rotation.y = lerp(Math.sin(t * 2.2 - i * .5) * am, .42, en); j.rotation.x = en * (i % 2 ? .06 : .02) + (o2.ergue && i < 6 ? -.18 : 0); });
-      const lp = (t * 1.3) % 1; lingua.visible = lp < .35; lingua.scale.z = Math.sin(lp / .35 * Math.PI); cab.rotation.y = Math.sin(t * 1.1) * .2; cab.rotation.x = o2.ergue ? .2 : 0; },
+      const lp = (t * 1.3) % 1; lingua.visible = lp < .35; lingua.scale.z = Math.max(.03, Math.sin(lp / .35 * Math.PI)); cab.rotation.y = Math.sin(t * 1.1) * .2; cab.rotation.x = o2.ergue ? .2 : 0; },
   };
 }
