@@ -381,7 +381,7 @@ export function envUI(W) {
 .vgb{background:radial-gradient(ellipse 55% 60% at 50% 50%,#0000 30%,#000000E8 85%,#000 100%)}
 .reb{position:absolute;left:0;width:1920px;text-align:center}.rebb{display:inline-flex;align-items:center;gap:20px;font:900 84px/1 Inter;color:#fff;background:#1B1420E8;border:4px solid #fff;border-radius:20px;padding:16px 40px;letter-spacing:.02em}.rebb svg{width:72px;height:48px}
 .esq{position:absolute;left:0;width:1920px;display:flex;justify-content:center;gap:20px}.esq span{flex:0 0 520px;text-align:center;white-space:nowrap;font:900 80px Inter;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill}
-.qp{position:absolute;left:0;width:1920px;display:flex;justify-content:center;gap:40px}.qpi{width:250px;text-align:center;color:#4A5060;border:4px solid #4A5060;border-radius:20px;background:#0A0E16DD;padding:16px 0 12px}
+.qp{position:absolute;left:50px;display:flex;flex-direction:column;gap:16px}.qpi{width:250px;text-align:center;color:#4A5060;border:4px solid #4A5060;border-radius:20px;background:#0A0E16DD;padding:16px 0 12px}
 .qps svg{width:110px;height:140px}.qpn{font:900 30px Inter;opacity:0;margin-top:6px;white-space:nowrap}
 .xx{position:absolute;left:0;width:1920px;display:flex;justify-content:center;gap:40px}.xxi{position:relative;font:900 70px Inter;color:#fff;background:#0A0E16DD;border-radius:18px;padding:12px 34px}.xxi b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#FF3A2A;font-size:150px;-webkit-text-stroke:8px #000;paint-order:stroke fill}
 .hud{position:absolute}.hudb{width:450px;background:#0A0E16E6;border:4px solid #ffffff55;border-radius:20px;padding:12px 22px 16px;box-shadow:0 10px 30px #000a}

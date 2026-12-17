@@ -101,13 +101,13 @@ export const QUARTO = seq([
   [F(2, 'o homem que'), (a, b) => quarto(a, b, (Q) => (t, k, cm) => { rosto(Q.g, null, t, 'medo', { look: [0, -.4] }); move(cm, P(Q.g, -.5, .2, .9), P(Q.g, -.3, .22, .6), P(Q.g, 0, .2, 0), P(Q.g, 0, .22, 0), k, { treme: .004, t }); return { vig: 1 }; }, { fov: 28 })],
   // "às oito da manhã, do telefone fixo da clínica": ele tira o fone do gancho, olhando pros lados
   [F(2, 'as oito'), (a, b) => recep(a, b, (Q) => (t, k, cm, u) => { const e = clamp(u / .8); Q.R.tel.tira(e * .3); Q.g.comFone(e > .3); Q.g.pose(soma({ shR: [lerp(40, 100, e), lerp(10, 28, e)], elR: lerp(60, 132, e) }, vivo(t, 1))); rosto(Q.g, null, t, 'preocupado', { look: [Math.sin(t * 2) * .6, 0] });
-    Q.r.pose(vivo(t, 3)); rosto(Q.r, null, t, 'neutro'); move(cm, [.9, 1.65, -1.0], [.6, 1.6, -1.25], P(Q.g, 0, 0, 0), P(Q.g, 0, .1, 0), k); return {}; })],
+    Q.r.pose(vivo(t, 3)); rosto(Q.r, null, t, 'neutro'); move(cm, [-1.5, 1.34, -.62], [-1.6, 1.3, -.3], P(Q.g, .1, .0, 0), P(Q.g, .1, .02, 0), k); return {}; })],
   // "o Guilherme ligou pra denúncia anônima da Polícia Federal": o fone na orelha, a mão tapando a boca
   [F(2, 'o guilherme ligou'), (a, b) => recep(a, b, (Q) => (t, k, cm) => { Q.g.pose(soma({ ...ORELHA, shL: [95, 10], elL: 140 }, vivo(t, 1, 1.2))); Q.g.comFone(true); rosto(Q.g, null, t, 'preocupado'); Q.r.pose(vivo(t, 3)); rosto(Q.r, null, t, 'neutro');
-    move(cm, [.6, 1.65, -1.45], [.4, 1.62, -1.5], P(Q.g, 0, .12, 0), P(Q.g, 0, .15, 0), k); return {}; }, { fov: 32 })],
+    move(cm, [.55, 1.32, -.25], [.4, 1.28, -.6], P(Q.g, -.1, .02, 0), P(Q.g, -.1, .03, 0), k); return {}; }, { fov: 32 })],
   // GUILHERME: "Eu vi o Otávio Brandão vivo, hoje...": falando baixo, com o corpo todo (olha pros lados)
-  [T(3, 0) - .05, (a, b) => recep(a, b, (Q) => (t, k, cm) => { fala(Q.g, 'gu', t, 'preocupado', { ...ORELHA, lean: 10 }, 1.4); Q.g.comFone(true); rosto(Q.g, 'gu', t, 'preocupado', { look: [Math.sin(t * 1.5) * .5, 0] }); Q.r.pose(vivo(t, 3)); rosto(Q.r, null, t, 'neutro');
-    move(cm, [1.0, 1.65, -.7], [.3, 1.62, -1.5], P(Q.g, 0, .1, 0), P(Q.g, 0, .12, 0), k); return {}; }, { fov: 32 })],
+  [T(3, 0) - .05, (a, b) => recep(a, b, (Q) => (t, k, cm) => { fala(Q.g, 'gu', t, 'preocupado', { ...ORELHA, lean: 0 }, 1.4); Q.g.comFone(true); rosto(Q.g, 'gu', t, 'preocupado', { look: [Math.sin(t * 1.5) * .5, 0] }); Q.r.pose(vivo(t, 3)); rosto(Q.r, null, t, 'neutro');
+    move(cm, [-1.65, 1.32, -.28], [-1.45, 1.28, -.62], P(Q.g, .1, .02, 0), P(Q.g, .1, .03, 0), k); return {}; }, { fov: 32 })],
   // "...recebendo uma mala preta com um adesivo de companhia aérea rasgado na alça": close no adesivo (flash do 14º andar)
   [F(3, 'recebendo'), (a, b) => cena(a, b, { fov: 26, bg: '#05070F' }, (c) => { c.add(new THREE.AmbientLight('#8A9AD0', .6)); const sp = new THREE.SpotLight('#FFD8A0', 20, 4, .6, .5); sp.position.set(.3, 1.6, .6); c.add(sp, sp.target);
     const m = X.mala(); c.add(m); const mesa = new THREE.Mesh(new THREE.BoxGeometry(3, .05, 2), new THREE.MeshToonMaterial({ color: '#3A2A20' })); mesa.position.y = -.026; c.add(mesa); const ar = poeira(c, [0, .4, 0, 1.4, .8, 1], { n: 40, op: .4 });
@@ -159,7 +159,7 @@ export const INVASAO = seq([
       move(cm, [1.3, .75, -.7], [1.05, .65, -.5], [.4, .1, .2], [.3, .3, .4], k); return {}; }; })],
   // "e um buraco de dois centímetros no rodapé, atrás da geladeira das vacinas": close no buraco, o rabinho sumindo
   [F(4, 'e um buraco'), (a, b) => exame(a, b, (Q) => { const bu = Q.S.buraco; Q.rato.g.position.set(bu[0], 0, bu[2] + .04); Q.rato.g.rotation.y = PI;
-    return (t, k, cm, u) => { const e = clamp(u / 1.2); Q.rato.g.position.z = bu[2] + .06 - e * .12; Q.rato.g.visible = e < .95; Q.rato.anda(u * .4, t, { corre: true }); move(cm, [2.43, .14, -1.7], [2.42, .1, -1.9], [bu[0], .05, bu[2]], [bu[0], .05, bu[2]], k); return { vig: .8, focus: .3, range: .1, blur: 6 }; }; }, { fov: 30 })],
+    return (t, k, cm, u) => { const e = clamp(u / 2.2) * .8; Q.rato.g.position.z = bu[2] + .06 - e * .12; Q.rato.anda(u * .4, t, { corre: true }); move(cm, [2.43, .14, -1.7], [2.42, .1, -1.9], [bu[0], .05, bu[2]], [bu[0], .05, bu[2]], k); return { vig: .8, focus: .3, range: .1, blur: 6 }; }; }, { fov: 30 })],
   // FONTES: "Ninguém sai de uma sala sem janela e deixa a roupa pra trás, procura dentro das paredes": entra, agacha no buraco
   [T(5, 0) - .05, (a, b) => exame(a, b, (Q) => { const fo = ator(Q.c, E.FONTES, 1.3, -.6, PI - .6); const ag = ator(Q.c, E.AGENTE(1), -.2, .8, PI); Q.rato.g.visible = false; const r = X.roupaChao(); r.position.set(.4, 0, .2); Q.c.add(r); Q.S.portaAbre(2);
     return (t, k, cm, u) => { const ag2 = clamp((u - 2.6) / .6); fala(fo, 'fo', t, 'bravo', { ...G.pegaChao, lean: 30 * ag2 + 4, knL: 60 * ag2, knR: 60 * ag2, bob: -.12 * ag2, shR: [lerp(30, 60, ag2), 10], elR: 30 }, .6); rosto(fo, 'fo', t, 'bravo', { look: [ag2 * .4, -ag2 * .4] });
@@ -197,7 +197,7 @@ export const FUGA = seq([
     return (t, k, cm) => { ['j', 'f', 'g', 'gu'].forEach((id, i) => q.mostra(id, t - ts[i])); [0, 1, 2].forEach((i) => q.liga(i, (t - ts[3] - .3) * 2)); move(cm, [-.12, .05, 2.85], [.12, 0, 2.45], [0, .05, 0], [0, -.05, 0], k); return { vig: .8 }; }; })],
   // "o delegado Fontes não precisou nem inventar prova": Fontes na frente da clínica cercada, ajeita a gravata e sorri de canto
   [F(6, 'o delegado fontes'), (a, b) => rua(a, b, 'tarde', (Q) => { const fo = ator(Q.c, E.FONTES, 1.5, -4.6, .3);
-    return (t, k, cm) => { fo.pose(soma({ shR: [100, -10], elR: 120, shL: [100, -10], elL: 120 }, vivo(t, 2, .5))); rosto(fo, null, t, 'feliz', { mouth: { smile: .5, open: 0 }, olhosAbertos: true }); move(cm, P(fo, .6, .0, 2.2), P(fo, .3, .1, 1.5), P(fo, 0, .1, 0), P(fo, 0, .15, 0), k); return {}; }; }, { cercada: true })],
+    return (t, k, cm) => { fo.pose(soma({ shR: [100, -10], elR: 120, shL: [100, -10], elL: 120 }, vivo(t, 2, .5))); rosto(fo, null, t, 'feliz', { mouth: { smile: .5, open: 0 }, olhosAbertos: true }); move(cm, P(fo, .6, .0, 2.2), P(fo, .3, .1, 1.5), P(fo, 0, .1, 0), P(fo, 0, .15, 0), k); return { sat: .8, exposure: .92 }; }; }, { cercada: true })],
   // "e qualquer delegacia do país prenderia o Guilherme antes dele terminar a primeira frase": imaginação — ele falando, a algema fechando
   [F(6, 'e qualquer delegacia'), (a, b) => cena(a, b, { fov: 34, bg: '#F4F6FF' }, (c) => { imagina(c); const g = ator(c, E.GUI, -.4, 0, .9); const ag = ator(c, E.AGENTE(1), .5, .1, -2.0); const tc = a + 1.2;
     return (t, k, cm) => { const pr = t > tc; g.pose(pr ? soma({ shL: [-30, -10], shR: [-30, -10], elL: 20, elR: 20, lean: 8 }, vivo(t, 1, .6)) : soma({ shR: [50 + Math.sin(t * 6) * 15, 20], elR: 70 }, vivo(t, 1, 1.4))); rosto(g, null, t, pr ? 'medo' : 'preocupado', { mouth: pr ? { open: .4, round: .6 } : { open: Math.abs(Math.sin(t * 9)) * .5 } });
