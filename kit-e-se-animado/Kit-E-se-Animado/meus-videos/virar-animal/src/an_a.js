@@ -214,7 +214,9 @@ export const BICHOS = seq([
       orbita(cm, [0, 1.0, 0], [2.0, 1.4], .4, 120, 170, k); return CLIN; }; })],
   // "de boca aberta e língua pra fora": close no gambá "morto"
   [F(0, 'de boca aberta'), (a, b) => cena(a, b, { fov: 24 }, (c) => { const S = L.salaExame(c); const gb = B.gamba(); gb.g.position.set(0, S.tampo, 0); gb.g.rotation.y = .4; c.add(gb.g);
-    return (t, k, cm) => { gb.morto(t, 1, {}); move(cm, [.45, 1.15, .4], [.3, 1.05, .3], [0, .95, 0], [0, .95, 0], k); return CLIN; }; })],
+    gb.morto(0, 1, {}); c.updateMatrixWorld(true); const hp = new THREE.Vector3(), fw = new THREE.Vector3(); gb.cab.getWorldPosition(hp); gb.cab.getWorldDirection(fw); fw.y = 0; fw.normalize(); const sd = [-fw.z, 0, fw.x];
+    const cp = (d, sx, up) => [hp.x + fw.x * d + sd[0] * sx, hp.y + up, hp.z + fw.z * d + sd[2] * sx];
+    return (t, k, cm) => { gb.morto(t, 1, {}); move(cm, cp(.62, .22, .16), cp(.42, .08, .1), [hp.x, hp.y + .035, hp.z], [hp.x, hp.y + .03, hp.z], k); return CLIN; }; })],
   // VET: "Tá vivo, gente, é tanatose...": ela cutuca o gambá, que abre um olho
   [T(1, 0) - .05, (a, b) => cena(a, b, { fov: 34 }, (c) => { const S = L.salaExame(c); const gb = B.gamba(); gb.g.position.set(0, S.tampo, 0); gb.g.rotation.y = .4; c.add(gb.g); const v = ator(c, E.VET, -.55, -.45, .5); const g = ator(c, E.GUI, .7, .45, PI + .6);
     return (t, k, cm, u) => { const cut = Math.max(0, Math.sin(u * 5)) * (u < 2 ? 1 : 0); gb.morto(t, 1, { espia: u > 2.2 }); fala(v, 've', t, 'feliz', { shR: [55 + cut * 12, 6], elR: 25, lean: 10 }, 1.3); rosto(v, 've', t, 'feliz');
