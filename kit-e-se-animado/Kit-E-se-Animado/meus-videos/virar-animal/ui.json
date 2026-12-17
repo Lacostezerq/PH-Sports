@@ -1,0 +1,31 @@
+{
+ "duracao": 682,
+ "palavrasPorLegenda": 4,
+ "corVoz": {
+  "n": "#FFFFFF",
+  "ve": "#A8F0B0",
+  "gu": "#9FD8FF",
+  "fo": "#FF9A8A",
+  "ka": "#FFE08A",
+  "ma": "#C8B8FF",
+  "ot": "#FFB07A"
+ },
+ "destaques": [
+  "pombo",
+  "gato",
+  "rato",
+  "cachorro",
+  "gambá",
+  "onça-pintada",
+  "mala",
+  "adesivo",
+  "casaco",
+  "bege",
+  "memória",
+  "fbi",
+  "procurado",
+  "tanatose",
+  "major"
+ ],
+ "elementos": []
+}
