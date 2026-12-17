@@ -247,7 +247,7 @@ export const INVASAO2 = seq([
       move(cm, [-1.7, .9, -.9], [-1.55, .88, -.8], [-.1, .65, -.05], [0, .62, 0], k); return { exposure: 1.0, vig: .9 }; }; })],
   // "um homem que tinha morrido em dois mil e vinte e quatro": o cartaz PROCURADO com o carimbo ENCONTRADO
   [F(15, 'um homem que'), (a, b) => tela2D(a, b, (x, w, h, t) => { x.fillStyle = '#E8DCC0'; x.fillRect(0, 0, w, h); for (let i = 0; i < 600; i++) { x.fillStyle = 'rgba(120,90,50,.06)'; x.fillRect((i * 137) % w, (i * 71) % h, 9, 9); }
-    x.fillStyle = '#1A1410'; x.textAlign = 'center'; x.font = '900 96px Inter'; x.fillText('PROCURADO', w / 2, 118); x.save(); x.translate(w * .28, h * .26); X.retrato('#D2A07C', '#9C988E', '#C8AE84', { barba: 'rgba(90,86,80,.3)', fundo: '#B8C0CC' })(x, w * .44, h * .62); x.restore();
+    x.fillStyle = '#1A1410'; x.textAlign = 'center'; x.font = '900 74px Inter'; x.fillText('PROCURADO', w / 2, 108); x.save(); x.translate(w * .28, h * .26); X.retrato('#D2A07C', '#9C988E', '#C8AE84', { barba: 'rgba(90,86,80,.3)', fundo: '#B8C0CC' })(x, w * .44, h * .62); x.restore();
     x.fillStyle = '#1A1410'; x.font = '800 34px Inter'; x.fillText('OTÁVIO BRANDÃO — VISTO POR ÚLTIMO: PANTANAL, 2024', w / 2, h * .25);
     const e = clamp((t - F(15, 'tinha morrido') - .2) * 5); if (e > 0) { x.save(); x.translate(w / 2, h * .6); x.rotate(-.18); const s = 1 + (1 - e) * 1.5; x.scale(s, s); x.globalAlpha = e * .92; x.strokeStyle = '#1E8A3A'; x.lineWidth = 14; x.strokeRect(-380, -80, 760, 160); x.fillStyle = '#1E8A3A'; x.font = '900 120px Inter'; x.fillText('ENCONTRADO', 0, 44); x.restore(); x.globalAlpha = 1; } }, { zoom: .1 })],
   // MARINA: "Otávio Brandão" — a lanterna no rosto dele, ela sem acreditar
