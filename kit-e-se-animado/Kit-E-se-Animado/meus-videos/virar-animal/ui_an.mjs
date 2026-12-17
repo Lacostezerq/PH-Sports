@@ -162,7 +162,7 @@ export function envUI(W) {
   // =========================================================================================================
   led(F('tres e doze'), F('decimo quarto andar') + .6, '03:12');
   impacto(F('esse homem morreu'), F('e o fbi paga') - .1, 'MORTO DESDE <span style="color:#FF5A4A">2024</span>', { size: 100, top: 120 });
-  led(F('tres e treze'), F('para de contar') + .8, '03:13');
+  led(F('tres e treze') + .35, F('para de contar') + .8, '03:13');
   impacto(F('o pombo era o guilherme') + .1, F('e aquele sorriso') + .4, 'O POMBO ERA <span style="color:#FFD45A">ELE</span>', { size: 140, top: 140 });
   led(F('quase seis horas'), F('quinze dias antes') - .05, '5:58', { lado: 'dir', pisc: true });
   // =========================================================================================================
