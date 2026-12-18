@@ -19,9 +19,9 @@ export function telaCam(x, w, h, t, o = {}) { x.fillStyle = '#041A0C'; x.fillRec
   x.fillStyle = '#9AF0B8'; x.font = '700 26px "IBM Plex Mono"'; x.textAlign = 'left'; x.fillText('CAM 04  ●REC', 20, 36); x.textAlign = 'right'; x.fillText('02:31:' + String(Math.floor(tm * 7) % 60).padStart(2, '0'), w - 20, 36);
   for (let y = 0; y < h; y += 5) { x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, y, w, 2); } }
 /** Ficha de dossiê no telão (foto de 1990 e print de hoje). */
-function telaFicha(x, w, h, t, k) { x.fillStyle = '#081830'; x.fillRect(0, 0, w, h); x.fillStyle = '#3AA8FF'; x.font = '900 44px Inter'; x.textAlign = 'left'; x.fillText('GSI · ALVO PRIORITÁRIO', 30, 58);
-  const fot = (cx, cor, txt) => { x.fillStyle = '#E8ECF0'; x.fillRect(cx - 110, 90, 220, 270); X.retratoDante(x, cx - 100, 100, 200, 220, cor); x.fillStyle = '#1A1A20'; x.font = '800 22px Inter'; x.textAlign = 'center'; x.fillText(txt, cx, 348); };
-  fot(w * .3, 'pb', '1990'); fot(w * .7, 'cor', '2026'); x.fillStyle = '#FF3A3A'; x.font = '900 34px Inter'; x.textAlign = 'center'; x.fillText('=', w / 2, 230); }
+function telaFicha(x, w, h, t, k) { x.fillStyle = '#081830'; x.fillRect(0, 0, w, h); x.fillStyle = '#3AA8FF'; x.font = '900 44px Inter'; x.textAlign = 'left'; x.fillText('GSI · ALVO PRIORITÁRIO', w / 2 - 280, 90);
+  const fot = (cx, cor, txt) => { x.fillStyle = '#E8ECF0'; x.fillRect(cx - 150, 130, 300, 380); X.retratoDante(x, cx - 136, 144, 272, 300, cor); x.fillStyle = '#1A1A20'; x.font = '800 34px Inter'; x.textAlign = 'center'; x.fillText(txt, cx, 488); };
+  fot(w * .3, 'pb', '1990'); fot(w * .7, 'cor', '2026'); x.fillStyle = '#FF3A3A'; x.font = '900 34px Inter'; x.textAlign = 'center'; x.fillText('=', w / 2, 320); }
 
 // ------------------------------------------------------------------ SALA DE CRISE
 const OF = [[1, 0], [2, 2], [5, 4], [6, 6]]; // cadeiras ocupadas [lugar, seed]
@@ -38,7 +38,7 @@ function crise(a, b, fn, o = {}) {
 }
 /** Gravação da câmera de segurança em tela cheia (garagem, verde). fn(Q) → U. Dante em (0, 0, 0) de frente pra câmera (z+). */
 function grav(a, b, fn, o = {}) {
-  return cena(a, b, { fov: o.fov || 44, bg: '#000' }, (c) => { garagem(c); const da = ator(c, E.DANTE, 0, 0, 0); const cl = X.clarao(c); const rg = X.regen(c, { cor: 'dante', seed: 3 });
+  return cena(a, b, { fov: o.fov || 44, bg: '#000' }, (c) => { const GA = garagem(c); GA.carro.g.visible = false; const da = ator(c, E.DANTE, 0, 0, 0); const cl = X.clarao(c); const rg = X.regen(c, { cor: 'dante', seed: 3 });
     const luz = new THREE.PointLight('#E8FFE8', 6, 10, 1.2); luz.position.set(0, 2.6, 1); c.add(luz); const Q = { da, cl, rg, c }; const U = fn(Q);
     return (t, k, cm, u) => ({ ...CCTV, ...(U(t, k, cm, u) || {}) }); });
 }
@@ -77,8 +77,8 @@ export const CRISE_A = seq([
     camVig(cm, k, [0, lerp(.4, 1.3, 1 - n), -1], .8); return {}; })],
   // "tira uma bala do próprio peito com dois dedos": close na gravação, brilho vermelho-escuro
   [F(0, 'tira uma bala'), (a, b) => grav(a, b, (Q) => { const bala = X.balaPeq(); Q.c.add(bala); return (t, k, cm, u) => { Q.da.root.position.set(0, 0, -.9); const pu = ss(u, .3, .8);
-    Q.da.pose({ shR: [lerp(40, 70, pu), -10], elR: lerp(120, 90, pu), headX: 18, lean: -2 }); rosto(Q.da, null, t, 'neutro', { blink: 0, look: [0, -.6] }); const m = PM(Q.da, 'R', 0, -.07, .03);
-    bala.position.set(m[0], m[1], m[2]); bala.visible = u > .3; Q.rg(P(Q.da, 0, -.55, .22), u - .25, .8); const pe = P(Q.da, 0, -.55, 0); move(cm, [pe[0] + .9, pe[1] + .3, pe[2] + 1.4], [pe[0] + .6, pe[1] + .2, pe[2] + 1.1], pe, pe, k, { viva: 0 }); return {}; }; })],
+    Q.da.pose({ shR: [lerp(30, 55, pu), lerp(-20, -45, pu)], elR: lerp(110, 135, pu), headX: 18, lean: -2, shL: [10, 10], elL: 20 }); rosto(Q.da, null, t, 'neutro', { blink: 0, look: [0, -.6] }); const m = PM(Q.da, 'R', 0, -.07, .03);
+    bala.position.set(m[0], m[1], m[2]); bala.visible = u > .3; Q.rg(P(Q.da, 0, -.55, .22), u - .25, .8); const pe = P(Q.da, 0, -.3, 0); move(cm, [pe[0] + 1.0, pe[1] + .35, pe[2] + 1.9], [pe[0] + .7, pe[1] + .25, pe[2] + 1.5], pe, pe, k, { viva: 0 }); return {}; }; })],
   // "e joga na câmera": a bala vem até a lente (a tela racha na camada de cima)
   [F(0, 'e joga na'), (a, b) => grav(a, b, (Q) => { const bala = X.balaPeq(); Q.c.add(bala); return (t, k, cm, u) => { Q.da.root.position.set(0, 0, -.9); const jg = ss(u, .2, .25);
     Q.da.pose({ shR: [lerp(70, 120, jg), lerp(-10, 20, jg)], elR: lerp(90, 10, jg), headX: -4, lean: jg * 6 }); rosto(Q.da, null, t, 'feliz', { blink: 0, mouth: { open: 0, smile: .3 } });
@@ -94,12 +94,12 @@ export const CRISE_A = seq([
     x.globalAlpha = 1; x.fillStyle = '#E8ECF0'; x.fillRect(w / 2 - dx - 140, 90, 280, 360); X.retratoDante(x, w / 2 - dx - 130, 100, 260, 290, 'pb'); x.globalAlpha = lerp(1, .5, e); x.fillRect(w / 2 + dx - 140, 90, 280, 360); X.retratoDante(x, w / 2 + dx - 130, 100, 260, 290, 'cor'); x.globalAlpha = 1;
     if (e > .95) { x.strokeStyle = '#3AFF8A'; x.lineWidth = 6; x.strokeRect(w / 2 - 150, 80, 300, 380); } }, { zoom: .14 })],
   // GENERAL: "Ele entrou no laboratório do Exército em Brasília às duas e meia": o general fala, de pé, olhando os oficiais
-  [T(1, 0) - .05, (a, b) => crise(a, b, (Q) => (t, k, cm) => { fala(Q.ge, 'ge', t, 'bravo', { lean: 6 }, 1.4); orbita(cm, P(Q.ge, 0, .05, 0), [2.4, 2.0], [.2, .1], 150, 175, k); return {}; }, { alarme: .5 })],
+  [T(1, 0) - .05, (a, b) => crise(a, b, (Q) => (t, k, cm) => { fala(Q.ge, 'ge', t, 'bravo', { lean: 6 }, 1.4); orbita(cm, P(Q.ge, 0, .05, 0), [1.7, 1.45], [.1, .05], 200, 172, k); return {}; }, { alarme: .5 })],
   // "levou a caixa inteira e saiu andando": o general bate o punho na mesa, copos pulam
   [F(1, 'levou a caixa'), (a, b) => crise(a, b, (Q) => { const t0 = F(1, 'saiu andando'); return (t, k, cm, u) => { const s = t - t0; const bate = s > 0 && s < .2 ? 1 : 0; const lev = s < 0 ? ss(u, 0, .5) : Math.max(0, 1 - s * 5);
     Q.ge.pose(soma({ shR: [lerp(40, 110, lev), 20], elR: lerp(80, 30, lev), lean: 18 + bate * 8, shL: [30, 20], elL: 60 }, vivoS(t, 1, .6))); rosto(Q.ge, 'ge', t, 'bravo');
     Q.S.copos.forEach((cp, i) => { const j = s > 0 ? Math.max(0, Math.sin(Math.min(PI, (s - i * .03) * 9))) * (.12 + (i % 2) * .05) * Math.exp(-s * 2) : 0; cp.position.y = .8 + j; cp.rotation.z = j * 3 * (i % 2 ? 1 : -1); });
-    move(cm, [1.6, 1.4, 3.2], [1.2, 1.3, 2.8], [0, 1.0, 1.2], [0, .95, 1.1], k, { treme: s > 0 && s < .4 ? .03 : 0, t }); return {}; }; })],
+    move(cm, [.7, 1.9, -.1], [.5, 1.75, .1], [0, 1.25, 1.9], [0, 1.15, 1.8], k, { treme: s > 0 && s < .4 ? .03 : 0, t }); return {}; }; })],
   // "se aquilo chegar na mão de uma facção": close do general
   [F(1, 'se aquilo'), (a, b) => crise(a, b, (Q) => (t, k, cm) => { fala(Q.ge, 'ge', t, 'bravo', { lean: 10, shL: [30, 20], elL: 80 }, 1.6); const h = P(Q.ge, 0, .05, 0); move(cm, [h[0] - .5, h[1] - .1, h[2] - 1.7], [h[0] - .35, h[1] - .05, h[2] - 1.4], h, h, k); return { vig: .8 }; })],
   // "a gente vai ter um exército que não morre": câmera gira em volta da mesa, o telão mostra soldados de olhos vermelhos levantando
@@ -112,9 +112,9 @@ function caixa(a, b, fn, o = {}) {
   return cena(a, b, { fov: o.fov || 34, bg: '#02060C' }, (c) => { c.add(new THREE.AmbientLight('#3A5A8A', .4)); const g = new THREE.Group(); c.add(g);
     g.add(L.placa(8, 8, (x, w, h) => { x.fillStyle = '#0A1220'; x.fillRect(0, 0, w, h); x.strokeStyle = '#14203A'; x.lineWidth = 4; for (let i = 0; i < w; i += 64) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(w, i); x.stroke(); } }));
     g.children[0].rotation.x = -PI / 2; const mesa = new THREE.Mesh(new THREE.BoxGeometry(1.6, .06, .9), new THREE.MeshStandardMaterial({ color: '#8A96A6', metalness: .8, roughness: .3 })); mesa.position.y = .8; g.add(mesa);
-    const f = L.freezer(); f.g.position.set(0, .83, 0); g.add(f.g); const vp = X.vapor(c, [0, .9, 0, .6, .7, .4], { n: 22, tam: .4, op: .35, cor: '#BFE6FF' });
-    const az = new THREE.SpotLight('#6AB8FF', 26, 6, .5, .6, 1.2); az.position.set(.8, 2.4, 1.2); az.target.position.set(0, .9, 0); c.add(az, az.target); const ambar = new THREE.PointLight('#FFA820', 0, 3, 1.5); ambar.position.set(0, 1.4, 0); c.add(ambar);
-    const Q = { f, ambar, c }; const U = fn(Q); return (t, k, cm, u) => { vp(t); f.gelo.material.opacity = .25 + Math.sin(t * 2) * .05; return { tint: '#C8E0FF', sat: 1.35, vig: .7, bloom: .7, bloomT: .62, ...(U(t, k, cm, u) || {}) }; }; });
+    const f = L.freezer(); f.g.position.set(0, .83, 0); g.add(f.g); const vp = X.vapor(c, [0, .85, 0, 1.2, .6, .9], { n: 18, tam: .35, op: .14, cor: '#BFE6FF' });
+    const az = new THREE.SpotLight('#6AB8FF', 7, 6, .5, .6, 1.2); az.position.set(.8, 2.4, 1.2); az.target.position.set(0, .9, 0); c.add(az, az.target); const ambar = new THREE.PointLight('#FFA820', 0, 2, 1.5); ambar.position.set(0, 1.5, .1); c.add(ambar);
+    const Q = { f, ambar, c }; const U = fn(Q); return (t, k, cm, u) => { vp(t); f.gelo.material.opacity = .25 + Math.sin(t * 2) * .05; return { tint: '#C8E0FF', sat: 1.3, vig: .7, bloom: .35, bloomT: .82, ...(U(t, k, cm, u) || {}) }; }; });
 }
 /** Desenho da tela de VHS: fundo com cores quentes, linhas e tremida. */
 const vhs = (x, w, h, t, f = 1) => { linhasVHS(x, w, h, t, 1.4 * f); x.fillStyle = `rgba(255,140,40,${.06 * f})`; x.fillRect(0, 0, w, h); if (Math.sin(t * 9) > .93) { x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(0, h * ((t * 1.7) % 1), w, 14); } };
@@ -123,8 +123,8 @@ export const CAIXA_A = seq([
   // "A caixa era um freezer portátil a oitenta graus negativos": caixa metálica soltando vapor azul, visor -80°C
   [T(2, 0) - .05, (a, b) => caixa(a, b, (Q) => (t, k, cm) => { orbita(cm, [0, 1.05, 0], [1.6, 1.15], [.5, .35], -40, 10, k); return {}; })],
   // "com doze frascos de um líquido âmbar": a tampa abre, os frascos brilham dourados, a câmera passa por eles
-  [F(2, 'com doze'), (a, b) => caixa(a, b, (Q) => (t, k, cm, u) => { const ab = ss(u, .1, .7); Q.f.abre(ab); Q.ambar.intensity = ab * 6; Q.f.frascos.forEach((fr, i) => { fr.liq.material.emissiveIntensity = 1.2 + Math.sin(t * 3 + i) * .6 * ab; });
-    move(cm, [-.5, 1.55, .5], [.5, 1.45, .45], [-.2, 1.2, 0], [.2, 1.2, 0], k); return { bloom: .9, bloomT: .55 }; })],
+  [F(2, 'com doze'), (a, b) => caixa(a, b, (Q) => (t, k, cm, u) => { const ab = ss(u, .1, .7); Q.f.abre(ab); Q.f.gelo.visible = false; Q.ambar.intensity = ab * 1.2; Q.f.frascos.forEach((fr, i) => { fr.liq.material.emissiveIntensity = .7 + Math.sin(t * 3 + i) * .3 * ab; });
+    move(cm, [-.8, 2.0, 1.0], [.7, 1.9, .9], [-.1, 1.1, 0], [.1, 1.1, 0], k); return { bloom: .5, bloomT: .7, exposure: .9, tint: '#FFF0E0', sat: 1.5 }; })],
   // "e uma etiqueta escrita à mão, Fênix, não abrir": close na etiqueta amarelada
   [F(2, 'e uma etiqueta'), (a, b) => caixa(a, b, (Q) => (t, k, cm) => { Q.f.abre(0); const e = new THREE.Vector3(); Q.f.et.getWorldPosition(e); move(cm, [e.x - .1, e.y + .45, e.z + .18], [e.x, e.y + .32, e.z + .1], [e.x, e.y, e.z], [e.x, e.y, e.z], k); return { vig: .85 }; })],
   // "e pra entender o que é a Fênix, tem que voltar trinta e seis anos": rebobinada VHS, o ano gira 2026 → 1990
@@ -170,29 +170,29 @@ function pasta(c) { const m = L.placa(.32, .24, (x, w, h) => { x.fillStyle = '#D
 
 export const NOVENTA_A = seq([
   // "o que nenhuma câmera filmou foi um galpão a quarenta quilômetros dali": mapa com linha pontilhada de 40 km até um galpão no mato
-  [T(3, 0) - .05, (a, b) => tela2D(a, b, (x, w, h, t, k) => { x.fillStyle = '#1A2A14'; x.fillRect(0, 0, w, h); for (let i = 0; i < 80; i++) { x.fillStyle = `rgba(${40 + (i % 3) * 10},${70 + (i % 5) * 8},30,.7)`; x.beginPath(); x.arc((i * 97) % w, (i * 53) % h, 20 + (i % 4) * 8, 0, 7); x.fill(); }
+  [T(3, 0) - .05, (a, b) => tela2D(a, b, (x, w, h, t, k) => { x.fillStyle = '#1A2A14'; x.fillRect(0, 0, w, h); for (let i = 0; i < 140; i++) { x.fillStyle = `rgba(${30 + (i % 3) * 8},${52 + (i % 5) * 6},24,.9)`; x.beginPath(); x.arc((i * 197) % w, (i * 131) % h, 10 + (i % 4) * 5, 0, 7); x.fill(); }
     const A = [w * .22, h * .62], B = [w * .78, h * .36]; const e = easeIO(clamp((t - F(3, 'um galpao')) / 1.6)); x.setLineDash([16, 12]); x.strokeStyle = '#FFE070'; x.lineWidth = 6; x.beginPath(); x.moveTo(...A); x.lineTo(lerp(A[0], B[0], e), lerp(A[1], B[1], e)); x.stroke(); x.setLineDash([]);
     x.fillStyle = '#F4F1EA'; x.beginPath(); x.arc(...A, 14, 0, 7); x.fill(); x.font = '800 30px Inter'; x.textAlign = 'center'; x.fillText('POÇO', A[0], A[1] + 50); if (e > .95) { x.fillStyle = '#C8C0A8'; x.fillRect(B[0] - 34, B[1] - 20, 68, 40); x.fillStyle = '#FF7A1A'; x.fillText('GALPÃO', B[0], B[1] - 40); }
     x.fillStyle = '#FFE070'; x.font = '900 56px Inter'; x.globalAlpha = clamp(e * 2 - .6); x.fillText('40 km', w / 2, h * .42); x.globalAlpha = 1; vhs(x, w, h, t); }, { zoom: .06, fx: VHS })],
   // "onde um coronel mandou queimar todos os arquivos de um programa chamado Projeto Fênix": pastas com FÊNIX pegando fogo no barril
   [F(3, 'onde um coronel'), (a, b) => galp(a, b, (Q) => { const ps = [0, 1, 2].map(() => pasta(Q.c)); const brasa = X.faiscas(Q.c, { n: 30, seed: 9 }); return (t, k, cm, u) => {
     const bp = Q.S.barril.position; ps.forEach((p, i) => { const f = clamp(u * .7 - i * .25); p.position.set(bp.x - .1 + i * .1, bp.y + 1.6 - f * .8, bp.z + .05 * i); p.rotation.set(-PI / 2 + f * 1.2, i, Math.sin(t + i) * .3); p.visible = f < 1; p.material.color.setScalar(1 - f * .7); });
-    brasa([bp.x, bp.y + 1.1, bp.z], u, .7); move(cm, [bp.x - 1.1, 1.7, bp.z + 1.3], [bp.x - .8, 1.45, bp.z + 1.0], [bp.x, 1.1, bp.z], [bp.x, 1.15, bp.z], k); return { bloom: .9, bloomT: .55 }; }; })],
+    brasa([bp.x, bp.y + 1.1, bp.z], u, .7); move(cm, [bp.x - 1.5, 1.8, bp.z + 1.7], [bp.x - 1.1, 1.55, bp.z + 1.3], [bp.x, 1.1, bp.z], [bp.x, 1.15, bp.z], k); return { bloom: .45, bloomT: .78 }; }; })],
   // "um soro que fazia o corpo humano se regenerar de qualquer ferimento": a bolsa de soro âmbar brilhando
-  [F(3, 'um soro'), (a, b) => galp(a, b, (Q) => (t, k, cm) => { move(cm, [1.2, 1.5, -.1], [.9, 1.7, -.4], [.55, 1.6, -.7], [.55, 1.65, -.7], k); return { bloom: 1, bloomT: .5 }; })],
+  [F(3, 'um soro'), (a, b) => galp(a, b, (Q) => (t, k, cm) => { move(cm, [1.4, 1.5, .2], [1.1, 1.7, -.1], [.55, 1.6, -.7], [.55, 1.65, -.7], k); return { bloom: .5, bloomT: .72 }; })],
   // "testado em um único soldado, o cabo Dante Vaz": o jovem soldado na maca, amarrado, recebendo o líquido âmbar
-  [F(3, 'testado em'), (a, b) => galp(a, b, (Q) => { const da = ator(Q.c, E.DANTE_90, 0, .95, 0); return (t, k, cm, u) => { da.root.rotation.order = 'YXZ'; da.root.rotation.set(-PI / 2, PI, 0); da.root.position.set(0, .92, .9); if (da.sombra) da.sombra.visible = false;
+  [F(3, 'testado em'), (a, b) => galp(a, b, (Q) => { const da = ator(Q.c, E.DANTE_90, 0, .95, 0); return (t, k, cm, u) => { da.root.rotation.order = 'YXZ'; da.root.rotation.set(-PI / 2, 0, 0); da.root.position.set(0, .98, .85); if (da.sombra) da.sombra.visible = false;
     da.pose({ shL: [8, 14], shR: [8, 14], elL: 6, elR: 6, headY: Math.sin(t * 1.3) * 12 }); rosto(da, null, t, 'preocupado', { look: [Math.sin(t * 1.3) * .5, 0] }); orbita(cm, [0, .95, 0], [2.1, 1.7], [1.1, .9], 30, 60, k); return {}; }; })],
   // "o coronel deu ordem pra eliminar a cobaia junto com os arquivos": o coronel de costas, a mão fazendo sinal
-  [F(3, 'o coronel deu'), (a, b) => galp(a, b, (Q) => { const co = ator(Q.c, E.CORONEL, .4, 2, PI); const so = [0, 1, 2].map((i) => ator(Q.c, E.SOLDADO(i), -1.2 + i * 1.1, 2.6, PI)); return (t, k, cm, u) => { const sn = ss(u, .5, .4);
+  [F(3, 'o coronel deu'), (a, b) => galp(a, b, (Q) => { const co = ator(Q.c, E.CORONEL, .4, 2, PI); const so = [0, 1, 2].map((i) => ator(Q.c, E.SOLDADO(i), -1.3 + i * 1.1, .7, 0)); return (t, k, cm, u) => { const sn = ss(u, .5, .4);
     co.pose(soma({ shR: [lerp(10, 80, sn), lerp(10, 50, sn)], elR: lerp(10, 40, sn) }, vivoS(t, 3, .5))); rosto(co, null, t, 'bravo'); so.forEach((s, i) => { s.pose(soma({ shL: [50, 10], elL: 80, shR: [40, 10], elR: 70 }, vivoS(t, i + 4, .5))); rosto(s, null, t, 'neutro'); });
-    move(cm, [.6, 1.6, 3.9], [.5, 1.7, 3.5], [.2, 1.3, 0], [0, 1.25, 0], k); return {}; }; })],
+    move(cm, [1.3, 1.7, 3.9], [1.0, 1.75, 3.6], [0, 1.3, 1.2], [-.1, 1.3, 1.1], k); return {}; }; })],
   // "relataram que deram onze tiros no cabo Vaz": onze clarões no escuro (sem mostrar impacto)
   [F(3, 'relataram'), (a, b) => galp(a, b, (Q) => { const C = Array.from({ length: 11 }, (_, i) => X.clarao(Q.c)); const t0 = F(3, 'onze tiros'); return (t, k, cm, u) => { const s = t - t0;
     C.forEach((cf, i) => cf([-1.4 + (i % 4) * .9, 1.3 + (i % 3) * .1, 2.4], s - i * .14)); move(cm, [-.4, 1.2, 3.4], [-.2, 1.25, 3.2], [0, 1, 0], [0, 1, 0], k); return { exposure: .45 }; }; }, { fogo: false })],
   // "e na manhã seguinte, o corpo não tava mais lá": de manhã, luz pela porta, maca vazia, corda cortada, faíscas vermelho-escuras no chão
   [F(3, 'e na manha'), (a, b) => galp(a, b, (Q) => { const rg = X.regen(Q.c, { cor: 'dante', n: 18, seed: 5 }); return (t, k, cm, u) => { Q.S.porta(1); Q.S.cordas.forEach((cd, i) => { cd.scale.x = .45; cd.position.x = i ? .22 : -.2; cd.rotation.z = i ? .3 : -.4; });
-    rg([0, .1, .6], ((u * .7) % 1.6)); move(cm, [0, 1.4, 4.2], [0, 1.2, 2.6], [0, .9, 0], [0, .85, 0], k); return { exposure: 1.1, bloom: .8, bloomT: .6 }; }; }, { dia: true, fogo: false })],
+    rg([0, .1, .6], ((u * .7) % 1.6)); move(cm, [0, 1.4, 4.2], [0, 1.2, 2.6], [0, .9, 0], [0, .85, 0], k); return { exposure: .95, bloom: .35, bloomT: .8 }; }; }, { dia: true, fogo: false })],
 ], T(4, 0) - .05);
 
 import { andar as _andar } from './fx_comum.js';

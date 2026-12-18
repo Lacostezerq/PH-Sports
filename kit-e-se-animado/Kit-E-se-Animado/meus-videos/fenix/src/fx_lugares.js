@@ -78,13 +78,13 @@ export function galpao90(c, o = {}) {
   soro.children.at(-1).position.y = 1.65;
   // barril com fogo e pastas
   const barril = new THREE.Group(); at(barril, 2.2, 0, -1.6); g.add(barril); barril.add(cyl(.3, .3, .85, '#5A3A2A', 0, .42, 0, { seg: 16, out: .008 }));
-  const chamas = []; for (let i = 0; i < 7; i++) { const s = sprite(i % 2 ? '#FF7A1A' : '#FFC040', .5 + i * .05, .9); s.position.set(0, .95 + i * .08, 0); barril.add(s); chamas.push(s); }
+  const chamas = []; for (let i = 0; i < 7; i++) { const s = sprite(i % 2 ? '#FF6A10' : '#FFA830', .4 + i * .03, .7); s.position.set(0, .95 + i * .08, 0); barril.add(s); chamas.push(s); }
   const fogo = new THREE.PointLight('#FF8A30', o.fogo === false ? 0 : 24, 9, 1.4); fogo.position.set(0, 1.3, 0); barril.add(fogo);
   const lamp = new THREE.SpotLight(dia ? '#FFF0D0' : '#FFD8A0', dia ? 4 : 10, 7, .6, .6, 1.3); lamp.position.set(0, H - .2, 0); lamp.target.position.set(0, .8, 0); g.add(lamp, lamp.target); g.add(cyl(.12, .2, .12, '#2A2A30', 0, H - .2, 0, { seg: 12 }));
-  if (dia) { const sol = new THREE.SpotLight('#FFE0A0', 40, 14, .5, .5, 1); sol.position.set(0, 2.2, D / 2 + 3); sol.target.position.set(0, 0, -1); g.add(sol, sol.target); }
+  if (dia) { const sol = new THREE.SpotLight('#FFE0A0', 12, 14, .5, .5, 1); sol.position.set(0, 2.2, D / 2 + 3); sol.target.position.set(0, 0, -1); g.add(sol, sol.target); }
   const ar = []; return { g, maca, cordas, barril, porta, fogo, W, D, H,
     porta: (u) => { fol[0].position.x = -.6 - u * 1.2; fol[1].position.x = .6 + u * 1.2; },
-    upd(t) { chamas.forEach((s, i) => { s.position.y = .95 + ((t * 1.4 + i * .17) % 1) * .6; s.material.opacity = .9 * (1 - ((t * 1.4 + i * .17) % 1)); s.position.x = Math.sin(t * 7 + i) * .06; }); fogo.intensity = (o.fogo === false ? 0 : 20) + Math.sin(t * 17) * 4; } };
+    upd(t) { chamas.forEach((s, i) => { s.position.y = .95 + ((t * 1.4 + i * .17) % 1) * .6; s.material.opacity = .7 * (1 - ((t * 1.4 + i * .17) % 1)); s.position.x = Math.sin(t * 7 + i) * .06; }); fogo.intensity = o.fogo === false ? 0 : 11 + Math.sin(t * 17) * 2.5; } };
 }
 
 // ============================================================= EIXO MONUMENTAL À NOITE (neon magenta/ciano, asfalto molhado)
@@ -139,14 +139,16 @@ export function van(o = {}) { const g = new THREE.Group(); const cor = o.cor || 
 export const etiquetaFenix = (w = .3) => placa(w, w * .5, (x, W, H) => { x.fillStyle = '#F2E2A8'; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(120,90,40,.15)'; for (let i = 0; i < 40; i++) x.fillRect((i * 37) % W, (i * 53) % H, 14, 3);
   x.save(); x.translate(W / 2, H / 2); x.rotate(-.04); T(x, 'FÊNIX', 0, -H * .14, H * .34, '#B0201A', 700, 'center', 'Caveat'); T(x, 'NÃO ABRIR', 0, H * .24, H * .24, '#2A2A30', 700, 'center', 'Caveat'); x.restore(); x.strokeStyle = '#B0201A'; x.lineWidth = 4; x.beginPath(); x.moveTo(W * .2, H * .44); x.lineTo(W * .8, H * .42); x.stroke(); });
 /** Frasco de vidro com líquido âmbar brilhante. */
-export function frasco(h = .11) { const g = new THREE.Group(); const vid = new THREE.MeshToonMaterial({ color: '#E8F4FF', transparent: true, opacity: .35 }); g.add(tm(new THREE.CylinderGeometry(h * .22, h * .22, h, 12), vid, { pos: [0, h / 2, 0] }));
-  const liq = cyl(h * .19, h * .19, h * .7, '#FFB020', 0, h * .38, 0, { seg: 12 }); liq.material = emis('#FFA818', 1.8); g.add(liq); g.add(cyl(h * .14, h * .14, h * .14, '#2A2A30', 0, h * 1.04, 0, { seg: 10 })); const gl = sprite('#FFB020', h * 2.4, .55); gl.position.y = h * .4; g.add(gl); g.liq = liq; return g; }
+export function frasco(h = .11) { const g = new THREE.Group(); const vid = new THREE.MeshToonMaterial({ color: '#E8F4FF', transparent: true, opacity: .18, depthWrite: false }); g.add(tm(new THREE.CylinderGeometry(h * .22, h * .22, h, 12), vid, { pos: [0, h / 2, 0], shadow: false }));
+  const liq = cyl(h * .19, h * .19, h * .7, '#FFB020', 0, h * .38, 0, { seg: 12 }); liq.material = new THREE.MeshBasicMaterial({ color: '#FF9A10', toneMapped: false }); liq.material.emissiveIntensity = 1; g.add(liq); g.add(cyl(h * .14, h * .14, h * .14, '#2A2A30', 0, h * 1.04, 0, { seg: 10 })); const gl = sprite('#FFB020', h * 1.6, .22); gl.position.y = h * .4; g.add(gl); g.liq = liq; return g; }
 /** Freezer portátil metálico com visor "-80°C", tampa que abre (F.abre(u)) e 12 frascos dentro (F.frascos). Etiqueta na tampa. */
-export function freezer() { const g = new THREE.Group(); const W = .6, H = .42, D = .4; g.add(rb(W, H, D, '#B8C0CC', 0, H / 2, 0, { out: .008, r: .03 }));
+export function freezer() { const g = new THREE.Group(); const W = .6, H = .42, D = .4; const MET = '#7E8A9A', e = .03;
+  g.add(rb(W, e, D, MET, 0, e / 2, 0, { r: .01 })); for (const s of [-1, 1]) { g.add(rb(e, H, D, MET, s * (W / 2 - e / 2), H / 2, 0, { out: .006, r: .01 })); g.add(rb(W, H, e, MET, 0, H / 2, s * (D / 2 - e / 2), { out: .006, r: .01 })); }
+  g.add(bx(W - 2 * e, .02, D - 2 * e, '#2A3440', 0, H - .2, 0));
   for (const s of [-1, 1]) g.add(bx(.04, .06, .2, '#6A7078', s * (W / 2 + .02), H * .7, 0));
   const vis = placa(.16, .06, (x, w, h) => { x.fillStyle = '#041014'; x.fillRect(0, 0, w, h); T(x, '-80°C', w / 2, h / 2 + 2, h * .7, '#5AF0FF', 700, 'center', "'IBM Plex Mono'"); }, true); vis.position.set(.16, H * .55, D / 2 + .005); g.add(vis);
-  const tampa = new THREE.Group(); tampa.position.set(0, H, -D / 2); g.add(tampa); tampa.add(rb(W + .02, .06, D + .02, '#A8B0BC', 0, .03, D / 2, { out: .008, r: .02 })); const et = etiquetaFenix(.24); et.position.set(0, .062, D / 2); et.rotation.x = -PI / 2; tampa.add(et);
-  const frascos = []; for (let i = 0; i < 12; i++) { const f = frasco(.12); f.position.set(-.22 + (i % 6) * .088, H - .2, -.07 + Math.floor(i / 6) * .14); g.add(f); frascos.push(f); }
+  const tampa = new THREE.Group(); tampa.position.set(0, H, -D / 2); g.add(tampa); tampa.add(rb(W + .02, .06, D + .02, '#8A96A6', 0, .03, D / 2, { out: .008, r: .02 })); const et = etiquetaFenix(.24); et.position.set(0, .062, D / 2); et.rotation.x = -PI / 2; tampa.add(et);
+  const frascos = []; for (let i = 0; i < 12; i++) { const f = frasco(.12); f.position.set(-.22 + (i % 6) * .088, H - .19, -.07 + Math.floor(i / 6) * .14); g.add(f); frascos.push(f); }
   const gelo = sprite('#9CE8FF', .5, .3); gelo.position.set(0, H + .08, 0); g.add(gelo);
   return { g, tampa, frascos, gelo, et, abre: (u) => { tampa.rotation.x = -u * 1.7; } };
 }
