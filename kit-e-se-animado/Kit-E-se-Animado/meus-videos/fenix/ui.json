@@ -1,0 +1,30 @@
+{
+ "duracao": 723.2,
+ "palavrasPorLegenda": 4,
+ "corVoz": {
+  "n": "#FFFFFF",
+  "gu": "#FFB84A",
+  "da": "#FF7A6A",
+  "ra": "#9FC8FF",
+  "ge": "#B8E6A0"
+ },
+ "destaques": [
+  "deadpool",
+  "fênix",
+  "dante",
+  "guilherme",
+  "raquel",
+  "regenera",
+  "nitrogênio",
+  "criopreservação",
+  "congela",
+  "galpão",
+  "helicóptero",
+  "imml",
+  "iml",
+  "energia",
+  "inscrever",
+  "sininho"
+ ],
+ "elementos": []
+}
