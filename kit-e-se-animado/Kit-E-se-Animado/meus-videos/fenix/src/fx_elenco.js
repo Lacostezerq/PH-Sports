@@ -20,9 +20,9 @@ const bag = (k) => { const g = new THREE.Group(); g.position.set(0, .12, -.26); 
   for (const s of [-1, 1]) k.torsoG.add(bx(.035, .34, .02, '#2A2A30', s * .1, .12, .13)); k.bag = g; };
 /** Capacete aberto (casco + aba transparente levantada). */
 const capacete = (k) => { const g = new THREE.Group(); g.position.set(0, .3, -.01); k.headG.add(g);
-  const c = new THREE.Mesh(new THREE.SphereGeometry(.4, 24, 14, 0, Math.PI * 2, 0, Math.PI * .56), toon('#202228')); g.add(c);
+  const mc = new THREE.MeshToonMaterial({ color: '#202228', side: THREE.DoubleSide }); g.add(new THREE.Mesh(new THREE.SphereGeometry(.4, 24, 10, 0, Math.PI * 2, 0, Math.PI * .3), mc)); g.add(new THREE.Mesh(new THREE.SphereGeometry(.4, 24, 8, Math.PI * 1.05, Math.PI * .9, Math.PI * .3, Math.PI * .28), mc));
   const v = new THREE.Mesh(new THREE.SphereGeometry(.41, 20, 8, -Math.PI * .4, Math.PI * .8, Math.PI * .1, Math.PI * .22), new THREE.MeshToonMaterial({ color: '#9ED8FF', transparent: true, opacity: .35 })); g.add(v);
-  g.add(bx(.5, .05, .02, '#FF7A1A', 0, .05, .36)); k.capacete = g; };
+  k.capacete = g; };
 export const GUI_ENT = { ...ROSTO_G, camisa: '#FF6A1A', manga: 'longa', calca: '#2A3446', meia: '#1A1A1E', tenis: '#E8E8E2', sola: '#3A3A40', escala: .94, estampa: jaqueta, extra: bag };
 export const GUI_MOTO = { ...GUI_ENT, extra: junta(bag, capacete) };
 /** Saindo do IML: calça de hospital azul-clara + camiseta de laboratório branca grande demais. */

@@ -167,9 +167,9 @@ export function helicoptero(cor = '#1E2430') { const g = new THREE.Group(); cons
 /** Sala de gavetas refrigeradas: parede de gavetas em z = -2.2 (3 x 3), a gaveta do Guilherme é a do meio de baixo (S.gaveta, abre S.puxa(u)).
  *  Maca de metal em (0.6, 0, 0.3), bandeja de instrumentos (S.bandeja) em (-1.1, 0, .6), relógio "11:50" na parede da esquerda. */
 export function iml(c, o = {}) {
-  c.add(new THREE.AmbientLight('#A8F0F0', .45)); c.add(new THREE.HemisphereLight('#C8FFF4', '#2A4A4A', .55));
+  c.add(new THREE.AmbientLight('#A8F0F0', .28)); c.add(new THREE.HemisphereLight('#C8FFF4', '#2A4A4A', .38));
   const g = new THREE.Group(); c.add(g); const W = 6, D = 5, H = 2.9; caixaSala(g, W, D, H, ['granilite', '#C8D8D4', '#9AB0AC'], '#D8EEEA', { frente: false, rodape: '#6A8A88', teto: '#E8F4F2' });
-  for (const z of [-1.2, 1]) { const l = bx(1.2, .04, .2, '#F4FFFC', 0, H - .02, z); l.material = emis('#E8FFF8', 2); g.add(l); const pl = new THREE.PointLight('#B8FFF0', 12, 7, 1.3); pl.position.set(0, H - .2, z); g.add(pl); }
+  for (const z of [-1.2, 1]) { const l = bx(1.2, .04, .2, '#F4FFFC', 0, H - .02, z); l.material = emis('#E8FFF8', 2); g.add(l); const pl = new THREE.PointLight('#B8FFF0', 5, 7, 1.3); pl.position.set(0, H - .2, z); g.add(pl); }
   // parede de gavetas inox
   const inox = '#B8C4CC'; const gav = []; for (let r = 0; r < 3; r++) for (let cc = 0; cc < 3; cc++) { const x = -1.2 + cc * 1.2, y = .45 + r * .75; const fr = rb(1.1, .66, .06, inox, x, y, -D / 2 + .05, { out: .006, r: .02 }); g.add(fr);
     const p = new THREE.Group(); p.position.set(x, y, -D / 2 + .09); g.add(p); p.add(rb(1.0, .58, .04, '#D0D8DE', 0, 0, 0, { out: .005, r: .02 })); p.add(bx(.3, .04, .05, '#6A7078', 0, .14, .04)); p.add(placa(.2, .08, (xx, w, h) => { xx.fillStyle = '#F4F4F0'; xx.fillRect(0, 0, w, h); T(xx, `${r * 3 + cc + 1}`, w / 2, h / 2, h * .7, '#2A2A30'); }));
@@ -189,10 +189,10 @@ export function iml(c, o = {}) {
 /** Corredor do IML com a máquina de lanches (S.maquina, solta barras com S.barra[i]) e espelho do banheiro / raio-X na parede.
  *  Recepção com TV alta (S.tv, desenhada por o.tv). Porta dos fundos em x = +4 (S.portaF(u)). */
 export function corredorIml(c, o = {}) {
-  c.add(new THREE.AmbientLight('#A8F0F0', .5)); c.add(new THREE.HemisphereLight('#D8FFF4', '#2A4A4A', .5));
+  c.add(new THREE.AmbientLight('#A8F0F0', .3)); c.add(new THREE.HemisphereLight('#D8FFF4', '#2A4A4A', .38));
   const g = new THREE.Group(); c.add(g); const W = 9, D = 3, H = 2.8; caixaSala(g, W, D, H, ['granilite', '#D4E2DE', '#A8BCB8'], '#E0F0EC', { frente: false, rodape: '#5A8A88', teto: '#EEF8F6' });
   for (let x = -3; x <= 3; x += 2) { const l = bx(1, .04, .2, '#F4FFFC', x, H - .02, 0); l.material = emis('#E8FFF8', 2); g.add(l); }
-  const pl = new THREE.PointLight('#C8FFF2', 16, 9, 1.2); pl.position.set(0, H - .3, .3); g.add(pl);
+  const pl = new THREE.PointLight('#C8FFF2', 7, 9, 1.2); pl.position.set(0, H - .3, .3); g.add(pl);
   g.add(bx(W, .5, .02, '#7EC8C0', 0, .9, -D / 2 + .01));
   // máquina de lanches
   const maquina = new THREE.Group(); at(maquina, -2.6, 0, -D / 2 + .45); g.add(maquina); maquina.add(rb(1, 1.9, .8, '#2A6AD8', 0, .95, 0, { out: .01, r: .04 }));
@@ -207,11 +207,11 @@ export function corredorIml(c, o = {}) {
   // porta dos fundos (saída), placa verde
   const portaF = new THREE.Group(); at(portaF, W / 2 - .02, 0, 0, -PI / 2); g.add(portaF); const folha = new THREE.Group(); folha.position.set(-.5, 0, 0); portaF.add(folha); folha.add(rb(1, 2.1, .05, '#8AA8A8', .5, 1.05, 0, { out: .008, r: .02 })); folha.add(bx(.3, .04, .06, '#C8CCD4', .85, 1.05, .04));
   const saida = placa(.5, .2, (x, w, h) => { x.fillStyle = '#1EA84A'; x.fillRect(0, 0, w, h); T(x, 'SAÍDA', w / 2, h / 2 + 2, h * .62, '#FFFFFF'); }, true); saida.position.set(0, 2.35, .03); portaF.add(saida);
-  const luzF = new THREE.SpotLight('#FFF4D8', 0, 8, .6, .5, 1); luzF.position.set(W / 2 + 1, 1.8, 0); luzF.target.position.set(0, 0, 0); g.add(luzF, luzF.target);
+  const luzF = new THREE.SpotLight('#FFF4D8', 0, 8, .9, .9, 1); luzF.position.set(W / 2 + 1, 1.8, 0); luzF.target.position.set(0, 0, 0); g.add(luzF, luzF.target);
   // recepção: balcão + TV alta + cadeiras
   const tv = telaViva(1.2, .68, o.tv || ((x, w, h) => { x.fillStyle = '#123'; x.fillRect(0, 0, w, h); }), 512); tv.position.set(-.6, 2.1, -D / 2 + .08); g.add(tv); g.add(rb(1.28, .76, .06, '#141416', -.6, 2.1, -D / 2 + .04, { r: .02 }));
   for (let i = 0; i < 3; i++) { const cd = M.cadeiraPlastica('#5AA8D8'); at(cd, -1.4 + i * .6, 0, -.7, 0); g.add(cd); }
-  return { g, maquina, barras, bocal, esp, rx, tv, W, D, H, portaF: (u) => { folha.rotation.y = u * 1.4; luzF.intensity = u * 30; }, upd(t) { tv.upd(t); } };
+  return { g, maquina, barras, bocal, esp, rx, tv, W, D, H, portaF: (u) => { folha.rotation.y = u * 1.4; luzF.intensity = u * 2.2; }, upd(t) { tv.upd(t); } };
 }
 
 // ============================================================= RUA AO ENTARDECER + BARRACA DE CACHORRO-QUENTE

@@ -3,7 +3,7 @@ export * from './an_comum.js';
 export const CRISE = { tint: '#B8D0FF', sat: 1.35, vig: .6, bloom: .6, bloomT: .7, exposure: 1.05 };   // sala de crise: azul elétrico + vermelho
 export const NOVENTA = { old: .5, sep: .45, vig: .85, sat: .8, tint: '#FFD8A0' };                       // arquivo 1990 (VHS âmbar)
 export const NEON = { tint: '#E8C8FF', sat: 1.55, vig: .55, bloom: .75, bloomT: .62, exposure: 1.1 };   // Eixo à noite: magenta e ciano
-export const IML = { tint: '#D0FFF8', sat: 1.25, vig: .45, bloom: .45, bloomT: .8, exposure: 1.08 };    // IML: ciano frio
+export const IML = { tint: '#EAFFFA', sat: 1.2, vig: .5, bloom: .3, bloomT: .86, exposure: .95 };    // IML: ciano frio
 export const ENTARDECER = { tint: '#FFD0C0', sat: 1.45, bloom: .55, bloomT: .72, exposure: 1.06 };      // rua roxa e laranja
 export const CARRO = { tint: '#D8C8FF', sat: 1.4, vig: .7, bloom: .7, bloomT: .62 };                     // carro à noite
 export const SHOP = { tint: '#FFF4E8', sat: 1.6, vig: .3, bloom: .45, bloomT: .78, exposure: 1.08 };    // praça de alimentação

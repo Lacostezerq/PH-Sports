@@ -21,7 +21,7 @@ export function regen(c, o = {}) { const D = o.cor === 'dante'; const cores = D 
     const s = (o.tam || .07) * (.6 + R() * .8); m.scale.set(s * .5, s, 1); m.userData = { v: [(R() - .5) * 1.4, .5 + R() * 1.2, (R() - .5) * 1.4], d: R() * .35, w: (R() - .5) * 6 }; m.visible = false; c.add(m); P.push(m); }
   const F = []; for (let i = 0; i < 14; i++) { const s = sprite(D ? '#FF3020' : '#FFE070', .03 + R() * .03, 0); s.userData = { v: [(R() - .5) * 3, R() * 2.5, (R() - .5) * 3], d: R() * .15 }; c.add(s); F.push(s); }
   return (p, u, f = 1) => { const on = u >= 0 && u < (o.vida || 1.8); const e = on ? Math.exp(-u * 1.6) * cl(u / .08) : 0;
-    gl.position.set(...p); gl.material.opacity = e * .95 * f; gl.scale.setScalar((o.raio || .5) * (1 + u * .6)); nu.position.set(...p); nu.material.opacity = e * f; luz.position.set(...p); luz.intensity = e * (D ? 6 : 9) * f;
+    gl.position.set(...p); gl.material.opacity = e * .5 * f; gl.scale.setScalar((o.raio || .5) * (1 + u * .6)); nu.position.set(...p); nu.material.opacity = e * .8 * f; luz.position.set(...p); luz.intensity = e * .5 * f;
     P.forEach((m) => { const q = m.userData, t = u - q.d; m.visible = on && t > 0 && t < 1.4; if (!m.visible) return; const ar = (1 - Math.exp(-t * 2.5)) / 2.5; m.position.set(p[0] + q.v[0] * ar + Math.sin(t * 5 + q.w) * .03, p[1] + q.v[1] * ar + t * .25, p[2] + q.v[2] * ar); m.material.opacity = (1 - t / 1.4) * f; m.material.rotation = Math.sin(t * 3 + q.w) * .5; });
     F.forEach((s) => { const q = s.userData, t = u - q.d; const vis = on && t > 0 && t < .6; s.material.opacity = vis ? (1 - t / .6) * f : 0; if (vis) s.position.set(p[0] + q.v[0] * t, p[1] + q.v[1] * t - 4.9 * t * t, p[2] + q.v[2] * t); }); };
 }
