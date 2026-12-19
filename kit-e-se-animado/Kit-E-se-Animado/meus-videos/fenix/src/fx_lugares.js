@@ -335,7 +335,7 @@ export function subsolo(c, o = {}) {
   const tq = new THREE.Group(); g.add(tq); tq.add(cyl(.9, .9, 2.6, '#8A96A8', 0, 1.4, 0, { seg: 28, out: .012 })); tq.add(sph(.9, '#8A96A8', 0, 2.7, 0, { seg: 24 })); tq.children.at(-1).scale.y = .35;
   const port = rb(.8, 1.4, .08, '#6A7688', 0, 1.4, .88, { out: .008, r: .06 }); tq.add(port); const jan = cyl(.18, .18, .02, '#9CE8FF', 0, 1.8, .93, { rot: [PI / 2, 0, 0], seg: 20 }); jan.material = emis('#7AD8FF', 1.5); tq.add(jan);
   const et = etiquetaFenix(.36); et.position.set(0, 1.3, .935); tq.add(et);
-  const az = new THREE.SpotLight('#5AB0FF', 30, 9, .5, .6, 1.2); az.position.set(0, 3.9, 1.5); az.target.position.set(0, 1, 0); g.add(az, az.target); const gl = sprite('#7AC8FF', 3, .25); gl.position.set(0, 1.4, 0); g.add(gl);
+  const az = new THREE.SpotLight('#5AB0FF', 11, 9, .5, .6, 1.2); az.position.set(0, 3.9, 1.5); az.target.position.set(0, 1, 0); g.add(az, az.target); const gl = sprite('#7AC8FF', 3, .1); gl.position.set(0, 1.4, 0); g.add(gl);
   const elev = new THREE.Group(); at(elev, 0, 0, 2.6); g.add(elev); elev.add(rb(1.6, 2.4, .1, '#4A5466', 0, 1.2, 0, { out: .008 }));
   const vap = []; for (let i = 0; i < 12; i++) { const s = sprite('#C8E8FF', 1 + (i % 3) * .4, .08, false); s.position.set(Math.sin(i) * 1.2, .2, Math.cos(i) * 1.2); g.add(s); vap.push(s); }
   return { g, tq, et, elev, upd(t) { vap.forEach((s, i) => { s.position.x = Math.sin(i + t * .2) * 1.3; }); } };
@@ -345,16 +345,16 @@ export function enfermaria(c, o = {}) {
   c.add(new THREE.AmbientLight('#FFE8C8', .5)); c.add(new THREE.HemisphereLight('#FFF0D8', '#4A3A2A', .55)); const g = new THREE.Group(); c.add(g);
   caixaSala(g, 6, 5, 2.8, ['granilite', '#E8E0D0', '#C8BEAA'], '#EFE6D6', { frente: false, rodape: '#8A7A5A', teto: '#F4EEE2' });
   const maca = new THREE.Group(); g.add(maca); maca.add(rb(.9, .5, 2.1, '#E8ECF0', 0, .5, 0, { r: .04, out: .006 })); maca.add(rb(.95, .8, .08, '#C8CCD4', 0, .9, -1.05, { r: .03 }));
-  const cob = []; for (let i = 0; i < 6; i++) { const cb = rb(.96, .05, 1.4, i % 2 ? '#D8DCE4' : '#C8CED8', 0, .78 + i * .045, .25, { r: .02 }); cb.material = new THREE.MeshStandardMaterial({ color: '#D8DEE8', metalness: .8, roughness: .25 }); maca.add(cb); cob.push(cb); }
+  const cob = []; for (let i = 0; i < 6; i++) { const cb = rb(.96, .05, 1.4, i % 2 ? '#D8DCE4' : '#C8CED8', 0, .78 + i * .045, .25, { r: .02 }); cb.material = new THREE.MeshStandardMaterial({ color: '#D8DEE8', metalness: .55, roughness: .5 }); maca.add(cb); cob.push(cb); }
   const monitor = telaViva(.5, .36, (x, w, h, t) => { x.fillStyle = '#041008'; x.fillRect(0, 0, w, h); x.strokeStyle = '#3AFF7A'; x.lineWidth = 3; x.beginPath(); for (let i = 0; i < w; i += 2) { const f = ((i / w) * 2 + t * .8) % 1; const y = f > .45 && f < .5 ? -Math.sin((f - .45) / .05 * PI) * h * .3 : 0; x.lineTo(i, h * .55 + y); } x.stroke(); T(x, '72', w * .82, h * .2, h * .2, '#3AFF7A', 800); }, 256);
   monitor.position.set(-.9, 1.5, -1.6); g.add(monitor); g.add(rb(.56, .42, .06, '#2A2A30', -.9, 1.5, -1.64, { r: .02 })); g.add(cyl(.02, .02, 1.3, '#8A9098', -.9, .65, -1.64, { seg: 6 }));
-  const lamp = new THREE.PointLight('#FFD8A0', 14, 7, 1.3); lamp.position.set(0, 2.5, .3); g.add(lamp); const jan = placa(1.4, 1, (x, w, h) => { x.fillStyle = '#1A2040'; x.fillRect(0, 0, w, h); x.fillStyle = '#E8E0C8'; x.fillRect(w / 2 - 3, 0, 6, h); x.fillRect(0, h / 2 - 3, w, 6); }, true); jan.position.set(2.98, 1.6, 0); jan.rotation.y = -PI / 2; g.add(jan);
+  const lamp = new THREE.PointLight('#FFD8A0', 8, 7, 1.3); lamp.position.set(0, 2.5, .3); g.add(lamp); const jan = placa(1.4, 1, (x, w, h) => { x.fillStyle = '#1A2040'; x.fillRect(0, 0, w, h); x.fillStyle = '#E8E0C8'; x.fillRect(w / 2 - 3, 0, 6, h); x.fillRect(0, h / 2 - 3, w, 6); }, true); jan.position.set(2.98, 1.6, 0); jan.rotation.y = -PI / 2; g.add(jan);
   return { g, maca, cob, monitor, upd(t) { monitor.upd(t); } };
 }
 /** Estacionamento do prédio ao pôr do sol (laranja e rosa): prédio residencial ao fundo, carros, folhas no chão. Heliponto improvisado no centro (0,0,0). */
 export function estacionamento(c, o = {}) {
   ceu(c, o.manha ? [[0, '#3A8AE8'], [.45, '#8AC8F8'], [.55, '#E8F4FF'], [1, '#C8D8E0']] : [[0, '#2A1A4A'], [.38, '#C84A7A'], [.48, '#FF8A5A'], [.54, '#FFC890'], [1, '#3A2A3A']], 400);
-  c.add(new THREE.HemisphereLight(o.manha ? '#DCEEFF' : '#FFB8A0', '#4A3040', .75)); const sol = new THREE.DirectionalLight(o.manha ? '#FFF4E0' : '#FF8A4A', o.manha ? 2 : 1.6); sol.position.set(-30, o.manha ? 40 : 10, -20); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+  c.add(new THREE.HemisphereLight(o.manha ? '#DCEEFF' : '#FFDCCC', '#4A3040', .85)); const sol = new THREE.DirectionalLight(o.manha ? '#FFF4E0' : '#FFA070', o.manha ? 2 : 1.25); sol.position.set(-30, o.manha ? 40 : 10, -20); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
   Object.assign(sol.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, far: 120 }); c.add(sol); const g = new THREE.Group(); c.add(g);
   g.add(plano(80, 80, toonTex(rep(asfalto(), 16, 16)), 0, 0, 0, -PI / 2)); for (let x = -15; x <= 15; x += 3) g.add(plano(.12, 4.6, basic('#F4F1EA'), x, .004, -9, -PI / 2));
   const H = plano(5, 5, new THREE.MeshToonMaterial({ map: ctex(256, 256, (x, w, h) => { x.strokeStyle = '#F2C230'; x.lineWidth = 14; x.beginPath(); x.arc(w / 2, h / 2, w * .42, 0, 7); x.stroke(); T(x, 'H', w / 2, h / 2 + 8, h * .5, '#F2C230'); }), transparent: true }), 0, .006, 0, -PI / 2); g.add(H);

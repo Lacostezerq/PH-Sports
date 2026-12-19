@@ -1,1 +1,1 @@
-import { BLOCO_A } from "./fx_a.js"; import { BLOCO_B } from "./fx_b.js"; import { BLOCO_C } from "./fx_c.js"; import { BLOCO_D } from "./fx_d.js"; export const CENAS = [...BLOCO_A, ...BLOCO_B, ...BLOCO_C, ...BLOCO_D];
+import { BLOCO_A } from "./fx_a.js"; import { BLOCO_B } from "./fx_b.js"; import { BLOCO_C } from "./fx_c.js"; import { BLOCO_D } from "./fx_d.js"; import { BLOCO_E } from "./fx_e.js"; export const CENAS = [...BLOCO_A, ...BLOCO_B, ...BLOCO_C, ...BLOCO_D, ...BLOCO_E];

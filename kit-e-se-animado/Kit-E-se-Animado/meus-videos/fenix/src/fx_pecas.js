@@ -89,7 +89,7 @@ export function geloAtor(c, k) { const mat = new THREE.MeshToonMaterial({ color:
   const cris = []; for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.ConeGeometry(.04, .16, 5), mat); m.position.set(Math.sin(i * 2.4) * .3, .3 + (i % 7) * .2, Math.cos(i * 2.4) * .3); m.rotation.set(Math.sin(i) * 1.2, 0, Math.cos(i * 1.7) * 1.2); g.add(m); cris.push(m); }
   const br = sprite('#E0F6FF', 1.6, 0); br.position.y = 1; g.add(br); c.add(g);
   return (n) => { const r = k.root; g.position.copy(r.position); g.rotation.y = r.rotation.y; g.scale.setScalar(r.scale.x || 1); k.headG.updateWorldMatrix(true, false); const v = new THREE.Vector3(0, .25, 0); k.headG.localToWorld(v); g.worldToLocal(v); cab.position.copy(v);
-    corpo.scale.set(1, Math.max(.01, Math.min(1, n * 1.4)), 1); corpo.position.y = .78 * Math.min(1, n * 1.4); mat.opacity = Math.min(.75, n * .9); cab.visible = n > .55; cris.forEach((m, i) => { m.visible = n > i / 16; }); br.material.opacity = n * .35; k.congelado = n > .7; }; }
+    corpo.scale.set(1, Math.max(.01, Math.min(1, n * 1.4)), 1); corpo.position.y = .78 * Math.min(1, n * 1.4); mat.opacity = Math.min(.5, n * .7); cab.visible = n > .55; cris.forEach((m, i) => { m.visible = n > i / 16; }); br.material.opacity = n * .12; k.congelado = n > .7; }; }
 /** Estalactite (para a caixa do narrador no galpão — usado na UI, aqui só a peça 3D genérica). */
 export const estalactite = (h = .2) => { const m = new THREE.Mesh(new THREE.ConeGeometry(h * .18, h, 6), new THREE.MeshToonMaterial({ color: '#CFEFFF', transparent: true, opacity: .8 })); m.rotation.x = PI; return m; };
 /** Maçarico de laboratório com chama azul e laranja (fn(on)). */
