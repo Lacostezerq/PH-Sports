@@ -3,7 +3,7 @@
 // Também confere sobreposição entre elementos (avisos no console).
 import fs from 'node:fs';
 import path from 'node:path';
-import { envUI } from './ui_an.mjs';
+import { envUI } from './ui_fx.mjs';
 export function gerarUI(P) {
   const cfg = JSON.parse(fs.readFileSync(path.join(P, 'ui.json'), 'utf8'));
   const T = cfg.duracao;
