@@ -251,7 +251,7 @@ export function envUI(W) {
   impacto(T(14, 'era o sangue'), T(14, 'o governo queria') - .05, 'ÚLTIMA AMOSTRA DE FÊNIX:<br><span style="color:#FFB02E;font-size:150px">ELE</span>', { size: 84, top: 250 });
   led(T(14, 'as sete da noite'), T(14, 'o guilherme tava sentado') + 1.4, '19:00', { lado: 'dir' });
   adesivo(T(14, 'uma cicatriz'), T(15, 0) - .1, 'CICATRIZ EM CADA DEDO', { pos: 'dir', top: 250, sub: 'E NENHUMA RUGA' });
-  impacto(T(17, 'trinta e seis anos'), T(17, 'a diferenca') - .05, '36 ANOS<br><span style="color:#FF5A4A">SENDO CAÇADO</span>', { size: 96, top: 250 });
+  impacto(T(17, 'trinta e seis anos'), T(17, 'por causa') - .05, '36 ANOS<br><span style="color:#FF5A4A">SENDO CAÇADO</span>', { size: 96, top: 250 });
   // =========================================================================================================
   // FUGA: a batida, o ombro, o narrador "ajuda"
   // =========================================================================================================

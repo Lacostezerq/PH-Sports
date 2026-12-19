@@ -130,7 +130,7 @@ export const CAIXA_A = seq([
   // "e pra entender o que é a Fênix, tem que voltar trinta e seis anos": rebobinada VHS, o ano gira 2026 → 1990
   [F(2, 'e pra entender'), (a, b) => tela2D(a, b, (x, w, h, t, k) => { x.fillStyle = '#100808'; x.fillRect(0, 0, w, h); const e = easeIO(clamp((t - F(2, 'tem que voltar')) / 2.2)); const ano = Math.round(lerp(2026, 1990, e));
     for (let i = 0; i < 30; i++) { x.fillStyle = `rgba(255,${120 + (i % 5) * 20},60,.08)`; x.fillRect(0, ((t * 900 + i * 47) % h), w, 3 + (i % 4) * 3); } x.fillStyle = '#FFE8C0'; x.font = '900 220px "IBM Plex Mono"'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.save(); x.translate(w / 2 + Math.sin(t * 50) * 4 * (1 - e), h / 2); x.fillText(String(ano), 0, 0); x.restore(); x.font = '700 40px "IBM Plex Mono"'; x.fillText('◀◀ REW', w / 2, h * .82); vhs(x, w, h, t, 1.5); }, { zoom: .05, fx: { ...VHS, old: .3 } })],
+    x.save(); x.translate(w / 2 + Math.sin(t * 50) * 4 * (1 - e), h / 2); x.fillText(String(ano), 0, 0); x.restore(); x.font = '700 40px "IBM Plex Mono"'; x.fillText('◀◀ REW', w / 2, h * .7); vhs(x, w, h, t, 1.5); }, { zoom: .05, fx: { ...VHS, old: .3 } })],
   // "em setembro de mil novecentos e noventa": imagem VHS quente, SET 1990, a serra no Pará
   [F(2, 'em setembro'), (a, b) => tela2D(a, b, (x, w, h, t, k) => serra(x, w, h, t, k), { zoom: .1, fx: VHS })],
   // "e jogou uma pá de cal num poço": cerimônia vista de longe, só silhuetas e a pá (sem rosto nenhum)
