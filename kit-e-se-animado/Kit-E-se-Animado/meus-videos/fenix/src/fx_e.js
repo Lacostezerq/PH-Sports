@@ -249,9 +249,9 @@ const POUSO = F(58, 'pousou');
 const altHeli = (t) => lerp(14, 0, ss(t, POUSO - 1.8, 2.4));
 export const FIM_E = seq([
   // "o Dante Vaz nunca foi descongelado, ele tá num tanque de aço no subsolo": elevador descendo no poço escuro até a sala com o tanque sozinho
-  [F(57, 'o dante'), (a, b) => cena(a, b, { fov: 42, bg: '#020408' }, (c) => { const S = L.subsolo(c); return (t, k, cm, u) => { S.upd(t); const y = lerp(3.6, 1.7, ss(u, 0, 2.4)); move(cm, [0, y, 2.0], [0, y, 2.0], [0, y - 1.0, 0], [0, y - .45, 0], ss(u, 0, 2.4)); return { tint: '#C8E0FF', sat: 1.2, vig: .8 }; }; })],
+  [F(57, 'o dante'), (a, b) => cena(a, b, { fov: 42, bg: '#020408' }, (c) => { const S = L.subsolo(c); return (t, k, cm, u) => { S.upd(t); const y = lerp(3.6, 1.7, ss(u, 0, 2.4)); move(cm, [0, y, 2.0], [0, y, 2.0], [0, y - 1.0, 0], [0, y - .38, .9], ss(u, 0, 2.4)); return { tint: '#C8E0FF', sat: 1.2, vig: .8 }; }; })],
   // "a cento e noventa e seis graus negativos": a janelinha do tanque congelada, vapor
-  [F(57, 'a cento'), (a, b) => cena(a, b, { fov: 36, bg: '#020408' }, (c) => { const S = L.subsolo(c); return (t, k, cm, u) => { S.upd(t); move(cm, [.6, 1.9, 2.7], [.3, 1.85, 2.3], [0, 1.55, .9], [0, 1.55, .9], k); return { tint: '#C8E0FF', sat: 1.2, vig: .8 }; }; })],
+  [F(57, 'a cento'), (a, b) => cena(a, b, { fov: 36, bg: '#020408' }, (c) => { const S = L.subsolo(c); return (t, k, cm, u) => { S.upd(t); move(cm, [.5, 1.7, 2.2], [.25, 1.68, 2.1], [0, 1.47, .9], [0, 1.47, .9], k); return { tint: '#C8E0FF', sat: 1.2, vig: .8 }; }; })],
   // "com uma etiqueta escrita à mão na porta do tanque, Fênix, não abrir": close na mesma etiqueta amarelada do começo
   [F(57, 'com uma'), (a, b) => cena(a, b, { fov: 30, bg: '#020408' }, (c) => { const S = L.subsolo(c); return (t, k, cm, u) => { S.upd(t); move(cm, [-.25, 1.4, 1.9], [-.05, 1.32, 1.45], [0, 1.3, .93], [0, 1.3, .93], k, { ease: true }); return { tint: '#E0ECFF', sat: 1.2, vig: .8 }; }; })],
   // "o governo arquivou o caso como um acidente com carga de laboratório": processo com carimbo ARQUIVADO
