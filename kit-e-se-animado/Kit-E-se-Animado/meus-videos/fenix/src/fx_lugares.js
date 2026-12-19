@@ -323,7 +323,7 @@ export function galpao4(c, o = {}) {
   // vapor rasteiro (sprites)
   const vap = []; const R = rnd(77); for (let i = 0; i < 40; i++) { const s = sprite('#E0F4FF', 1.4 + R() * 1.6, .1 + R() * .08, false); s.position.set((R() - .5) * 12, .15 + R() * .3, (R() - .5) * 10); g.add(s); vap.push([s, R() * 6.28, s.position.x]); }
   return { g, tanques, t3, valvula, ponteiro: pg, cadeira, cordas, mesa, tubo, porta, W, D, H, n4,
-    porta: (u) => { fol[0].position.x = -.7 - u * 1.4; fol[1].position.x = .7 + u * 1.4; fora.intensity = u * 40; },
+    porta: (u) => { fol[0].position.x = -.7 - u * 1.4; fol[1].position.x = .7 + u * 1.4; fora.intensity = u * 14; },
     upd(t, al = 1) { alerta.forEach((a, i) => a.upd(t + i * .7, al)); vap.forEach(([s, ph, x0]) => { s.position.x = x0 + Math.sin(t * .3 + ph) * .6; }); } };
 }
 
