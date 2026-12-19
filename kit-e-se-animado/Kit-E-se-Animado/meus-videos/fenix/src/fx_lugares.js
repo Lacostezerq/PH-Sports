@@ -219,7 +219,7 @@ export function corredorIml(c, o = {}) {
  *  Avenida de 4 faixas de z = 0.3 a z = 14 (carros andam no eixo x). */
 export function ruaEntardecer(c, o = {}) {
   ceu(c, [[0, '#1A0E3A'], [.4, '#6A2A8A'], [.48, '#E85A6A'], [.52, '#FFA850'], [.56, '#FFD890'], [1, '#2A1A2A']], 400); c.fog = new THREE.Fog('#6A3A6A', 40, 200);
-  c.add(new THREE.HemisphereLight('#FFB8A0', '#3A2040', .7)); c.add(new THREE.AmbientLight('#8A5AA0', .25)); const sol = new THREE.DirectionalLight('#FF9A5A', 1.4); sol.position.set(40, 14, -30); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+  c.add(new THREE.HemisphereLight('#FFE4D8', '#3A2A40', .65)); c.add(new THREE.AmbientLight('#B8A0C8', .22)); const sol = new THREE.DirectionalLight('#FFC090', 1.0); sol.position.set(40, 14, -30); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
   Object.assign(sol.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, far: 120 }); c.add(sol);
   const g = new THREE.Group(); c.add(g); g.add(plano(200, 40, toonTex(rep(asfalto(), 40, 8)), 0, 0, 7, -PI / 2)); for (let x = -100; x < 100; x += 6) for (const z of [3.8, 7.3, 10.8]) g.add(plano(2.4, .14, basic(z === 7.3 ? '#F2C230' : '#F4F1EA'), x, .004, z, -PI / 2));
   g.add(plano(200, 6, toonTex(rep(calcada(), 60, 2)), 0, .12, -3, -PI / 2)); g.add(bx(200, .14, .2, '#B8B4AC', 0, .07, 0)); g.add(plano(200, 4, toonTex(rep(calcada(), 60, 2)), 0, .12, 16, -PI / 2));
@@ -232,7 +232,7 @@ export function ruaEntardecer(c, o = {}) {
   const bar = new THREE.Group(); at(bar, -1.4, .12, -1.1); g.add(bar); bar.add(rb(1.6, .9, .8, '#E8E4DC', 0, .45, 0, { out: .01, r: .03 })); bar.add(rb(1.64, .05, .84, '#B8BCC4', 0, .92, 0));
   bar.add(rb(1.5, .5, .04, '#D42A22', 0, .5, .41, { r: .02 })); const fx = placa(1.2, .3, (x, w, h) => { x.fillStyle = '#FFD02A'; x.fillRect(0, 0, w, h); T(x, 'CACHORRO-QUENTE', w / 2, h / 2 + 2, h * .5, '#B0201A'); }); fx.position.set(0, .55, .43); bar.add(fx);
   for (const s of [-1, 1]) bar.add(cyl(.025, .025, 1.3, '#8A9098', s * .75, 1.55, -.3, { seg: 6 })); const tol = rb(1.9, .06, 1.2, '#E8302A', 0, 2.2, 0, { out: .008 }); bar.add(tol); for (let i = 0; i < 6; i++) bar.add(bx(.32, .06, 1.22, i % 2 ? '#F4F1EA' : '#E8302A', -.8 + i * .32, 2.21, 0));
-  const lamp = sph(.07, '#FFF0C0', 0, 2.05, 0, { seg: 10 }); lamp.material = emis('#FFE8A0', 2.5); bar.add(lamp); const ll = new THREE.PointLight('#FFD890', 10, 5, 1.4); ll.position.set(0, 2, .3); bar.add(ll); const glL = sprite('#FFE0A0', .6, .8); glL.position.set(0, 2.05, 0); bar.add(glL);
+  const lamp = sph(.07, '#FFF0C0', 0, 2.05, 0, { seg: 10 }); lamp.material = emis('#FFE8A0', 2.5); bar.add(lamp); const ll = new THREE.PointLight('#FFD890', 4, 5, 1.4); ll.position.set(0, 2, .3); bar.add(ll); const glL = sprite('#FFE0A0', .6, .8); glL.position.set(0, 2.05, 0); bar.add(glL);
   for (let i = 0; i < 5; i++) bar.add(cyl(.02, .02, .2, '#C8602A', -.4 + i * .1, .96, .1, { rot: [0, 0, PI / 2], seg: 6 }));
   return { g, barraca: bar, sol };
 }
@@ -241,7 +241,7 @@ export function ruaEntardecer(c, o = {}) {
 /** Sedan com interior em (0,0,0), frente +z. As luzes da cidade passam (faixas coloridas correndo pelo vidro).
  *  S.luzes(t, v) — v = velocidade. Motorista no banco esquerdo (x = +.42), passageiro (x = -.42). */
 export function carroDentro(c, o = {}) {
-  c.add(new THREE.AmbientLight('#4A3A6A', .35)); c.add(new THREE.HemisphereLight('#6A5AA0', '#0A0A10', .3)); c.background = new THREE.Color('#0A0814');
+  c.add(new THREE.AmbientLight('#6A5A8A', .5)); c.add(new THREE.HemisphereLight('#8A7AC0', '#1A1420', .45)); c.background = new THREE.Color('#0A0814');
   const car = sedan({ cor: '#1E2230', interior: true, placa: 'PQR 7G21' }); c.add(car.g);
   const g = new THREE.Group(); c.add(g); const cores = ['#FF2AD0', '#2AE8FF', '#FF9A2A', '#FFE07A', '#FF3A5A', '#7A8AFF'];
   const L = []; for (let i = 0; i < 10; i++) { const l = new THREE.PointLight(cores[i % 6], 0, 4, 1.5); g.add(l); L.push(l); }
@@ -249,7 +249,7 @@ export function carroDentro(c, o = {}) {
     const ne = bx(.2, 6, .2, cores[i % 6], s * (3.9 + (i % 3)), 4, 0); ne.material = emis(cores[i % 6], 2.5); g.add(ne); pred.push(ne); }
   g.add(plano(40, 400, toon('#14141C'), 0, 0, 0, -PI / 2));
   return { g, car, luzes(t, v = 14) { pred.forEach((m, i) => { const z0 = (Math.floor(i / 2) * 9); m.position.z = ((z0 - t * v) % 108 + 108) % 108 - 60; });
-    L.forEach((l, i) => { const ph = ((t * v * .12 + i * .37) % 1); l.position.set(i % 2 ? 1.6 : -1.6, 1.4, 3 - ph * 7); l.intensity = Math.sin(ph * PI) * 3.2; }); } };
+    L.forEach((l, i) => { const ph = ((t * v * .12 + i * .37) % 1); l.position.set(i % 2 ? 1.6 : -1.6, 1.4, 3 - ph * 7); l.intensity = Math.sin(ph * PI) * 1.3; }); } };
 }
 
 // ============================================================= SHOPPING: PRAÇA DE ALIMENTAÇÃO (explosão de cores)
@@ -259,13 +259,13 @@ export function shopping(c, o = {}) {
   c.add(new THREE.AmbientLight('#FFF0E0', .3)); c.add(new THREE.HemisphereLight('#FFF4E8', '#5A4A6A', .4));
   const g = new THREE.Group(); c.add(g); const W = 22, D = 16, H = 6;
   caixaSala(g, W, D, H, ['granilite', '#E8E2DA', '#C8C0B6'], '#F2ECE4', { frente: false, rodape: '#8A7A6A', teto: '#F8F4EE', ladrilho: 1.6 });
-  for (let x = -8; x <= 8; x += 4) for (let z = -5; z <= 5; z += 5) { const l = cyl(.4, .4, .05, '#FFF8E8', x, H - .03, z, { seg: 16 }); l.material = emis('#FFF4D8', 2); g.add(l); }
-  for (const [x, z] of [[-6, -2], [6, -2], [0, 3]]) { const pl = new THREE.PointLight('#FFF0D8', 16, 16, 1.2); pl.position.set(x, H - .6, z); g.add(pl); }
+  for (let x = -8; x <= 8; x += 4) for (let z = -5; z <= 5; z += 5) { const l = cyl(.4, .4, .05, '#FFF8E8', x, H - .03, z, { seg: 16 }); l.material = emis('#FFF4D8', 1.2); g.add(l); }
+  for (const [x, z] of [[-6, -2], [6, -2], [0, 3]]) { const pl = new THREE.PointLight('#FFF0D8', 7, 16, 1.2); pl.position.set(x, H - .6, z); g.add(pl); }
   // lanchonetes (genéricas)
   const lojas = [['PASTEL', '#FF3A5A'], ['BURGER', '#FFB02A'], ['SUCOS', '#3AE07A'], ['SUSHI', '#2AC8FF'], ['PIZZA', '#FF6A2A'], ['AÇAÍ', '#B85AFF']];
   lojas.forEach(([nome, cor], i) => { const x = -W / 2 + 1.9 + i * 3.6; g.add(rb(3.3, 2.6, .8, '#F4F1EA', x, 1.3, -D / 2 + .5, { out: .01 })); g.add(rb(3.3, .2, 1, cor, x, 1.05, -D / 2 + .9));
     const lt = placa(3, .8, (xx, w, h) => { xx.fillStyle = '#14101C'; xx.fillRect(0, 0, w, h); xx.shadowColor = cor; xx.shadowBlur = 30; T(xx, nome, w / 2, h / 2 + 4, h * .62, cor); xx.shadowBlur = 0; }, true); lt.position.set(x, 3.2, -D / 2 + .92); g.add(lt);
-    const gl = new THREE.PointLight(cor, 10, 5, 1.6); gl.position.set(x, 3, -D / 2 + 1.6); g.add(gl); g.add(rb(3.1, 1.3, .05, '#2A2A30', x, 2.1, -D / 2 + .9)); });
+    const gl = new THREE.PointLight(cor, 5, 5, 1.6); gl.position.set(x, 3, -D / 2 + 1.6); g.add(gl); g.add(rb(3.1, 1.3, .05, '#2A2A30', x, 2.1, -D / 2 + .9)); });
   // mesas coloridas com cadeiras
   const mesas = []; const cm = ['#FF5A6A', '#FFC23A', '#3AC8FF', '#6AE07A', '#B87AFF'];
   for (let r = 0; r < 3; r++) for (let cc = 0; cc < 5; cc++) { const x = -7 + cc * 3.5, z = -3.5 + r * 3.2; if (Math.abs(x) < .1 && Math.abs(z + .3) < .4) continue; const ms = new THREE.Group(); at(ms, x, 0, z); g.add(ms);
