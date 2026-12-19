@@ -238,7 +238,7 @@ export const IML_B = seq([
   // "e embaixo da foto, alguém tinha escrito à caneta no vidro da TV, quem tá vivo, procura a gente": close na frase; ele lê, arregala os olhos e olha pros lados
   [F(13, 'e embaixo'), (a, b) => corr(a, b, (Q) => { const pd = new THREE.Mesh(new THREE.PlaneGeometry(9, 2.8), new THREE.MeshToonMaterial({ color: '#D4E2DE' })); pd.position.set(0, 1.4, 1.5); pd.rotation.y = PI; Q.c.add(pd); const fx = new THREE.Mesh(new THREE.PlaneGeometry(9, .5), new THREE.MeshToonMaterial({ color: '#7EC8C0' })); fx.position.set(0, .9, 1.49); fx.rotation.y = PI; Q.c.add(fx); return (t, k, cm, u) => { const c0 = F(13, 'quem ta vivo'); Q.gu.root.position.set(-.6, 0, .6); Q.gu.root.rotation.y = PI; const la = ss(t, c0 + 1.5, .3);
     Q.gu.pose(soma({ headX: -16, headY: Math.sin(t * 5) * 30 * la }, vivoS(t, 1, 1))); rosto(Q.gu, null, t, la > 0 ? 'medo' : 'surpreso', { look: [Math.sin(t * 5) * .6 * la, -.5] });
-    const fe = u < 2.2; if (fe) move(cm, [-.6, 2.05, -.7], [-.6, 2.05, -.85], [-.6, 2.05, -1.42], [-.6, 2.05, -1.42], k); else move(cm, [-.15, 1.45, -.55], [-.3, 1.42, -.38], P(Q.gu, 0, 0, 0), P(Q.gu, 0, 0, 0), k, { treme: .004, t }); return {}; }; },
+    const fe = u < 2.2; if (fe) move(cm, [-.6, 2.02, -.55], [-.6, 2.02, -.65], [-.6, 1.99, -1.42], [-.6, 1.99, -1.42], k); else move(cm, [-.15, 1.45, -.55], [-.3, 1.42, -.38], P(Q.gu, 0, 0, 0), P(Q.gu, 0, 0, 0), k, { treme: .004, t }); return {}; }; },
     { tv: (x, w, h, t) => telaJornal(x, w, h, t, { caneta: (t - F(13, 'tinha escrito')) / 2.2 }) })],
 ], T(14, 0) - .05);
 

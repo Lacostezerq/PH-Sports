@@ -47,11 +47,11 @@ export function envUI(W) {
     R.push({ id: 'led ' + txt, a, b, r: lado === 'dir' ? [1870 - w, top, 1870, top + 110] : lado === 'meio' ? [960 - w / 2, top, 960 + w / 2, top + 110] : [50, top, 50 + w, top + 110] }); return i;
   };
   // ================= CONTADOR (número que conta) =================
-  const contador = (a, b, de, ate, { sufixo = '', top = 150, size = 150, cor = '#FFD45A', dur, tique = true } = {}) => {
-    const k = n; const i = clip('imp', a, b, `<span class="impt" style="font-size:${size}px;color:${cor}"><span id="cn${k}">${de}</span>${sufixo}</span>`, `top:${top}px`); dur = dur ?? Math.min(1.6, (b - a) * .6);
+  const contador = (a, b, de, ate, { sufixo = '', top = 150, size = 150, cor = '#FFD45A', dur, tique = true, cx = 960 } = {}) => {
+    const k = n; const i = clip('imp', a, b, `<span class="impt" style="font-size:${size}px;color:${cor}"><span id="cn${k}">${de}</span>${sufixo}</span>`, `top:${top}px` + (cx !== 960 ? `;left:${cx - 960}px` : '')); dur = dur ?? Math.min(1.6, (b - a) * .6);
     J.push(`tl.fromTo("#${i} .impt",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.2,ease:"power3.out"},${f2(a)});(function(){var o={v:${de}},el=document.querySelector("#cn${k}");tl.fromTo(o,{v:${de}},{v:${ate},duration:${f2(dur)},ease:"none",immediateRender:false,onUpdate:function(){el.textContent=Math.round(o.v)}},${f2(a + .1)});})();`);
     if (tique) { const nt = Math.min(12, Math.abs(ate - de)); for (let j = 0; j < nt; j++) SFX.push([a + .1 + j * dur / nt, 'tique']); }
-    fadeOut(`#${i}`, b, .3); const w = (String(Math.max(de, ate)).length + sufixo.length) * size * .62; R.push({ id: 'contador ' + ate, a, b, r: [960 - w / 2, top, 960 + w / 2, top + size * 1.1] }); return i;
+    fadeOut(`#${i}`, b, .3); const w = (String(Math.max(de, ate)).length + sufixo.length) * size * .62; R.push({ id: 'contador ' + ate, a, b, r: [cx - w / 2, top, cx + w / 2, top + size * 1.1] }); return i;
   };
   // ================= ADESIVO (cartão de YouTube, torto, pulando) =================
   let lado = 0;
@@ -338,7 +338,7 @@ export function envUI(W) {
   // =========================================================================================================
   // A ESCOLHA DA MAJOR, ENFERMARIA
   // =========================================================================================================
-  contador(T(55, 'por quinze segundos'), T(55, 'depois rasgou') - .05, 15, 0, { sufixo: ' s', size: 110, top: 150, dur: 1.6, cor: '#FFFFFF' });
+  contador(T(55, 'por quinze segundos'), T(55, 'depois rasgou') - .05, 15, 0, { sufixo: ' s', size: 110, top: 330, dur: 1.6, cor: '#FFFFFF', cx: 400 });
   onoma(T(55, 'rasgou o papel') + .1, 'RRRASGA!', { x: 1460, y: 380, size: 70, rot: -6, fundo: '#FFFFFF', cor: '#E2202A', som: 'rasga' });
   led(T(55, 'as duas e dez'), T(55, 'numa maca') + 1.4, '02:10', { lado: 'dir' });
   { const c = caixa(T(55, 'e a segunda') - .1, T(57, 'o dante') + .3, { x: 1440, y: 60 }); c.degela(T(55, 'e a segunda'), T(57, 'por pouco') + .2); c.susto(T(56, 'ainda') + .1);

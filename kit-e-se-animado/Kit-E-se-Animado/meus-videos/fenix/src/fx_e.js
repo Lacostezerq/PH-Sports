@@ -249,9 +249,9 @@ const POUSO = F(58, 'pousou');
 const altHeli = (t) => lerp(14, 0, ss(t, POUSO - 1.8, 2.4));
 export const FIM_E = seq([
   // "o Dante Vaz nunca foi descongelado, ele tá num tanque de aço no subsolo": elevador descendo no poço escuro até a sala com o tanque sozinho
-  [F(57, 'o dante'), (a, b) => cena(a, b, { fov: 42, bg: '#020408' }, (c) => { const S = L.subsolo(c); return (t, k, cm, u) => { S.upd(t); const y = lerp(3.6, 1.7, ss(u, 0, 3.2)); move(cm, [0, y, 2.0], [0, y, 2.0], [0, y - 1.0, 0], [0, y - .4, 0], ss(u, 0, 3.2)); return { tint: '#C8E0FF', sat: 1.2, vig: .8 }; }; })],
+  [F(57, 'o dante'), (a, b) => cena(a, b, { fov: 42, bg: '#020408' }, (c) => { const S = L.subsolo(c); return (t, k, cm, u) => { S.upd(t); const y = lerp(3.6, 1.7, ss(u, 0, 2.4)); move(cm, [0, y, 2.0], [0, y, 2.0], [0, y - 1.0, 0], [0, y - .45, 0], ss(u, 0, 2.4)); return { tint: '#C8E0FF', sat: 1.2, vig: .8 }; }; })],
   // "a cento e noventa e seis graus negativos": a janelinha do tanque congelada, vapor
-  [F(57, 'a cento'), (a, b) => cena(a, b, { fov: 36, bg: '#020408' }, (c) => { const S = L.subsolo(c); return (t, k, cm, u) => { S.upd(t); move(cm, [.6, 1.9, 2.2], [.3, 1.85, 1.7], [0, 1.8, .9], [0, 1.8, .9], k); return { tint: '#C8E0FF', sat: 1.2, vig: .8 }; }; })],
+  [F(57, 'a cento'), (a, b) => cena(a, b, { fov: 36, bg: '#020408' }, (c) => { const S = L.subsolo(c); return (t, k, cm, u) => { S.upd(t); move(cm, [.6, 1.9, 2.7], [.3, 1.85, 2.3], [0, 1.55, .9], [0, 1.55, .9], k); return { tint: '#C8E0FF', sat: 1.2, vig: .8 }; }; })],
   // "com uma etiqueta escrita à mão na porta do tanque, Fênix, não abrir": close na mesma etiqueta amarelada do começo
   [F(57, 'com uma'), (a, b) => cena(a, b, { fov: 30, bg: '#020408' }, (c) => { const S = L.subsolo(c); return (t, k, cm, u) => { S.upd(t); move(cm, [-.25, 1.4, 1.9], [-.05, 1.32, 1.45], [0, 1.3, .93], [0, 1.3, .93], k, { ease: true }); return { tint: '#E0ECFF', sat: 1.2, vig: .8 }; }; })],
   // "o governo arquivou o caso como um acidente com carga de laboratório": processo com carimbo ARQUIVADO
@@ -294,11 +294,11 @@ export const FIM_E = seq([
       x.fillStyle = '#FFFFFF'; x.font = '900 64px Inter'; x.textAlign = 'center'; x.fillText('E SE', 0, -10); x.fillText('…?', 0, 60); x.restore(); } }, { zoom: .05 })],
   // "o mais pedido nos comentários vira vídeo": ele de volta, animado, contando nos dedos
   [F(61, 'o mais'), (a, b) => estac(a, b, (Q) => { const gu = ator(Q.c, E.GUI_ENT, 1.6, 1.6, .2); return (t, k, cm, u) => { Q.h.g.position.set(-1.6, 0, -2.6); Q.h.g.rotation.y = .4; gu.place(2.0, 4.6, 0, .1); fala(gu, 'gu', t, 'feliz', soma(pular(t, 1.2), { shR: [110, -10], elR: 60 }), .7, { look: [0, 0] });
-    const h = P(gu, 0, -.2, 0); move(cm, [h[0] + .6, h[1] + .1, h[2] + 2.4], [h[0] + .4, h[1], h[2] + 2.0], h, h, k); return {}; }; }, { heli: true })],
+    const h = P(gu, 0, .22, 0); move(cm, [h[0] + .6, h[1] + .1, h[2] + 2.9], [h[0] + .4, h[1], h[2] + 2.5], h, h, k); return {}; }; }, { heli: true })],
   // "e quem ainda não se inscreveu, eu tô de olho": dois dedos nos próprios olhos e depois pra câmera
   [F(61, 'e quem'), (a, b) => estac(a, b, (Q) => { const gu = ator(Q.c, E.GUI_ENT, 1.6, 1.6, .2); return (t, k, cm, u) => { Q.h.g.position.set(-1.6, 0, -2.6); Q.h.g.rotation.y = .4; gu.place(2.0, 4.8, 0, 0); const ol = ss(t, F(61, 'eu to') - .3, .3); const ap = ss(t, F(61, 'de olho') - .1, .3);
     fala(gu, 'gu', t, 'desconfiado', { shR: [lerp(lerp(60, 160, ol), 95, ap), lerp(-10, -50, ol)], elR: lerp(lerp(40, 150, ol), 10, ap), shL: [20, 20], elL: 30 }, .3, { look: [0, 0] });
-    const h = P(gu, 0, -.1, 0); move(cm, [h[0] + .3, h[1], h[2] + 2.0], [h[0] + .1, h[1], h[2] + 1.5], h, h, k); return {}; }; }, { heli: true })],
+    const h = P(gu, 0, .28, 0); move(cm, [h[0] + .3, h[1], h[2] + 2.7], [h[0] + .1, h[1], h[2] + 2.2], h, h, k); return {}; }; }, { heli: true })],
   // NARRADOR: "Encerra o vídeo, Guilherme": a caixa tenta puxar a cortina (na tela); ele olha pra cima, protestando
   [T(62, 0) - .05, (a, b) => estac(a, b, (Q) => { const gu = ator(Q.c, E.GUI_ENT, 1.6, 1.6, .2); return (t, k, cm, u) => { Q.h.g.position.set(-1.6, 0, -2.6); Q.h.g.rotation.y = .4; gu.place(2.0, 4.8, 0, 0); gu.pose(soma(vivoF(t, 2), { shL: [150, 30], elL: 30, shR: [60, -10], elR: 40, headX: -18 })); rosto(gu, null, t, 'bravo', { look: [-.4, .8] });
     const h = P(gu, 0, -.2, 0); move(cm, [h[0], h[1] - .1, h[2] + 2.2], [h[0], h[1] - .15, h[2] + 2.0], h, h, k); return {}; }; }, { heli: true })],
