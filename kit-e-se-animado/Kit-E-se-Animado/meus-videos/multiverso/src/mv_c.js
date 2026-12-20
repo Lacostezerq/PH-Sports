@@ -59,7 +59,7 @@ export const BLOCO_C = seq([
     move(cm, [0, 2, 8], [0, 22, 16], [0, 1, 0], [0, 0, -4], k); return {}; })],
   // "aqui ninguém nunca vai assistir nada": travelling pela vitrine de TVs desligadas
   [F(19, 'aqui ninguem'), (a, b) => u70(a, b, (Q) => (t, k, cm, u) => { Q.gu.root.position.set(-4.5, .16, -5 - u * .5); Q.gu.root.rotation.y = PI; Q.gu.pose(andar(t, { f: 1.0, chinelo: true, amp: .6 })); rosto(Q.gu, null, t, 'triste', { look: [-.6, 0] });
-    move(cm, [-2.6, 1.5, -3.6], [-2.8, 1.4, -10.0], [-5.3, 1.1, -6.5], [-5.3, 1.1, -8.8], k); return {}; })],
+    move(cm, [-2.4, 1.5, -3.4], [-2.7, 1.4, -5.6], [-4.6, 1.0, -5.6], [-4.6, 1.0, -7.6], k); return {}; })],
   // GUILHERME: "É isso que acontece com você se eu errar" — olha pra câmera devagar, sério pela primeira vez
   [F(20, 0), (a, b) => u70(a, b, (Q) => (t, k, cm, u) => { Q.gu.root.position.set(-4.5, .16, -6.5); const v = ss(u, .1, 1.0); Q.gu.root.rotation.y = lerp(PI, .3, v); fala(Q.gu, 'gu', t, 'triste', { headX: 4 }, .5); const f = P(Q.gu, 0, 0, 0);
     move(cm, [f[0] + .5, f[1], f[2] + 1.5], [f[0] + .35, f[1], f[2] + 1.0], f, f, k); return { sat: .45 }; })],

@@ -2,12 +2,12 @@
 export * from './fx_comum.js';
 export const AVO = { tint: '#FFF0DE', sat: 1.18, vig: .45, bloom: .4, bloomT: .8, exposure: 1.0 };          // sala da avó: tarde quente
 export const SP = { tint: '#FFEAD0', sat: 1.2, vig: .3, bloom: .5, bloomT: .76, exposure: 1.03 };           // São Paulo dourado
-export const U7 = { tint: '#E6CCFF', sat: 1.55, vig: .35, bloom: .5, bloomT: .74, exposure: 1.04 };          // lilás e verde-limão
+export const U7 = { tint: '#E6CCFF', sat: 1.5, vig: .35, bloom: .35, bloomT: .82, exposure: 1.0 };          // lilás e verde-limão
 export const U3 = { sep: .8, old: .4, vig: .7, sat: .75, tint: '#FFE0B0', exposure: 1.02 };                  // sépia
 export const U41 = { tint: '#B4C4FF', sat: 1.35, vig: .85, bloom: .85, bloomT: .55, exposure: .95 };         // noir azul + neon rosa
 export const U10 = { tint: '#F4FAEE', sat: 1.05, vig: .4, bloom: .35, bloomT: .86, exposure: .9 };          // estádio
 export const U70 = { sat: .9, vig: .75, tint: '#D8E0EA', exposure: .93, bloom: .35, bloomT: .86 };          // silencioso (cinza)
-export const PAL = { tint: '#FFF2E4', sat: 1.25, vig: .55, bloom: .45, bloomT: .8, exposure: .98 };           // palácio ouro e vinho
+export const PAL = { tint: '#FFF4EA', sat: 1.25, vig: .55, bloom: .32, bloomT: .86, exposure: .96 };           // palácio ouro e vinho
 export const SAL = { tint: '#F4F8FF', sat: 1.25, vig: .3, bloom: .35, bloomT: .88, exposure: .96 };          // deserto de sal
 export const NUV = { tint: '#FFD8D0', sat: 1.35, vig: .3, bloom: .6, bloomT: .72, exposure: 1.06 };          // nuvens
 export const MAR = { tint: '#DCFFF8', sat: 1.4, vig: .3, bloom: .4, bloomT: .8, exposure: 1.04 };            // mar turquesa

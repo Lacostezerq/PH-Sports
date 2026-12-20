@@ -48,10 +48,10 @@ export const BLOCO_E = seq([
     const f = P(Q.gu, 0, .1, 0); move(cm, [f[0] + 1.1, f[1] + .3, f[2] + 1.3], [f[0] + .9, f[1] + .25, f[2] + 1.0], [f[0], f[1] + .2, f[2]], [f[0], f[1] + .1, f[2]], k); return { bloom: .45 }; }; })],
   // GUILHERME: "Vocês existem, eu tô em casa" — olha pra câmera de olhos marejados, rindo
   [F(38, 0), (a, b) => salaE(a, b, (Q) => (t, k, cm) => { Q.gu.root.position.set(-1.1, 0, .4); Q.gu.root.rotation.y = .5; fala(Q.gu, 'gu', t, 'feliz', soma(G.sentadoChao, { lean: 6, shL: [40, 20], elL: 50, shR: [40, 20], elR: 50 }, { bob: Math.abs(Math.sin(t * 8)) * .015 }), 1.2, { look: [0, 0] });
-    Q.av.pose(avSentada(t)); rosto(Q.av, null, t, 'feliz', { look: [-.5, -.2] }); const f = P(Q.gu, 0, 0, 0); move(cm, [f[0] + .65, f[1] + .1, f[2] + 1.0], [f[0] + .5, f[1] + .05, f[2] + .8], f, f, k); return {}; })],
+    Q.av.pose(avSentada(t)); rosto(Q.av, null, t, 'feliz', { look: [-.5, -.2] }); const f = P(Q.gu, 0, 0, 0); move(cm, [f[0] + 1.6, f[1] + .2, f[2] + 1.05], [f[0] + 1.45, f[1] + .15, f[2] + .95], f, f, k); return {}; })],
   // "valeu, de verdade": coração com as mãos
   [F(38, 'valeu'), (a, b) => salaE(a, b, (Q) => (t, k, cm, u) => { Q.gu.root.position.set(-1.1, 0, .4); Q.gu.root.rotation.y = .5; const co = ss(u, 0, .4); fala(Q.gu, 'gu', t, 'feliz', soma(G.sentadoChao, { shL: [lerp(40, 85, co), lerp(20, -28, co)], shR: [lerp(40, 85, co), lerp(20, -28, co)], elL: lerp(50, 100, co), elR: lerp(50, 100, co), headZ: 8 }), .8, { look: [0, 0] });
-    Q.av.pose(avSentada(t)); rosto(Q.av, null, t, 'feliz'); const f = P(Q.gu, 0, -.15, 0); move(cm, [f[0] + .55, f[1] + .1, f[2] + .85], [f[0] + .45, f[1] + .1, f[2] + .72], f, f, k); return { bloom: .4 }; })],
+    Q.av.pose(avSentada(t)); rosto(Q.av, null, t, 'feliz'); const f = P(Q.gu, 0, -.15, 0); move(cm, [f[0] + 1.5, f[1] + .15, f[2] + 1.15], [f[0] + 1.4, f[1] + .12, f[2] + 1.0], f, f, k); return { bloom: .4 }; })],
 
   // ===== NARRADOR: "No sofá, a dona Cidinha olhou pro controle do palácio aparecendo no bolso do neto"
   [F(39, 0), (a, b) => salaE(a, b, (Q) => (t, k, cm) => { guSofa(Q, t, {}, 'cansado', { look: [0, 0] }); Q.av.pose(avSentada(t, { headY: -30 })); rosto(Q.av, null, t, 'desconfiado', { look: [-.8, -.6] });

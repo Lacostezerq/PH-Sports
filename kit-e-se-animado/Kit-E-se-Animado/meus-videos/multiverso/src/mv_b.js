@@ -181,7 +181,7 @@ export const BLOCO_B = seq([
     const fp = Q.fol.position; const g = P(Q.gu, 0, 0, 0); if (!ri) move(cm, [fp.x + .5, fp.y + .05, fp.z + .5], [fp.x + .35, fp.y + .03, fp.z + .34], [fp.x, fp.y, fp.z], [fp.x, fp.y, fp.z], clamp(u / .8)); else move(cm, [-.95, 1.45, 3.0], [-.75, 1.4, 2.9], [g[0], g[1] - .1, g[2]], [g[0], g[1] - .1, g[2]], clamp((u - .8) / 1)); return {}; })],
   // "sinal, uma barra": ele olha o controle, suspira e aperta de novo
   [F(12, 'sinal', 2) - .2, (a, b) => u3(a, b, (Q) => (t, k, cm) => { Q.gu.root.rotation.y = PI - .4; Q.gu.root.position.set(1.4, 0, 3.0); Q.gu.pose(soma(olhaCtrl(t), { headX: 20, lean: 6 })); rosto(Q.gu, null, t, 'triste', { look: [0, -.7] });
-    const f = P(Q.gu, 0, 0, 0); move(cm, [f[0] - 1.1, f[1] + .25, f[2] - 1.6], [f[0] - .9, f[1] + .2, f[2] - 1.3], [f[0], f[1] - .2, f[2]], [f[0], f[1] - .25, f[2]], k); return {}; })],
+    const f = P(Q.gu, 0, 0, 0); move(cm, [f[0] + .75, f[1] + .25, f[2] - 1.5], [f[0] + .6, f[1] + .2, f[2] - 1.2], [f[0], f[1] - .2, f[2]], [f[0], f[1] - .25, f[2]], k); return {}; })],
 
   // ===== UNIVERSO 41: beco azul, chuva, neon rosa
   [F(12, 'universo quarenta'), (a, b) => u41(a, b, (Q) => (t, k, cm, u) => { Q.dust = Q.dustF; Q.gu.root.rotation.y = .3; pouso(Q, t, u, 0); rosto(Q.gu, null, t, 'surpreso', { look: [0, .3] }); Q.ve.pose(soma(G.bracoCruzado, vivo(t, 6, .4))); rosto(Q.ve, null, t, 'desconfiado', { look: [.6, 0] });
