@@ -26,7 +26,7 @@ const guSofa = (Q, t, extra = {}, emo = 'feliz', o = {}) => { Q.gu.pose(sentado(
 
 // ------------------------------------------------------------------ flashback 1974: o corredor do palácio à noite, a princesa jovem fugindo
 function corredor(a, b, fn) { return cena(a, b, { fov: 44, bg: '#000' }, (c) => { const S = L.palacio(c, { noite: true }); const lua = new THREE.DirectionalLight('#9AB0FF', 1.4); lua.position.set(-6, 8, 4); c.add(lua); c.add(new THREE.HemisphereLight('#4A5A8A', '#1A1020', .6));
-  const pr = ator(c, E.PRINCESA, 2.4, 6, PI); const cp = comCtrl(c, pr, [-1.25, 0, 0], [0, -.06, .035], 'azul'); const pedra = new THREE.Mesh(new THREE.DodecahedronGeometry(.32, 0), new THREE.MeshToonMaterial({ color: '#6A6470' })); pedra.position.set(2.4, .2, -4.2); pedra.scale.set(1.3, .7, 1); c.add(pedra);
+  const pr = ator(c, E.PRINCESA, 2.4, 6, PI); const cp = comCtrl(c, pr, [-1.25, 0, 0], [0, -.06, .035], 'azul'); const pedra = new THREE.Mesh(new THREE.DodecahedronGeometry(.22, 0), new THREE.MeshToonMaterial({ color: '#9A94A0' })); pedra.position.set(2.4, .14, -4.15); pedra.scale.set(1.3, .7, 1); c.add(pedra);
   const gd = [0, 1, 2].map((i) => ator(c, E.GUARDA(i), 1.2 + i * 1.1, 14, PI)); const tocha = new THREE.PointLight('#FFB060', 0, 14, 1.6); tocha.position.set(2.4, 2.4, 12); c.add(tocha); const fa = []; for (let i = 0; i < 16; i++) { const s = sprite(i % 2 ? '#FFE8A0' : '#FFFFFF', .04, 0); c.add(s); fa.push(s); }
   const Q = { S, pr, cp, pedra, gd, tocha, fa, c }; const U = fn(Q); return (t, k, cm, u) => { const r = U(t, k, cm, u) || {}; cp.up(); cp.ct.upd(t, PALACIO); S.upd(t); return { ...FLASH74, ...r }; }; }); }
 /** A princesa ajoelhada batendo o controle na pedra (f: força de 0 a 1). Retorna se bateu agora (pra faísca). */
@@ -62,7 +62,7 @@ export const BLOCO_E = seq([
   [F(39, 'olhou pro cabelo'), (a, b) => salaE(a, b, (Q) => { const gr = sprite('#FFFFFF', .02, 1); Q.c.add(gr); return (t, k, cm, u) => { const r = ss(u, .2, .8), vo = ss(u, 1.3, .7);
     guSofa(Q, t, { headZ: -10 }, 'desconfiado', { look: [.6, .3] }); Q.av.pose(avSentada(t, { shR: [lerp(38, 120, r * (1 - vo * .6)), lerp(10, -45, r)], elR: lerp(70, 40, r), headY: -25 })); rosto(Q.av, null, t, 'desconfiado', { look: [-.7, .2] });
     const m = PM(Q.av, 'R'); const h = P(Q.gu, 0, .2, 0); gr.position.set(...(u < 1.2 ? h : m)); gr.material.opacity = u > 1.0 ? 1 : 0;
-    move(cm, [-.05, 1.25, -.3], [-.05, 1.2, -.45], [-.15, 1.0, -1.55], [-.1, 1.0, -1.55], k); return {}; }; }, { sofa: true })],
+    move(cm, [-.05, 1.35, .35], [-.05, 1.3, .2], [-.15, 1.05, -1.55], [-.1, 1.05, -1.55], k); return {}; }; }, { sofa: true })],
   // "e passou o dedo na pinta do próprio queixo": câmera lenta no dedo na pinta
   [F(39, 'e passou o dedo'), (a, b) => salaE(a, b, (Q) => (t, k, cm, u) => { const d = ss(u, .1, .6); guSofa(Q, t, {}, 'desconfiado', { look: [.6, 0] }); Q.av.pose(avSentada(t, { shL: [lerp(38, 95, d), lerp(10, -30, d)], elL: lerp(70, 135, d), headX: -4 })); rosto(Q.av, null, t, 'neutro', { look: [0, 0] });
     const f = P(Q.av, 0, -.08, 0); move(cm, [f[0] + .1, f[1] + .02, f[2] + .6], [f[0] + .06, f[1] + .02, f[2] + .45], f, f, k, { ease: 'out' }); return {}; }, { sofa: true })],
@@ -75,13 +75,13 @@ export const BLOCO_E = seq([
   // "pra ninguém conseguir me levar de volta": ela olha pra trás — sombras de guardas se aproximando — e bate mais forte
   [F(40, 'pra ninguem'), (a, b) => corredor(a, b, (Q) => (t, k, cm, u) => { Q.tocha.intensity = 6; Q.gd.forEach((g, i) => { g.root.position.set(1.2 + i * 1.1, 0, lerp(14, 8, clamp(u / 2.4))); g.root.rotation.y = PI; g.pose(correr(t, 2.4 + i * .2)); rosto(g, null, t, 'bravo'); });
     if (u < 1.0) { Q.pr.root.position.set(2.4, 0, -3.6); Q.pr.root.rotation.y = PI - 2.4 * ss(u, .1, .3); Q.pr.pose(soma(G.ajoelhado, { headY: -40 })); rosto(Q.pr, null, t, 'medo', { look: [-.6, 0] }); } else { bate(Q, t, 1.2); faisca(Q, t, Math.sin(t * 34) > 0); }
-    const f = P(Q.pr, 0, 0, 0); move(cm, [f[0] - .6, f[1] + .1, f[2] - 1.5], [f[0] - .5, f[1] + .05, f[2] - 1.2], [f[0], f[1], f[2] + 2], [f[0], f[1] - .3, f[2]], k); return {}; })],
+    const f = P(Q.pr, 0, 0, 0); move(cm, [f[0] + 1.0, f[1] + .95, f[2] - 2.6], [f[0] + .9, f[1] + .9, f[2] - 2.3], [f[0], f[1] + .3, f[2] + 2], [f[0], f[1] + .25, f[2] + 1.6], k); return {}; })],
   // close no zero rachando com faísca
   [F(40, 'pra ninguem') + 2.0, (a, b) => closeCtrl(a, b, { zero: 'rachado', faisca: true, estado: PALACIO, rx: -.4, ry: .2, rz: .3, fundo: '#05060E', rim: '#9AB0FF', fx: { ...FLASH74, flash: 0 },
     cam: (cm, k) => move(cm, [.0, -.03, .22], [0, -.05, .14], [0, -.058, 0], [0, -.062, 0], k, { treme: .003 }) })],
   // "e agora o outro controle tá na minha casa": o Guilherme tira o controle azul do bolso e mostra
   [F(40, 'e agora o outro'), (a, b) => salaE(a, b, (Q) => (t, k, cm, u) => { const er = ss(u, .2, .7); Q.azSolto = er > .05; guSofa(Q, t, { shR: [lerp(30, 75, er), 0], elR: lerp(40, 60, er) }, 'surpreso', { look: [.3, -.3] }); if (Q.azSolto) { const m = PM(Q.gu, 'R'); Q.az.visible = true; Q.az.position.set(m[0], m[1] + .02, m[2] + .04); Q.az.rotation.set(-.4, .3, 0); }
-    fala(Q.av, 'av', t, 'neutro', avSentada(t, { headY: -20 }), .8, { look: [-.6, -.3] }); move(cm, [.5, 1.05, -.2], [.35, 1.0, -.4], [-.05, .85, -1.55], [-.1, .85, -1.55], k); return {}; }, { sofa: true })],
+    fala(Q.av, 'av', t, 'neutro', avSentada(t, { headY: -20 }), .8, { look: [-.6, -.3] }); move(cm, [.55, 1.2, .4], [.4, 1.15, .25], [-.05, 1.0, -1.55], [-.1, 1.0, -1.55], k); return {}; }, { sofa: true })],
   // "e o meu bisneto do outro lado tá sem nenhum": FLASH do imperador correndo do dinossauro no universo 5
   [F(40, 'e o meu bisneto'), (a, b) => u5(a, b, (Q) => (t, k, cm, u) => { Q.donoG = 'solto'; Q.donoD = 'solto'; Q.cg.ct.visible = false; Q.cd.ct.visible = false; Q.gu.root.visible = false; Q.dpose = { ergue: .2 + Math.sin(t * 2) * .2 };
     const x = Q.hp.x + 6 + u * 4; Q.D.g.position.x = x - 15; Q.D.anda(x - 15, t); Q.dom.root.position.set(x, 0, -3.6); Q.dom.root.rotation.y = PI / 2; Q.dom.pose(soma(correr(t, 3.6), { shL: [160, 40], shR: [160, 40] })); rosto(Q.dom, null, t, 'medo', { mouth: { open: 1, round: 1 } }); Q.dom.capa?.vento(t, 2.6, .9);
