@@ -1,0 +1,213 @@
+E SE VOCÊ VIAJASSE PELO MULTIVERSO? — ROTEIRO VISUAL COMPLETO
+PARTE 2 de 2 (Do palácio até o final)
+
+Lembrete pra IA: nada parado, cores vivas por universo, personagens sempre expressivos, HUD fixo no canto (bateria, relógio, sinal).
+
+==================================================
+CENA 10 — O PALÁCIO (3:55)
+==================================================
+FALA: NARRADOR "Sete por cento, trinta e um minutos, sinal cheio ... quando tá nervoso"
+VISUAL:
+- Em "sinal cheio, cinco barras": o HUD enche as 5 barras uma por uma com "plim plim plim plim plim" e pisca dourado.
+- Em "universo dezoito vinte e dois": EFEITO DE PULO (dourado). Ele cai de joelhos num tapete vermelho longo.
+- Câmera sobe revelando o salão: lustre de cristal gigante girando luz, colunas de mármore, guardas de armadura dourada com espadas nas portas, janelas altas com vitrais.
+- Em "nesse universo, o Brasil nunca virou república": FICHA estilo pergaminho: "UNIVERSO 1822 — IMPÉRIO DO BRASIL — ANO 2026". Uma bandeira imperial genérica (verde e amarela com coroa) tremulando.
+- Em "no trono": travelling lento pelo tapete até o trono dourado.
+- Em "girando um controle prateado idêntico ao dele": close na mão com anéis girando o controle como uma moeda, e o zero dele brilhando azul.
+- Em "com a cara do Guilherme": revelação. O rosto do imperador entra no quadro e a câmera faz um "split" com o rosto do Guilherme: idênticos.
+- Em "a mesma pinta no pescoço": LUPA nas duas pintas lado a lado.
+- Em "coçar a orelha quando tá nervoso": os dois coçam a orelha AO MESMO TEMPO, sem perceber (cômico).
+SOM: T4 + metais de corte imperial, eco no salão, armaduras rangendo.
+TELA: placa "UNIVERSO 1822"; HUD 7% → 6% no momento do pulo, 31:00, sinal cheio; "ELE É VOCÊ?" em texto grande.
+
+---
+
+DOM GUILHERME: "Eu rachei o céu de quarenta universos ..."
+VISUAL:
+- 🎭 Imperador levantando do trono com a capa abrindo em câmera lenta.
+- Em "quarenta universos": atrás dele aparece um mapa holográfico dourado com 40 pontos se acendendo, cada um com uma rachadura.
+- Em "você veio direitinho": ele aponta com o controle pro Guilherme, e os pontos do mapa formam uma trilha até o salão.
+
+GUILHERME: "Eu de coroa sou insuportável, né?"
+VISUAL: 🎭 Guilherme olhando pra câmera de canto com cara de vergonha alheia, apontando com o polegar pro imperador.
+SOM: "ding" cômico.
+
+DOM GUILHERME: "Um controle abre buraco, dois controles juntos fundem os mundos ..."
+VISUAL:
+- Em "dois controles juntos": ele levanta o controle dele e estende a outra mão pro controle do Guilherme.
+- Em "fundem os mundos": animação nos olhos do imperador, com o reflexo de vários universos colidindo.
+- Em "um imperador só": a coroa brilha forte.
+
+---
+
+CENA 11 — O QUADRO DA PRINCESA (4:40)
+FALA: NARRADOR "Atrás do trono, um quadro a óleo enorme ..." / GUILHERME "M A, igual o lenço"
+VISUAL:
+- Em "um quadro a óleo enorme": a câmera sobe por trás do trono até um quadro gigante com moldura dourada: uma jovem princesa de vestido branco e tiara, sorrindo.
+- Em "uma pinta no queixo": LUPA na pinta do queixo do quadro.
+- Em "uma plaquinha dourada": close na placa gravada: "PRINCESA MARIA APARECIDA — FUGIU DO PALÁCIO EM 1974 LEVANDO O SEGUNDO CONTROLE".
+- GUILHERME: FLASH rápido do lenço com "M.A." bordado (cena 4) e as letras do lenço e da placa se sobrepondo. 🎭 Ele franze a testa.
+SOM: T3 (caixinha de música) por 3 segundos no meio da tensão.
+TELA: "M.A. = ?" pequeno.
+✔ CHECAGEM: o rosto da princesa no quadro deve lembrar a avó jovem (mesmo formato de rosto e mesma pinta), mas sem entregar de cara.
+
+---
+
+CENA 12 — A PERSEGUIÇÃO ENTRE UNIVERSOS (5:00)
+FALA: NARRADOR "O imperador gritou guardas ... puxando o controle da mão dele"
+VISUAL:
+- Em "gritou guardas": 🎭 o imperador aponta e os guardas correm com as espadas levantadas.
+- Em "apertou o nove": dedo no 9, EFEITO DE PULO.
+- Em "agarrou a camiseta dele": câmera lenta extrema, a mão com anéis agarrando a camiseta amarela no último quadro antes do portal fechar.
+- Em "quem encosta, pula junto": texto da regra da cena 4 aparece de novo: "QUEM ENCOSTA, PULA JUNTO".
+- Montagem de pulos rápidos (1,5 s cada), os dois rolando de um universo pro outro, sempre agarrados:
+  - DESERTO DE SAL (branco ofuscante, céu azul-cobalto): o imperador cuspindo sal, com a coroa torta.
+  - NUVENS (rosa e laranja de algodão-doce): os dois caindo entre nuvens fofas, o imperador abraçado na perna do Guilherme.
+  - MAR (turquesa): os dois emergindo no meio do mar, ele segurando a coroa pra não afundar.
+  - NEVE (branco e azul-gelo): os dois escorregando numa montanha de neve, a capa virando trenó.
+- HUD descendo a cada pulo: 5% (sal) → 4% (nuvens) → 3% (mar) → 2% (neve), cor ficando amarela e depois vermelha.
+SOM: T4 acelerada, cada universo com um som (vento de deserto, "fofo" das nuvens, "splash", neve rangendo).
+TELA: placas rápidas "SAL", "NUVENS", "MAR", "NEVE"; HUD.
+PRENDER: ritmo de videoclipe, cores mudando a cada segundo e meio.
+
+---
+
+CENA 13 — A CTA DO MEIO: "COMENTA CASA" (5:30)
+FALA: GUILHERME "Tá, agora é com você ... e que te mantém existindo" / DOM GUILHERME "Com quem esse plebeu tá falando?" / GUILHERME "Com gente que tem mais seguidor que você"
+⚠ QUEDA → fala longa, o visual tem que trabalhar muito:
+- Em "Tá, agora é com você": o Guilherme, no meio da neve, empurra o imperador pro lado com o pé e anda até a câmera. O imperador fica ao fundo tentando levantar e escorregando na neve, em loop (cômico, mantém movimento).
+- Em "quando eu apertar o zero do controle dele, as rachaduras fecham": mini animação no canto: um controle com zero azul, e a rachadura fechando como zíper.
+- Em "o controle não sabe mais qual é a minha casa": um mapa com milhares de pontos e um "?" piscando em cima de todos.
+- Em "o único universo onde alguém tá me assistindo é o meu": a câmera se afasta e mostra a cena dele dentro de uma tela de celular, segurada por uma mão (o espectador). Um ponto no mapa acende.
+- Em "comenta aí embaixo a palavra CASA": a palavra "CASA" aparece gigante em letras de neon amarelo e desce até a parte de baixo da tela, onde ficam os comentários, com uma seta animada apontando pra baixo.
+- Em "uma palavra só": "1 PALAVRA" num balãozinho.
+- Em "o seu comentário é o sinal que me leva de volta": balões de comentário com "CASA" começam a subir da parte de baixo da tela como bolhas, e cada um que sobe acende um raio de luz no mapa.
+- Em "e que te mantém existindo": a silhueta do espectador (do gancho) volta a ficar inteira, com os pixels se juntando.
+- DOM GUILHERME: 🎭 ele aparece no fundo, de coroa torta e cheio de neve, olhando pra câmera desconfiado, cutucando o ar.
+- GUILHERME: 🎭 ele sorri de canto e dá uma piscadinha pra câmera.
+SOM: T2 leve com um beat animado, bolhas "plop" dos comentários, "ding" no "CASA".
+TELA: "COMENTA: CASA" grande e fixo por 4 segundos; seta pra baixo.
+PRENDER: a CTA vira parte do plano, e o comentário tem função na história.
+
+---
+
+CENA 14 — A SETINHA E O ROUBO (6:05)
+FALA: NARRADOR "Dois por cento, nove minutos ... ao mesmo tempo" / DOM GUILHERME "Agora tudo é meu"
+VISUAL:
+- Em "dois por cento": HUD fica VERMELHO piscando, com alarme "bip bip".
+- Em "nove minutos": o relógio vermelho grande.
+- Em "a barrinha de sinal virou uma setinha": no HUD, as barras se transformam numa seta dourada que gira como bússola e TRAVA apontando pra um lado, com "clic".
+- Em "os comentários tavam funcionando": o raio de luz dos comentários entrando no controle.
+- Em "arrancou o controle da mão do Guilherme": movimento rápido, o imperador puxa e o Guilherme cai de bunda na neve.
+- Em "um em cada mão, levantou os dois no alto": contraluz, os dois controles erguidos como troféus, com raios dourados e azuis saindo deles.
+- Em "apertou o cinco nos dois": close nos dois dedões apertando o 5 ao mesmo tempo.
+  ✔ ANTIBUG: nesse exato momento, o Guilherme, ainda caído na neve, AGARRA a ponta da capa do imperador com a mão (mostrar em close). É por isso que ele pula junto (regra: quem encosta, pula junto).
+- DOM GUILHERME: 🎭 gargalhada teatral com a capa voando.
+SOM: alarme, "clic" da setinha, T1 grave, gargalhada com eco.
+TELA: HUD vermelho "2% — 09:00"; setinha travada.
+
+---
+
+CENA 15 — O DINOSSAURO (6:30)
+FALA: NARRADOR "Universo cinco ... e mugiu" / DOM GUILHERME "Guardas"
+VISUAL:
+- Em "universo cinco": EFEITO DE PULO (verde-floresta). Os dois caem numa faixa de ônibus da Marginal Pinheiros tomada por plantas gigantes, prédios com cipós e o céu amarelado.
+- Em "onde o asteroide errou a Terra": FLASH animado de 1 s: um asteroide passando de raspão pela Terra e indo embora.
+- Em "o mesmo titanossauro de vinte metros": o mesmo dinossauro da cena 2 (mesmas manchas na pele) virado pra eles. Câmera baixa, ele enorme.
+  ✔ ANTIBUG: atrás dele, a mesma rachadura baixa da cena 2, e a parte de trás do corpo dele ainda atravessa a rachadura, indo pro nosso mundo. É o mesmo bicho, metade em cada universo.
+- HUD: 1% vermelho piscando (o pulo do imperador gastou o penúltimo).
+- Em "abaixou o pescoço até a coroa do imperador": o pescoço descendo devagar, com a sombra cobrindo o imperador, até o focinho ficar a um palmo da coroa.
+- Em "e mugiu": o bafo do mugido sopra a capa e o cabelo do imperador pra trás, e a coroa gira na cabeça (cômico).
+- DOM GUILHERME: 🎭 o grito agudo, os olhos saltando, os dois controles tremendo na mão.
+SOM: pisada grave, mugido gigante, vento do bafo, grito agudo cômico.
+TELA: placa "UNIVERSO 5"; "MUUUU" em letras de quadrinho.
+
+---
+
+CENA 16 — O ZERO (6:50)
+FALA: NARRADOR "E o imperador fez o que todo imperador faz sem guarda ... apagando devagar"
+VISUAL:
+- Em "largou tudo e correu": 🎭 o imperador corre com a capa enroscando nas pernas, e os dois controles voam das mãos dele em câmera lenta.
+- Em "quicaram no asfalto": os dois controles quicando com faíscas.
+- Em "o Guilherme se jogou em cima dos dois": mergulho em câmera lenta, os chinelos voando.
+- Em "trinta segundos": HUD "00:30" vermelho gigante.
+- Em "pegou o controle do palácio, com o zero inteiro": close no zero azul brilhando.
+- Em "e apertou": o dedo aperta o zero. Uma onda de luz azul explode dele em círculo e atravessa a tela.
+- Em "as rachaduras fecharam como zíper, em quarenta céus ao mesmo tempo": tela em mosaico com 40 céus diferentes (cada um da cor do seu universo), e em todos a rachadura fecha como zíper ao mesmo tempo, com um som de zíper gigante.
+- Em "o segundo sol sumiu de cima da Paulista": a Paulista com o céu fechando e o segundo sol sumindo, e as pessoas comemorando.
+- Em "a carruagem sumiu do Viaduto do Chá": a carruagem desaparecendo num brilho dourado, com o cocheiro acenando.
+- Em "o titanossauro da nossa Marginal voltou pra Marginal dele": na nossa Marginal, o dinossauro sumindo num brilho, e um motorista de ônibus olhando o espaço vazio e coçando a cabeça.
+- Em "quem tinha pulado de controle, ficou onde tava": o imperador no universo 5, longe, ainda correndo do dinossauro.
+- Em "um por cento no controle da avó": HUD "1%" vermelho, com a setinha dourada apontando reto.
+- Em "o plástico esquentando na mão": a mão dele com o controle soltando vapor.
+- Em "apertou o último pulo": o último EFEITO DE PULO, desta vez dourado e mais longo, com o controle do imperador aparecendo no bolso da bermuda.
+- Em "sala da avó": cores quentes reais, a TV de tubo com a novela, xícara de café soltando vapor.
+- Em "cinco e dezesseis": relógio cuco da parede marcando 17:16.
+- Em "o controle da avó, zerado, apagando devagar": o visor indo de "0%" pra preto. O HUD do canto da tela desaparece em partículas.
+SOM: T1 épica no máximo → silêncio no último pulo → novela baixinha + cuco.
+TELA: "00:30"; "ZERO"; mosaico dos 40 céus; HUD "1%"; "17:16"; o HUD some.
+PRENDER: o clímax, que precisa ser o momento mais bonito do vídeo (os 40 céus fechando ao mesmo tempo).
+
+---
+
+CENA 17 — "TEM GENTE ASSISTINDO" (7:40)
+FALA: GUILHERME "Narrador, é o meu universo?" / NARRADOR "Tem gente assistindo, e eles comentaram" / GUILHERME "Vocês existem, eu tô em casa, valeu, de verdade"
+VISUAL:
+- 🎭 Guilherme no chão da sala, ofegante, cheio de sal no cabelo e neve derretendo na camiseta, olhando pra cima.
+- Em "Tem gente assistindo": a câmera se afasta e mostra de novo a cena dentro de uma tela de celular, agora com vários balões de comentário "CASA" flutuando em volta.
+- Em "e eles comentaram": os balões brilham e somem como fogos.
+- GUILHERME: ele olha pra câmera, com os olhos marejados e rindo, e faz um coração com as mãos.
+SOM: T3 suave, "ding" nos comentários.
+
+---
+
+CENA 18 — A REVELAÇÃO DA AVÓ (8:00)
+FALA: NARRADOR "No sofá, a dona Cidinha ..." / AVÓ "Eu quebrei o meu zero ..." / GUILHERME "Vó, você é a princesa do quadro?" / AVÓ "Era, Vossa Alteza ..."
+VISUAL:
+- Em "olhou pro controle do palácio aparecendo no bolso": close no controle com zero azul saindo do bolso.
+- Em "olhou pro cabelo dele cheio de sal": ela tira um grãozinho de sal do cabelo dele com dois dedos.
+- Em "passou o dedo na pinta do próprio queixo": close em câmera lenta do dedo na pinta. FLASH: a pinta da princesa no quadro, as duas se sobrepondo.
+- AVÓ "Eu quebrei o meu zero em mil novecentos e setenta e quatro": FLASHBACK com filtro de filme antigo, a princesa jovem de vestido branco correndo num corredor do palácio à noite, batendo o controle numa pedra, e o zero rachando com faísca.
+- Em "pra ninguém conseguir me levar de volta": FLASH da princesa olhando pra trás no corredor, com sombras de guardas se aproximando, e ela batendo o controle mais forte.
+- Em "o meu bisneto do outro lado": FLASH do imperador correndo do dinossauro.
+- GUILHERME: 🎭 queixo caído, apontando pra avó e depois pro nada, sem conseguir falar.
+- AVÓ "Era, Vossa Alteza": ela faz uma pequena reverência com a cabeça (igual ao flash do bebê na cena 3), pega o controle da TV comum e aumenta a novela.
+- Em "esconde isso na gaveta, embaixo das toalhas": ela aponta pra cômoda sem olhar, já vendo a novela.
+SOM: T3 caixinha de música → risada leve.
+TELA: "A PRINCESA ERA ELA" em texto grande.
+PRENDER: fecha os três mistérios ("Vossa Alteza", o lenço "M.A." e o zero quebrado).
+
+---
+
+CENA 19 — O IMPERADOR PRESO + CTA FINAL (8:40)
+FALA: NARRADOR "E num universo longe dali ..." / GUILHERME "E aí, você desconfiou da vó antes do final? ..." / NARRADOR "Isso vai dar problema"
+VISUAL:
+- Em "um imperador de coroa torta": universo 5, o imperador correndo pela Marginal tomada de plantas, com o titanossauro trotando atrás e mugindo, a coroa caindo e ele voltando pra pegar.
+- Em "preso no único mundo onde ninguém obedece ele": 🎭 ele grita "GUARDAS" e só um passarinho responde.
+- GUILHERME (CTA):
+  - Em "Comenta SIM ou NÃO": dois botões grandes aparecem na tela, "SIM" verde e "NÃO" vermelho, piscando.
+  - Em "qual seria, o mais doido vira vídeo": os números do controle flutuando, cada um com um mundo diferente dentro.
+  - Em "deixa o like pra eu comprar pilha": uma pilha gigante cai do céu em cima do botão de like e aperta.
+  - Em "se inscreve": ele aperta o botão de inscrever com o controle do imperador.
+  - Em "dois controles e nenhum juízo": ele segura um controle em cada mão e faz cara de travessura.
+- NARRADOR "Isso vai dar problema": o céu da janela atrás dele dá uma rachadurinha minúscula e fecha de novo. 🎭 O Guilherme olha pra trás assustado, e corta pra preto.
+SOM: mugido distante, T2 alegre na CTA, "pá" da pilha no like, "plic" da rachadurinha no final.
+TELA: "SIM ou NÃO?"; "QUAL UNIVERSO VOCÊ VISITARIA?"; botões.
+PRENDER: a última imagem (a rachadurinha) deixa um sorriso e gera comentário, sem virar "parte 2" obrigatória.
+
+==================================================
+CHECKLIST FINAL PRA IA
+==================================================
+[ ] Título "E SE VOCÊ VIAJASSE PELO MULTIVERSO?" nos primeiros 3 segundos.
+[ ] NADA parado: câmera sempre em movimento, troca de plano a cada 3–6 s.
+[ ] Personagens com expressão exagerada o tempo todo.
+[ ] Cada universo com sua paleta (lilás, sépia, noir rosa, verde estádio, cinza silencioso, dourado imperial, etc.).
+[ ] HUD fixo (bateria, relógio, sinal) da Cena 5 até a Cena 16, com as cores mudando (verde → amarelo → vermelho).
+[ ] A rachadura tem o MESMO formato (raio de três pontas) em todos os universos.
+[ ] O controle da avó com zero RACHADO, o do imperador com zero AZUL inteiro.
+[ ] A pinta no pescoço (Guilherme e imperador) e a pinta no queixo (avó e princesa do quadro).
+[ ] O lenço "M.A." aparece na Cena 4 e volta na Cena 11.
+[ ] O titanossauro é o mesmo (mesmas manchas) na Cena 2 e na Cena 15.
+[ ] Nenhum rosto real (o cientista é só silhueta) e nenhuma marca ou logo.
+
+========== FIM ==========
