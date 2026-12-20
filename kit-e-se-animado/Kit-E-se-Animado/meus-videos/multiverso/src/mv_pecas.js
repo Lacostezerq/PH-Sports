@@ -59,7 +59,7 @@ export function controle(o = {}) {
 }
 
 // ============================================================= LENÇO BORDADO (coroa + M.A.)
-export function lenco(abre = 1) { const t = toonTex(ctex(512, 512, (x, w, h) => { x.fillStyle = '#F6F2EA'; x.fillRect(0, 0, w, h); x.strokeStyle = '#D8C8A8'; x.lineWidth = 10; x.setLineDash([16, 10]); x.strokeRect(24, 24, w - 48, h - 48); x.setLineDash([]);
+export function lenco(abre = 1) { const t = (ctex(512, 512, (x, w, h) => { x.fillStyle = '#F6F2EA'; x.fillRect(0, 0, w, h); x.strokeStyle = '#D8C8A8'; x.lineWidth = 10; x.setLineDash([16, 10]); x.strokeRect(24, 24, w - 48, h - 48); x.setLineDash([]);
   x.fillStyle = '#E2B640'; x.strokeStyle = '#A8801A'; x.lineWidth = 5; const cx = w * .5, cy = h * .36; x.beginPath(); x.moveTo(cx - 70, cy + 30); x.lineTo(cx - 80, cy - 30); x.lineTo(cx - 40, cy); x.lineTo(cx, cy - 46); x.lineTo(cx + 40, cy); x.lineTo(cx + 80, cy - 30); x.lineTo(cx + 70, cy + 30); x.closePath(); x.fill(); x.stroke();
   for (const d of [-80, 0, 80]) { x.fillStyle = '#C8302A'; x.beginPath(); x.arc(cx + d, cy - (d ? 32 : 48), 9, 0, 7); x.fill(); }
   x.fillStyle = '#8A1A2A'; x.font = fonte(700, 110, 'Caveat'); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('M.A.', cx, h * .66); }));
@@ -88,7 +88,7 @@ export function desenhaRachadura(x, w, h, e = {}) { const ab = e.abre ?? 1, fe =
 export function rachadura(c, w = 40, h = 30, pos = [0, 25, -60], o = {}) {
   const g = new THREE.Group(); g.position.set(...pos); c.add(g);
   const pl = canvasVivo(w, h, 768, (x, W, H, ab, fe, t) => desenhaRachadura(x, W, H, { abre: ab, fecha: fe, t, ceus: o.ceus, cor: o.cor }), { transp: true }); pl.renderOrder = 5; g.add(pl);
-  const fundo = canvasVivo(w, h, 384, (x, W, H, ab, fe, t) => { x.globalAlpha = .55; desenhaRachadura(x, W, H, { abre: ab * 1.4, fecha: fe, t, ceus: ['#7A4ACA', '#3A2A8A', '#7A4ACA', '#3A2A8A'], cor: '#8A5AFF' }); }, { transp: true }); fundo.position.z = -.5; g.add(fundo);
+  const fundo = canvasVivo(w, h, 384, (x, W, H, ab, fe, t) => { x.globalAlpha = .85; desenhaRachadura(x, W, H, { abre: ab * 1.5, fecha: fe, t, ceus: ['#7A4ACA', '#3A2A8A', '#7A4ACA', '#3A2A8A'], cor: '#8A5AFF' }); }, { transp: true }); fundo.position.z = -.5; g.add(fundo);
   // faíscas: pingos de luz descendo das pontas
   const N = o.faiscas ?? 46; const fa = []; const pontas = [RAIO[3], RAIO[6], RAIO[9], GALHO1[3], GALHO2[3]];
   for (let i = 0; i < N; i++) { const s = sprite(i % 3 ? '#E8D4FF' : '#FFFFFF', w * .012 * (o.tamFaisca || 1), 0); s.renderOrder = 6; g.add(s); fa.push({ s, p: pontas[i % pontas.length], ph: (i * .37) % 1, dx: ((i * 53) % 17 - 8) / 8 }); }

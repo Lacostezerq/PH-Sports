@@ -13,10 +13,10 @@ const ROSTO_G = { pele: PELE_G, cabelo: 'topete', corCabelo: '#121010', nariz: t
 /** Pinta no lado esquerdo do pescoço (o imperador tem igual). */
 const pintaPescoco = (k) => { const p = sph(.017, '#3A2018', .052, .41, .035, { seg: 10 }); k.torsoG.add(p); k.pinta = p; };
 /** Camiseta amarelo-mostarda com um raio pequeno no peito. */
-const raio = (x, w, h) => { x.fillStyle = '#1B1420'; x.beginPath(); const cx = w * .62, cy = h * .28, s = 1.3; x.moveTo(cx + 10 * s, cy - 34 * s); x.lineTo(cx - 14 * s, cy + 4 * s); x.lineTo(cx + 2 * s, cy + 4 * s); x.lineTo(cx - 8 * s, cy + 34 * s); x.lineTo(cx + 18 * s, cy - 6 * s); x.lineTo(cx + 2 * s, cy - 6 * s); x.closePath(); x.fill();
+const raio = (x, w, h) => { x.fillStyle = '#1B1420'; x.beginPath(); const cx = w * .5, cy = h * .4, s = 2.2; x.moveTo(cx + 10 * s, cy - 34 * s); x.lineTo(cx - 14 * s, cy + 4 * s); x.lineTo(cx + 2 * s, cy + 4 * s); x.lineTo(cx - 8 * s, cy + 34 * s); x.lineTo(cx + 18 * s, cy - 6 * s); x.lineTo(cx + 2 * s, cy - 6 * s); x.closePath(); x.fill();
   x.fillStyle = '#B8861A'; x.fillRect(0, h * .9, w, h * .1); x.strokeStyle = '#B8861A'; x.lineWidth = 8; x.beginPath(); x.arc(w / 2, -20, 90, .3, Math.PI - .3); x.stroke(); };
 /** Guilherme em casa: camiseta mostarda, bermuda jeans, chinelo azul. */
-export const GUI = { ...ROSTO_G, camisa: '#F0B414', manga: 'curta', calca: '#4A6E9E', meia: PELE_G, tenis: '#2E7AD8', sola: '#1E5AA8', escala: .94, estampa: raio, extra: pintaPescoco };
+export const GUI = { ...ROSTO_G, camisa: '#FFD21A', manga: 'curta', calca: '#4A6E9E', meia: PELE_G, tenis: '#2E7AD8', sola: '#1E5AA8', escala: .94, estampa: raio, extra: pintaPescoco };
 /** Depois dos pulos: sal no cabelo (pontinhos brancos). */
 const sal = (k) => { for (let i = 0; i < 26; i++) { const a = i * 2.4, y = .22 + (i % 5) * .03; const s = sph(.011, '#FFFFFF', Math.cos(a) * .2, .3 + y * .4, Math.sin(a) * .2, { seg: 6 }); k.headG.add(s); } };
 export const GUI_SAL = { ...GUI, extra: junta(pintaPescoco, sal) };

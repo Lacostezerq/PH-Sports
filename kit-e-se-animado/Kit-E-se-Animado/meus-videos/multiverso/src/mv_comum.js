@@ -1,7 +1,7 @@
 // Base comum do vídeo "E se você viajasse pelo multiverso?": reaproveita as ferramentas e define a paleta de cada universo.
 export * from './fx_comum.js';
-export const AVO = { tint: '#FFE6C4', sat: 1.18, vig: .45, bloom: .4, bloomT: .8, exposure: 1.0 };          // sala da avó: tarde quente
-export const SP = { tint: '#FFE0B4', sat: 1.25, vig: .3, bloom: .5, bloomT: .76, exposure: 1.03 };           // São Paulo dourado
+export const AVO = { tint: '#FFF0DE', sat: 1.18, vig: .45, bloom: .4, bloomT: .8, exposure: 1.0 };          // sala da avó: tarde quente
+export const SP = { tint: '#FFEAD0', sat: 1.2, vig: .3, bloom: .5, bloomT: .76, exposure: 1.03 };           // São Paulo dourado
 export const U7 = { tint: '#E6CCFF', sat: 1.55, vig: .35, bloom: .5, bloomT: .74, exposure: 1.04 };          // lilás e verde-limão
 export const U3 = { sep: .8, old: .4, vig: .7, sat: .75, tint: '#FFE0B0', exposure: 1.02 };                  // sépia
 export const U41 = { tint: '#B4C4FF', sat: 1.35, vig: .85, bloom: .85, bloomT: .55, exposure: .95 };         // noir azul + neon rosa

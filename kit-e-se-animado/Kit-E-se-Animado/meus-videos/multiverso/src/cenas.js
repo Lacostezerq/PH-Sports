@@ -1,1 +1,1 @@
-import { TESTE } from "./mv_teste.js"; export const CENAS = TESTE;
+import { BLOCO_A } from "./mv_a.js"; export const CENAS = [...BLOCO_A];

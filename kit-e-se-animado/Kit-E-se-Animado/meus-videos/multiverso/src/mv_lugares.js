@@ -72,21 +72,21 @@ export function salaAvo(c, o = {}) {
   // lá fora: cidade 18 m abaixo, prédios até o horizonte, rachadura no céu
   const fora = new THREE.Group(); c.add(fora); fora.add(plano(400, 400, toon('#7A8A70'), -200, -18, 0, -PI / 2));
   skyline(fora, [-160, -14, -110, 110], 70, { y0: -18, hmin: 6, hmax: 42, seed: 21 }); const ant = antena(52); ant.position.set(-95, -18, -30); fora.add(ant);
-  const rach = X.rachadura(c, 70, 52, [-150, 34, 8], {}); rach.rotation.y = PI / 2; const sol = sprite('#FFE0A0', 30, .9); sol.position.set(-200, 22, 60); c.add(sol);
+  const rach = X.rachadura(c, 130, 100, [-140, 62, 6], { tamFaisca: 1.2 }); rach.rotation.y = PI / 2; const sol = sprite('#FFE0A0', 30, .9); sol.position.set(-200, 22, 60); c.add(sol);
   const sol2 = sprite('#FFB070', 18, 0); sol2.position.set(-148, 40, -2); c.add(sol2);
   // luz: sol da tarde entrando pela janela + luz quente de dentro
-  const L = luzToon(c, { r: 6, pos: [-8, 5, 2], ki: 1.6, hemi: .9, sky: '#FFE4C8', ground: '#7A5A44', key: '#FFC890', far: 30, target: [0, 0, 0] }); c.add(new THREE.AmbientLight('#FFD8B0', .3));
+  const L = luzToon(c, { r: 6, pos: [-8, 5, 2], ki: 1.6, hemi: .9, sky: '#FFF0E0', ground: '#7A5A44', key: '#FFD8A8', far: 30, target: [0, 0, 0] }); c.add(new THREE.AmbientLight('#FFF0E0', .3));
   const violeta = new THREE.PointLight('#B88AFF', 0, 6, 1.6); violeta.position.set(-2.3, 1.6, 0); c.add(violeta);
   // móveis
   const sofa = M.sofa(2.0, '#9A5A4A'); at(sofa, 0, 0, -D / 2 + .45); g.add(sofa);
-  const rack = M.rackTV(1.3, '#5A3A22'); at(rack, 0, 0, D / 2 - .35, PI); g.add(rack); const tv = X.tvTubo(o.tela); at(tv, 0, .5, D / 2 - .4, PI); g.add(tv);
+  const rack = rb(1.2, .5, .5, '#5A3A22', 0, .25, D / 2 - .35, { out: .01, r: .02 }); g.add(rack); g.add(rb(1.26, .04, .54, '#3A2216', 0, .5, D / 2 - .35, { r: .01 })); const tv = X.tvTubo(o.tela); at(tv, 0, .5, D / 2 - .4, PI); g.add(tv);
   const tap = M.tapete(2.2, 1.5, '#A8483A', '#E8C060'); at(tap, 0, .005, .1); g.add(tap); const mesa = M.mesaCentro(.9, .5, '#6A4428'); at(mesa, 0, 0, -.7); g.add(mesa);
   const xic = X.xicara(); at(xic, .25, .42, -.7); g.add(xic); const cmd = X.comoda(); at(cmd, W / 2 - .28, 0, .6, -PI / 2); g.add(cmd);
   const cuco = X.cuco(); at(cuco, 1.45, 1.9, -D / 2 + .02); g.add(cuco); cuco.hora(17, 16);
   for (const [x, y, w, h, s] of [[-1.3, 1.75, .32, .42, 0], [-.85, 1.95, .26, .34, 1], [-.4, 1.7, .3, .38, 2], [.5, 1.9, .28, .36, 1]]) { const r = retrato(w, h, s); at(r, x, y, -D / 2 + .02); g.add(r); }
   for (const [y, s] of [[1.35, 0], [1.8, 2]]) { const r = retrato(.26, .34, s); at(r, W / 2 - .02, y, -1.4, -PI / 2); g.add(r); }
   const pol = M.poltrona('#B8846A'); at(pol, -1.7, 0, -1.4, .6); g.add(pol); const pl = M.planta(1.1, 2); at(pl, 1.95, 0, -1.85); g.add(pl);
-  const lampG = new THREE.PointLight('#FFD49A', 2.4, 7, 1.5); lampG.position.set(0, 2.5, 0); c.add(lampG); g.add(cyl(.2, .26, .14, '#F4E8D0', 0, 2.62, 0, { seg: 16 }));
+  const lampG = new THREE.PointLight('#FFE8C8', 2.4, 7, 1.5); lampG.position.set(0, 2.5, 0); c.add(lampG); g.add(cyl(.2, .26, .14, '#F4E8D0', 0, 2.62, 0, { seg: 16 }));
   const S = { g, tv, xic, cmd, cuco, rach, sofa, cort, violeta, sol2, W, D, H, janela: [-W / 2, 1.55, 0], luz: L };
   S.upd = (t, e = {}) => { tv.upd(t, e.tv ?? 1); xic.upd?.(t); const ab = e.abre ?? 1; rach.upd(t, { abre: ab, fecha: e.fecha ?? 0 }); violeta.intensity = (e.violeta ?? .9) * ab * (1 - (e.fecha ?? 0)) * (1 + .15 * Math.sin(t * 5));
     sol2.material.opacity = e.sol2 ?? 0; cort.forEach((m, i) => { m.rotation.z = Math.sin(t * .9 + i) * .02; }); };
