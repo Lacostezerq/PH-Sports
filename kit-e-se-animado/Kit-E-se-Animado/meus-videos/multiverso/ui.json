@@ -1,30 +1,31 @@
 {
- "duracao": 723.2,
+ "duracao": 489.9,
  "palavrasPorLegenda": 4,
  "corVoz": {
   "n": "#FFFFFF",
   "gu": "#FFB84A",
-  "da": "#FF7A6A",
-  "ra": "#9FC8FF",
-  "ge": "#B8E6A0"
+  "av": "#B8E6A0",
+  "dg": "#F2C040",
+  "ve": "#FF8AD0",
+  "nf": "#9AFF8A"
  },
  "destaques": [
-  "deadpool",
-  "fênix",
-  "dante",
+  "multiverso",
   "guilherme",
-  "raquel",
-  "regenera",
-  "nitrogênio",
-  "criopreservação",
-  "congela",
-  "galpão",
-  "helicóptero",
-  "imml",
-  "iml",
-  "energia",
-  "inscrever",
-  "sininho"
+  "cidinha",
+  "controle",
+  "zero",
+  "universo",
+  "rachadura",
+  "palácio",
+  "imperador",
+  "titanossauro",
+  "princesa",
+  "casa",
+  "sinal",
+  "bateria",
+  "like",
+  "inscreve"
  ],
  "elementos": []
 }
