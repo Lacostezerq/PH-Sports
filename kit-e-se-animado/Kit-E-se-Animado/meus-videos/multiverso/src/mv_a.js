@@ -151,3 +151,4 @@ export const BLOCO_A = seq([
 
 /** Ponto relativo ao pé do personagem (para close no chinelo). */
 function PR3(k, x, y, z) { k.root.updateWorldMatrix(true, false); const v = k.root.localToWorld(new THREE.Vector3(x, y, z)); return [v.x, v.y, v.z]; }
+export { paulista, marginal, viaduto };

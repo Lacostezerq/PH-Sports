@@ -12,7 +12,7 @@ export const SAL = { tint: '#F4F8FF', sat: 1.25, vig: .3, bloom: .35, bloomT: .8
 export const NUV = { tint: '#FFD8D0', sat: 1.35, vig: .3, bloom: .6, bloomT: .72, exposure: 1.06 };          // nuvens
 export const MAR = { tint: '#DCFFF8', sat: 1.4, vig: .3, bloom: .4, bloomT: .8, exposure: 1.04 };            // mar turquesa
 export const NEVE = { tint: '#E2F0FF', sat: 1.15, vig: .35, bloom: .3, bloomT: .9, exposure: .94 };         // neve
-export const U5 = { tint: '#FFF0B0', sat: 1.35, vig: .4, bloom: .45, bloomT: .78, exposure: 1.02 };          // Marginal tomada pelo verde
+export const U5 = { sat: 1.05, vig: .4, bloom: .3, bloomT: .88, exposure: .93 };          // Marginal tomada pelo verde (o céu amarelo vem da luz)
 export const FLASH74 = { old: .6, sep: .5, vig: .9, sat: .7, tint: '#C8D8FF', exposure: .9 };               // flashback 1974
 /** Cor do pulo (anel de luz) de cada destino. */
 export const COR_PULO = { 7: '#C89AFF', 3: '#D8A868', 41: '#FF4AB8', 10: '#5AE05A', 70: '#B8C4D0', 1822: '#F2C040', sal: '#F4F8FF', nuv: '#FF9AB8', mar: '#2AD8C8', neve: '#BFE4FF', 5: '#3AB04A', casa: '#FFC860' };
