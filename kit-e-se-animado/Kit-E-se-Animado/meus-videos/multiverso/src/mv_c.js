@@ -23,19 +23,21 @@ function u70(a, b, fn, o = {}) { return cena(a, b, { fov: o.fov || 42, bg: '#000
   return (t, k, cm, u) => { ct.upd(t, hudEm(t)); const r = U(t, k, cm, u) || {}; up(); S.upd(t, Q.e); return { ...U70, ...r }; }; }); }
 
 // ------------------------------------------------------------------ PALÁCIO: Dom Guilherme no trono, guardas nas portas, Guilherme no tapete
+/** Altura do assento do trono (topo da almofada vermelha + folga do corpo). */
+const TRONO_H = 1.62;
 function pal(a, b, fn, o = {}) { return cena(a, b, { fov: o.fov || 42, bg: '#000' }, (c) => { const S = L.palacio(c, o); const fill = new THREE.DirectionalLight('#FFFFFF', o.noite ? .3 : 1.5); fill.position.set(2, 4, 12); c.add(fill);
   const gu = ator(c, E.GUI, 0, 4, PI); const { ct, up } = comCtrl(c, gu); const dom = ator(c, E.DOM, 0, -16, 0); const dc = comCtrl(c, dom, [-1.25, 0, 0], [0, -.06, .035], 'azul');
   const gd = [0, 1, 2, 3].map((i) => { const k = ator(c, E.GUARDA(i), (i % 2 ? 1 : -1) * 2.4, 14.6 - (i >> 1) * 9, PI); return k; });
   const dust = poeiraPouso(c, [0, 0, 4], '#A88A68', 16); const Q = { S, gu, ct, dom, dct: dc.ct, gd, c, e: {}, dust, domSentado: true }; const U = fn(Q);
   return (t, k, cm, u) => { gd.forEach((g, i) => { if (!Q.guardaCorre) { g.pose(soma({ shR: [20, 8], elR: 70, shL: [0, 10], elL: 10 }, vivo(t, i + 2, .3))); rosto(g, null, t, 'neutro'); } });
-    if (Q.domSentado) { sentar(dom, 0, -15.9, 0, 1.42); } dom.capa?.vento(t, .6);
+    if (Q.domSentado) { sentar(dom, 0, -15.8, 0, TRONO_H); } dom.capa?.vento(t, .6);
     ct.upd(t, hudEm(t)); dc.ct.upd(t, { on: 1, bat: 99, min: 59, sinal: 5 }); const r = U(t, k, cm, u) || {}; up(); dc.up(); S.upd(t); return { ...PAL, ...r }; }; }); }
 const domTrono = (Q, t, extra = {}, emo = 'desconfiado') => { Q.dom.pose(sentado(soma({ shL: [30, 20], elL: 40, shR: [50, 10], elR: 80, lean: -6 }, vivoS(t, 7, .5), extra))); rosto(Q.dom, null, t, emo, { look: [0, 0] }); };
 
 // ------------------------------------------------------------------ montagem dos pulos: dois agarrados (o imperador na camiseta do Guilherme)
 function dupla(c) { const gu = ator(c, E.GUI, 0, 0, 0); const dom = ator(c, E.DOM, 0, 0, 0); const { ct, up } = comCtrl(c, gu); return { gu, dom, ct, up }; }
 /** Prende o imperador atrás do Guilherme, mão na camiseta (dx, dz relativos ao Guilherme, no referencial dele). */
-function agarra(D, t, dx = -.15, dz = -.32, ry = 0) { D.gu.root.updateWorldMatrix(true, false); const p = D.gu.root.localToWorld(new THREE.Vector3(dx, 0, dz)); D.dom.root.position.set(p.x, D.gu.root.position.y, p.z); D.dom.root.rotation.y = D.gu.root.rotation.y + ry; }
+function agarra(D, t, dx = -.1, dz = -.85, ry = 0) { D.gu.root.updateWorldMatrix(true, false); const p = D.gu.root.localToWorld(new THREE.Vector3(dx, 0, dz)); D.dom.root.position.set(p.x, D.gu.root.position.y, p.z); D.dom.root.rotation.y = D.gu.root.rotation.y + ry; }
 
 export const BLOCO_C = seq([
   // ===== "oito por cento, universo setenta": dedo no 7 e no 0 — anel cinza, som abafado
@@ -100,8 +102,9 @@ export const BLOCO_C = seq([
     rosto(gu, null, t, 'preocupado'); rosto(dom, null, t, 'preocupado'); const f = P(gu, 0, 0, 0); move(cm, [0, f[1] - .1, 2.6], [0, f[1] - .1, 2.3], [0, f[1] - .2, 0], [0, f[1] - .2, 0], k); return { tint: '#FFF0E0' }; }; }, {}, { bg: '#1A0810' })],
 
   // DOM GUILHERME: "Eu rachei o céu de quarenta universos e você veio direitinho" — levanta do trono, a capa abrindo em câmera lenta
-  [F(22, 0), (a, b) => pal(a, b, (Q) => (t, k, cm, u) => { const lev = ss(u, .2, 1.6); Q.domSentado = lev < .5; if (!Q.domSentado) { Q.dom.place(0, -15.4, .6, 0); Q.dom.sombra.visible = true; fala(Q.dom, 'dg', t, 'desconfiado', soma(G.bracosAbertos, { shR: [70, 20] }), 1); Q.dom.capa?.vento(t, 1.6, .6); }
-    else { Q.dom.pose(sentado(soma({ lean: 20 * lev * 2 }, vivoS(t, 7, .5)))); rosto(Q.dom, 'dg', t, 'desconfiado'); } Q.gu.root.position.set(0, 0, -9); Q.gu.pose(G.assustado); rosto(Q.gu, null, t, 'medo');
+  [F(22, 0), (a, b) => pal(a, b, (Q) => (t, k, cm, u) => { // levanta do trono de verdade: inclina, estica as pernas e desce do assento até o estrado, na frente do trono
+    Q.domSentado = false; const ap = ss(u, .1, .5), e1 = ss(u, .3, .5), e = ss(u, .8, .6), ys = TRONO_H - .28 * Q.dom.root.scale.x; Q.dom.place(0, lerp(lerp(-15.8, -15.25, e1), -14.8, e), lerp(ys, .6, e) + .06 * Math.sin(e * PI), 0); Q.dom.sombra.visible = e > .9; // escorrega até a beirada, depois desce pro estrado
+    const br = ss(u, 1.2, .6); fala(Q.dom, 'dg', t, 'desconfiado', soma({ hipL: [88 * (1 - e), 6], hipR: [88 * (1 - e), 6], knL: 88 * (1 - e), knR: 88 * (1 - e), lean: 4 + 30 * ap * (1 - e) }, br > 0 ? { shL: [lerp(20, 90, br), lerp(10, 60, br)], shR: [lerp(20, 70, br), lerp(10, 20, br)], elL: 10, elR: 10 } : {}), e > .9 ? 1 : 0); Q.dom.capa?.vento(t, .6); // capa calma: com vento forte ela entraria no trono Q.gu.root.position.set(0, 0, -9); Q.gu.pose(G.assustado); rosto(Q.gu, null, t, 'medo');
     const f = P(Q.dom, 0, 0, 0); move(cm, [1.4, 1.2, -11.5], [1.0, 1.0, -12.3], [0, 1.8, -15.5], [0, 2.0, -15.5], k); return {}; })],
   // "eu sabia que quem tivesse o outro controle ia vir atrás das rachaduras": o mapa dourado com 40 pontos atrás dele, ele aponta o controle
   [F(22, 'eu sabia'), (a, b) => pal(a, b, (Q) => { const mp = X.canvasVivo(6, 3.4, 768, (x, w, h, tt, uu) => { TL.telaMapa(x, w, h, tt, uu, 'quarenta'); x.globalCompositeOperation = 'multiply'; x.fillStyle = '#FFD890'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'source-over'; }, { transp: true });
@@ -134,31 +137,31 @@ export const BLOCO_C = seq([
   // "e uma plaquinha dourada, princesa Maria Aparecida": close na plaquinha gravada
   [F(25, 'e uma plaquinha'), (a, b) => pal(a, b, (Q) => (t, k, cm) => { Q.domSentado = false; Q.dom.place(0, -10.6, 0, 0); move(cm, [-.4, 2.95, -16.6], [.4, 2.95, -16.8], [-.2, 2.95, -17.9], [.2, 2.95, -17.9], k); return { bloom: .35 }; })],
   // "fugiu do palácio em mil novecentos e setenta e quatro, levando o segundo controle": o Guilherme diante do quadro, pequeno
-  [F(25, 'fugiu do palacio'), (a, b) => pal(a, b, (Q) => (t, k, cm) => { Q.domSentado = false; Q.dom.place(2.4, -12.5, 0, -PI / 2 - .5); Q.dom.pose(soma(G.bracoCruzado, vivo(t, 7, .4))); rosto(Q.dom, null, t, 'desconfiado', { look: [.4, 0] }); Q.gu.root.position.set(-.4, .6, -15.4); Q.gu.root.rotation.y = PI; Q.gu.pose(soma({ headX: -28 }, vivo(t, 1, .4))); rosto(Q.gu, null, t, 'desconfiado', { look: [0, .8] });
+  [F(25, 'fugiu do palacio'), (a, b) => pal(a, b, (Q) => (t, k, cm) => { Q.domSentado = false; Q.dom.place(2.4, -12.5, 0, -PI / 2 - .5); Q.dom.pose(soma(G.bracoCruzado, vivo(t, 7, .4))); rosto(Q.dom, null, t, 'desconfiado', { look: [.4, 0] }); Q.gu.root.position.set(-.3, .6, -15.05); Q.gu.root.rotation.y = PI; Q.gu.pose(soma({ headX: -28 }, vivo(t, 1, .4))); rosto(Q.gu, null, t, 'desconfiado', { look: [0, .8] });
     move(cm, [1.2, 1.4, -10.5], [.8, 1.8, -11.5], [0, 3.2, -17], [0, 3.6, -17], k); return {}; })],
   // GUILHERME: "M A, igual o lenço" — ele ergue o lenço ao lado da plaquinha, franze a testa
-  [F(26, 0), (a, b) => pal(a, b, (Q) => { const le = X.lenco(); const ul = naMaoDe(Q.c, Q.gu, le, 'L', [0, .12, .06], [0, 0, PI]); return (t, k, cm) => { Q.domSentado = false; Q.dom.place(2.4, -12.5, 0, -PI / 2 - .5); Q.dom.pose(vivo(t, 7)); Q.gu.root.position.set(-.4, .6, -15.4); Q.gu.root.rotation.y = .3;
+  [F(26, 0), (a, b) => pal(a, b, (Q) => { const le = X.lenco(); const ul = naMaoDe(Q.c, Q.gu, le, 'L', [0, .12, .06], [0, 0, PI]); return (t, k, cm) => { Q.domSentado = false; Q.dom.place(2.4, -12.5, 0, -PI / 2 - .5); Q.dom.pose(vivo(t, 7)); Q.gu.root.position.set(-.3, .6, -15.05); Q.gu.root.rotation.y = .3;
     fala(Q.gu, 'gu', t, 'desconfiado', soma({ shL: [110, 20], elL: 40 }), .8); ul(); le.dobra?.(1, t); const f = P(Q.gu, 0, 0, 0); move(cm, [f[0] + .2, f[1] + .05, f[2] + 1.4], [f[0] + .1, f[1] + .05, f[2] + 1.1], [f[0] - .2, f[1] + .05, f[2]], [f[0] - .2, f[1] + .05, f[2]], k); return {}; }; })],
 
   // ===== "O imperador gritou guardas": ele aponta, os guardas correm com as espadas erguidas
   [F(27, 0), (a, b) => pal(a, b, (Q) => (t, k, cm, u) => { Q.domSentado = false; Q.dom.place(1.6, -12.5, 0, -PI / 2 - .3); fala(Q.dom, 'dg', t, 'bravo', soma(G.apontar, { shR: [100, 10], headX: -8 }), 1.4); Q.dom.capa?.vento(t, 1.2); Q.guardaCorre = true;
     Q.gd.forEach((g, i) => { const z0 = 14.6 - (i >> 1) * 9; g.root.position.set(g.root.position.x * .98, 0, z0 - (u + .4) * 4.2); g.root.rotation.y = PI; g.pose(soma(correr(t, 2.6), { shR: [160, 10], elR: 20 })); rosto(g, null, t, 'bravo'); });
-    Q.gu.root.position.set(-.4, .6, -15.4); Q.gu.root.rotation.y = .2; Q.gu.pose(G.assustado); rosto(Q.gu, null, t, 'medo'); move(cm, [-3.6, 2.2, -11], [-3.2, 2.0, -9.6], [0, 1.2, -2], [0, 1.2, 0], k); return {}; })],
+    Q.gu.root.position.set(-.3, .6, -15.05); Q.gu.root.rotation.y = .2; Q.gu.pose(G.assustado); rosto(Q.gu, null, t, 'medo'); move(cm, [-3.6, 2.2, -11], [-3.2, 2.0, -9.6], [0, 1.2, -2], [0, 1.2, 0], k); return {}; })],
   // "o Guilherme apertou o nove": dedo no 9 — anel branco do sal
   [F(27, 'o guilherme apertou'), (a, b) => closeCtrl(a, b, { n: 9, tp: .7, cor: COR_PULO.sal, estado: (t) => hudEm(t), rim: '#F2C040', fundo: '#2A0810', cam: (cm, k) => move(cm, [.06, .0, .3], [.05, -.01, .22], [.03, -.02, 0], [.028, -.03, 0], k) })],
   // "e no último meio segundo": câmera lenta — ele começa a sumir num anel de luz, o imperador se joga
   [F(27, 'e no ultimo'), (a, b) => pal(a, b, (Q) => { const an = new THREE.Mesh(new THREE.TorusGeometry(.7, .05, 8, 40), new THREE.MeshBasicMaterial({ color: '#F4F8FF', transparent: true, toneMapped: false })); Q.c.add(an); return (t, k, cm, u) => { Q.domSentado = false;
-    const z = lerp(-12.8, -14.6, smooth(k)); Q.dom.place(lerp(.8, .1, k), z, .3 * Math.sin(k * PI), PI - .1); Q.dom.pose(soma(correr(t * .25, 2.6), { shR: [120, 10], elR: 10, lean: 30 })); rosto(Q.dom, 'dg', t, 'bravo'); Q.dom.capa?.vento(t * .3, 2, .8);
-    Q.gu.root.position.set(-.1, .6, -15.6); Q.gu.root.rotation.y = .1; Q.gu.pose(soma(G.assustado, { headY: 30 })); rosto(Q.gu, null, t, 'medo'); an.position.set(-.1, 1.3, -15.6); an.rotation.y = .3; an.scale.setScalar(.6 + k * .9); an.material.opacity = .4 + .5 * k;
+    const z = lerp(-12.8, -14.2, smooth(k)); Q.dom.place(lerp(.8, .1, k), z, .6 * smooth(k) + .35 * Math.sin(k * PI), PI - .1); // pula pro estrado (topo a .55) Q.dom.pose(soma(correr(t * .25, 2.6), { shR: [120, 10], elR: 10, lean: 30 })); rosto(Q.dom, 'dg', t, 'bravo'); Q.dom.capa?.vento(t * .3, 2, .8);
+    Q.gu.root.position.set(-.1, .6, -15.1); Q.gu.root.rotation.y = .1; Q.gu.pose(soma(G.assustado, { headY: 30 })); rosto(Q.gu, null, t, 'medo'); an.position.set(-.1, 1.3, -15.1); an.rotation.y = .3; an.scale.setScalar(.6 + k * .9); an.material.opacity = .4 + .5 * k;
     move(cm, [3.0, 1.2, -13.0], [2.8, 1.1, -13.6], [0, 1.3, -15.2], [0, 1.3, -15.2], k); return { exposure: 1.0 + k * .15, bloom: .5 + k * .3 }; }; })],
   // "o imperador agarrou a camiseta dele": a mão com anéis agarrando a camiseta amarela no último quadro
-  [F(27, 'o imperador agarrou'), (a, b) => pal(a, b, (Q) => (t, k, cm, u) => { Q.domSentado = false; Q.gu.root.position.set(-.1, .6, -15.6); Q.gu.root.rotation.y = .1; Q.gu.pose(soma(G.assustado, { headY: 40 })); rosto(Q.gu, null, t, 'medo', { mouth: { open: 1, round: 1 } });
-    const pega = ss(u, .3, 1.2); Q.dom.place(.15, lerp(-14.8, -15.05, pega), .6, PI - .1); Q.dom.pose(soma({ shR: [lerp(110, 95, pega), 10], elR: lerp(10, 40, pega), lean: lerp(30, 20, pega) }, {})); rosto(Q.dom, 'dg', t, 'bravo'); Q.dom.capa?.vento(t * .2, 1.5, .6);
+  [F(27, 'o imperador agarrou'), (a, b) => pal(a, b, (Q) => (t, k, cm, u) => { Q.domSentado = false; Q.gu.root.position.set(-.1, .6, -15.1); Q.gu.root.rotation.y = .1; Q.gu.pose(soma(G.assustado, { headY: 40 })); rosto(Q.gu, null, t, 'medo', { mouth: { open: 1, round: 1 } });
+    const pega = ss(u, .3, 1.2); Q.dom.place(.15, lerp(-14.2, -14.3, pega), .6, PI - .1); Q.dom.pose(soma({ shR: [lerp(110, 95, pega), 10], elR: lerp(10, 40, pega), lean: lerp(30, 20, pega) }, {})); rosto(Q.dom, 'dg', t, 'bravo'); Q.dom.capa?.vento(t * .2, 1.5, .6);
     const m = PM(Q.dom, 'R'); move(cm, [m[0] + .7, m[1] + .15, m[2] + .6], [m[0] + .5, m[1] + .1, m[2] + .45], m, m, k); return { exposure: 1.1, bloom: .7 }; })],
   // "quem encosta, pula junto": os dois sugados juntos por um túnel de anéis
   [F(27, 'quem encosta'), (a, b) => palcoC(a, b, (c) => { const D = dupla(c); const an = []; for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.TorusGeometry(2.2, .06, 8, 48), new THREE.MeshBasicMaterial({ color: ['#F4F8FF', '#FF9AB8', '#2AD8C8', '#BFE4FF'][i % 4], transparent: true, toneMapped: false })); c.add(m); an.push(m); }
     return (t, k, cm, u) => { D.gu.root.position.set(0, .6, 0); D.gu.root.rotation.set(0, t * 1.2, Math.sin(t * 2) * .3); D.gu.pose(soma(G.assustado, { shL: [140, 40], shR: [140, 40] })); rosto(D.gu, null, t, 'medo', { mouth: { open: 1, round: 1 } }); agarra(D, t); D.dom.root.position.y = .6; D.dom.root.rotation.z = D.gu.root.rotation.z;
-      D.dom.pose({ shR: [95, 10], elR: 40, shL: [100, 20], elL: 30, lean: 20 }); rosto(D.dom, null, t, 'bravo'); D.dom.capa?.vento(t, 2, .9); D.ct.upd(t, hudEm(t)); D.up();
+      D.dom.pose({ shR: [95, 10], elR: 20, shL: [100, 20], elL: 15, lean: 8 }); rosto(D.dom, null, t, 'bravo'); D.dom.capa?.vento(t, 2, .9); D.ct.upd(t, hudEm(t)); D.up();
       an.forEach((m, i) => { const z = ((i * 1.5 - t * 9) % 24 + 24) % 24 - 20; m.position.set(0, 1.2, z); m.material.opacity = clamp((z + 20) / 8) * .8; m.rotation.z = t + i; });
       move(cm, [0, 1.3, 4.2], [0, 1.2, 3.6], [0, 1.2, 0], [0, 1.2, 0], k, { treme: .02, t }); return { bloom: .8, bloomT: .6 }; }; }, {}, { bg: '#0A0618' })],
 
@@ -168,12 +171,12 @@ export const BLOCO_C = seq([
     ds(u - .4); D.ct.upd(t, hudEm(t)); D.up(); move(cm, [4.5, 1.5, 6], [4.0, 1.3, 5], [.4, .6, 0], [.4, .6, 0], k, { treme: u > .4 && u < .8 ? .02 : 0, t }); return { ...SAL }; }; })],
   // "o imperador cuspindo areia": de quatro, cuspindo sal, a coroa torta
   [F(27, 'o imperador cuspindo'), (a, b) => cena(a, b, { fov: 40, bg: '#000' }, (c) => { L.sal(c); const D = dupla(c); const cu = []; for (let i = 0; i < 18; i++) { const s = sprite('#FFFFFF', .05, 0); c.add(s); cu.push(s); } return (t, k, cm) => { D.gu.root.position.set(-1.0, 0, .6); D.gu.root.rotation.y = .8; D.gu.pose(soma(G.sentadoChao, vivo(t, 1, .4))); rosto(D.gu, null, t, 'desconfiado', { look: [.8, 0] });
-    D.dom.place(.4, 0, 0, -.5); D.dom.pose(soma({ bob: -.45, lean: 60, hipL: [80, 6], hipR: [80, 6], knL: 95, knR: 95, shL: [85, 10], shR: [85, 10], elL: 10, elR: 10, headX: -20 }, { headX: Math.sin(t * 12) * 8 })); rosto(D.dom, null, t, 'bravo', { mouth: { open: .8, round: .9 } }); D.dom.coroa.rotation.z = -.4;
+    D.dom.place(.4, 0, 0, -.5); D.dom.pose(soma({ bob: -.18, lean: 60, hipL: [80, 6], hipR: [80, 6], knL: 95, knR: 95, shL: [85, 10], shR: [85, 10], elL: 10, elR: 10, headX: -20 }, { headX: Math.sin(t * 12) * 8 })); rosto(D.dom, null, t, 'bravo', { mouth: { open: .8, round: .9 } }); D.dom.coroa.rotation.z = -.4;
     const bp = P(D.dom, 0, -.05, .12); cu.forEach((s, i) => { const f = (t * 2.4 + i / 18) % 1; s.position.set(bp[0] + Math.sin(i * 3) * .3 * f, bp[1] - f * .5 + .1 * Math.sin(f * PI), bp[2] + .4 * f); s.material.opacity = (1 - f) * .9; });
     D.ct.upd(t, hudEm(t)); D.up(); const f = P(D.dom, 0, 0, 0); move(cm, [f[0] + .9, f[1] + .1, f[2] + 1.2], [f[0] + .7, f[1] + .05, f[2] + .95], f, f, k); return { ...SAL }; }; })],
   // ===== NUVENS: os dois caindo entre nuvens fofas, o imperador abraçado na perna dele
   [F(27, 'cinco') - .05, (a, b) => cena(a, b, { fov: 46, bg: '#000' }, (c) => { const S = L.nuvens(c); const D = dupla(c); return (t, k, cm) => { D.gu.root.position.set(0, 1.6, 0); D.gu.root.rotation.set(.3 * Math.sin(t * 1.4), t * .8, .2); D.gu.pose(soma({ shL: [160, 50], shR: [160, 50], elL: 20, elR: 20, knL: 20, knR: 50, hipR: [40, 10] }, treme(t, .5))); rosto(D.gu, null, t, 'medo', { mouth: { open: 1, round: .8 } });
-    D.gu.root.updateWorldMatrix(true, false); const p = D.gu.root.localToWorld(new THREE.Vector3(.05, -.75, .05)); D.dom.root.position.copy(p); D.dom.root.rotation.set(.2, D.gu.root.rotation.y + .3, -.2); D.dom.pose({ shL: [110, -10], shR: [110, -10], elL: 70, elR: 70, knL: 60, knR: 20, headX: -20 }); rosto(D.dom, null, t, 'medo'); D.dom.capa?.vento(t * 2, 2.4, 1.2);
+    D.gu.root.updateWorldMatrix(true, false); const p = D.gu.root.localToWorld(new THREE.Vector3(.15, -1.15, .3)); D.dom.root.position.copy(p); D.dom.root.rotation.set(.2, D.gu.root.rotation.y + .3, -.2); D.dom.pose({ shL: [110, -10], shR: [110, -10], elL: 70, elR: 70, knL: 60, knR: 20, headX: -20 }); rosto(D.dom, null, t, 'medo'); D.dom.capa?.vento(t * 2, 2.4, 1.2);
     S.upd(t, { vel: 9 }); D.ct.upd(t, hudEm(t)); D.up(); move(cm, [3.2, 2.4, 3.4], [2.6, 1.6, 2.8], [0, 1.2, 0], [0, 1.1, 0], k); return { ...NUV }; }; })],
   // ===== MAR: os dois emergindo, ele segurando a coroa pra não afundar
   [F(27, 'quatro'), (a, b) => cena(a, b, { fov: 44, bg: '#000' }, (c) => { const S = L.mar(c); const D = dupla(c); const sp = []; for (let i = 0; i < 26; i++) { const s = sprite('#FFFFFF', .12, 0); c.add(s); sp.push(s); } return (t, k, cm, u) => { const sob = ss(u, 0, .6); const y0 = S.onda(0, 0, t) - 1.0 + sob * .35;
@@ -184,7 +187,7 @@ export const BLOCO_C = seq([
   // ===== NEVE: escorregando montanha abaixo, a capa virando trenó
   [F(27, 'tres', 1), (a, b) => cena(a, b, { fov: 46, bg: '#000' }, (c) => { const S = L.neve(c); const D = dupla(c); const ne = []; for (let i = 0; i < 30; i++) { const s = sprite('#FFFFFF', .2, 0); c.add(s); ne.push(s); } return (t, k, cm, u) => {
     const z = -8 + u * 7; const yv = S.y(z) * Math.cos(S.inc); const zz = z * Math.cos(S.inc); D.gu.root.position.set(0, -Math.sin(S.inc) * z + .05, zz); D.gu.root.rotation.set(S.inc, 0, 0); D.gu.pose(soma(G.sentadoChao, { shL: [80, 50], shR: [60, 10], elL: 20, elR: 70, headX: -10 })); rosto(D.gu, null, t, 'surpreso', { mouth: { open: 1, round: .8 } }); void yv;
-    D.gu.root.updateWorldMatrix(true, false); const p = D.gu.root.localToWorld(new THREE.Vector3(0, 0, -.55)); D.dom.root.position.copy(p); D.dom.root.rotation.set(S.inc, 0, 0); D.dom.pose(soma(G.sentadoChao, { shR: [90, 10], elR: 40, shL: [90, 10], elL: 40 })); rosto(D.dom, null, t, 'bravo'); D.dom.capa?.vento(t * 2, 2.5, 1.4);
+    D.gu.root.updateWorldMatrix(true, false); const p = D.gu.root.localToWorld(new THREE.Vector3(0, 0, -.85)); D.dom.root.position.copy(p); D.dom.root.rotation.set(S.inc, 0, 0); D.dom.pose(soma(G.sentadoChao, { shR: [90, 10], elR: 40, shL: [90, 10], elL: 40 })); rosto(D.dom, null, t, 'bravo'); D.dom.capa?.vento(t * 2, 2.5, 1.4);
     ne.forEach((s, i) => { const f = (t * 2 + i / 30) % 1; s.position.set(D.gu.root.position.x + Math.sin(i * 2.1) * .5, D.gu.root.position.y + f * .6, D.gu.root.position.z - .2 - f * 1.4); s.material.opacity = (1 - f) * .8; });
     S.upd(t); D.ct.upd(t, hudEm(t)); D.up(); const g = D.gu.root.position; move(cm, [g.x + 2.6, g.y + 1.0, g.z + 3.0], [g.x + 2.4, g.y + .9, g.z + 2.6], [g.x, g.y + .4, g.z], [g.x, g.y + .4, g.z], k); return { ...NEVE }; }; })],
   // "o imperador agarrado na camiseta, puxando o controle da mão dele": cabo de guerra pelo controle na neve
@@ -192,3 +195,4 @@ export const BLOCO_C = seq([
     D.dom.place(.35 + pu * .03, 3, .05, -PI / 2); D.dom.pose(soma({ shR: [80, -10], elR: 10, shL: [80, -14], elL: 20, lean: -14 }, treme(t, .6))); rosto(D.dom, null, t, 'bravo'); D.dom.capa?.vento(t, 1);
     S.upd(t); D.ct.upd(t, hudEm(t)); D.up(); move(cm, [.6, 1.0, 5.2], [.3, 1.05, 4.4], [0, .9, 3], [0, .95, 3], k); return { ...NEVE }; }; })],
 ], F(28, 0));
+export { pal };

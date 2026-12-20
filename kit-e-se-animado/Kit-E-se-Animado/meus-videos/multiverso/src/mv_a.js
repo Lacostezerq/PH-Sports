@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { cena, ator, rosto, fala, soma, vivo, vivoS, vivoF, clamp, lerp, smooth, easeIO, sprite, P, PM, seq, F, move, orbita, poeira, G, andar, correr, sentado,
   ss, treme, ofego, pular, AVO, SP, MEMO, PAL, hudEm, sentar } from './mv_comum.js';
-import { sala, avSentada, closeCtrl, palcoC, tela, naMaoDe, dedo } from './mv_base.js';
+import { sala, SOFA_H, avSentada, closeCtrl, palcoC, tela, naMaoDe, dedo } from './mv_base.js';
 import * as L from './mv_lugares.js';
 import * as E from './mv_elenco.js';
 import * as X from './mv_pecas.js';
@@ -14,7 +14,7 @@ const PI = Math.PI;
 const JAN = [-2.5, 1.55, 0];
 
 // ------------------------------------------------------------------ cidade: gente apontando pro céu com celular
-function gentePaulista(c, n = 10, x0 = 9.2, seed = 0) { const K = []; for (let i = 0; i < n; i++) { const s = i % 2 ? 1 : -1; const k = ator(c, E.GENTE(i + seed), s * (x0 + (i % 3) * .7), -6 - i * 2.4, s > 0 ? -PI / 2 + .4 : PI / 2 - .4, .16); K.push(k); } return K; }
+function gentePaulista(c, n = 10, x0 = 7.7, seed = 0) { const K = []; for (let i = 0; i < n; i++) { const s = i % 2 ? 1 : -1; const k = ator(c, E.GENTE(i + seed), s * (x0 + (i % 3) * .45), -6 - i * 2.4, s > 0 ? -PI / 2 + .4 : PI / 2 - .4, .16); K.push(k); } return K; }
 const aponta = (t, i) => (i % 3 === 0 ? soma(G.filmar, vivo(t, i, .6), { headX: -28 }) : i % 3 === 1 ? soma(G.apontar, { shR: [150, 10], headX: -30 }, vivo(t, i, .8)) : soma(G.maosCabeca, { headX: -26 }, vivo(t, i, 1)));
 /** Paulista: fn(Q) → U. Q = { S, K (gente), c, e }. */
 function paulista(a, b, fn, o = {}) { return cena(a, b, { fov: o.fov || 46, bg: '#000' }, (c) => { const S = L.paulista(c); const K = o.gente === false ? [] : gentePaulista(c, 12);
@@ -26,9 +26,9 @@ function marginal(a, b, fn, o = {}) { return cena(a, b, { fov: o.fov || 50, bg: 
   return (t, k, cm, u) => { D.parado(t, Q.dpose || { ergue: .5, vira: Math.sin(t * .6) * .3 }); Q.mot.pose(soma(G.maosCabeca, vivo(t, 2, 1))); rosto(Q.mot, null, t, 'medo', { look: [-.6, .5], mouth: { open: .8, round: .6 } }); const r = U(t, k, cm, u) || {}; S.upd(t, Q.e); return { ...SP, ...r }; }; }); }
 /** Viaduto do Chá: carruagem com dois cavalos brancos e o cocheiro, ônibus passando. Q = { S, car, cav, co, bus, gente }. */
 function viaduto(a, b, fn, o = {}) { return cena(a, b, { fov: o.fov || 44, bg: '#000' }, (c) => { const S = L.viaduto(c); const car = X.carruagem(); c.add(car); const cav = [0, 1].map(() => { const m = X.cavalo(); c.add(m.g); return m; });
-  const co = ator(c, E.COCHEIRO, 0, 0, 0); const onib = [0, 1].map((i) => { const o2 = onibus12(); o2.position.set(i ? -3.4 : 1.6, 0, 0); o2.rotation.y = i ? 0 : PI; c.add(o2); return o2; });
+  const co = ator(c, E.COCHEIRO, 0, 0, 0); const onib = [0, 1].map((i) => { const o2 = onibus12(); o2.position.set(i ? -4.1 : 1.6, 0, 0); o2.rotation.y = i ? 0 : PI; c.add(o2); return o2; });
   const gente = [0, 1, 2, 3].map((i) => ator(c, E.GENTE(i + 4), (i % 2 ? 1 : -1) * 7.2, -4 + i * 3, i % 2 ? -PI / 2 : PI / 2, .3)); const Q = { S, car, cav, co, gente, c, onib };
-  Q.pos = (z) => { car.position.set(-1.6, 0, z); car.anda(z); cav.forEach((m, i) => { m.g.position.set(-1.6 + (i ? .45 : -.45), 0, z + 3.4); m.anda(z * 1.2, 0); }); co.root.position.set(-1.6, 1.62, z + 1.25); };
+  Q.pos = (z) => { car.position.set(-1.6, 0, z); car.anda(z); cav.forEach((m, i) => { m.g.position.set(-1.6 + (i ? .45 : -.45), 0, z + 3.4); m.anda(z * 1.2, 0); }); co.root.position.set(-1.6, 1.68, z + 1.25); };
   Q.bus = (z1, z2) => { onib[0].position.z = z1; onib[1].position.z = z2; }; Q.bus(-40, 40); const U = fn(Q); return (t, k, cm, u) => { co.pose(sentado(soma({ shL: [60, 10], shR: [60, 10], elL: 40, elR: 40 }, vivoS(t, 1, .8)))); co.sombra.visible = false; gente.forEach((p, i) => { p.pose(soma(G.filmar, vivo(t, i, .6))); rosto(p, null, t, 'surpreso', { look: [i % 2 ? -.6 : .6, 0] }); });
     const r = U(t, k, cm, u) || {}; S.upd(t, {}); return { ...SP, ...r }; }; }); }
 
@@ -44,7 +44,7 @@ export const BLOCO_A = seq([
   // "e o único que pode impedir isso": a cidade escura, o céu começando a rachar
   [F(0, 'e o unico'), (a, b) => paulista(a, b, (Q) => (t, k, cm) => { Q.e = { abre: .6 + .4 * k }; move(cm, [0, 40, 60], [0, 36, 44], [0, 50, -150], [0, 52, -160], k); return { exposure: .75, sat: .9, vig: .7 }; }, { gente: false })],
   // "um entregador de dezenove anos de chinelo": o pé de chinelo azul batendo no chão
-  [F(0, 'um entregador'), (a, b) => sala(a, b, (Q) => (t, k, cm, u) => { Q.gu.root.position.set(-2.0, 0, 0); const bate = Math.max(0, Math.sin(t * 9)) ; Q.gu.pose(soma({ shL: [62, 8], shR: [62, 8], elL: 30, elR: 30, lean: 8 }, { knR: bate * 20, hipR: [bate * 12, 0] }, vivo(t, 1, .5))); rosto(Q.gu, null, t, 'surpreso');
+  [F(0, 'um entregador'), (a, b) => sala(a, b, (Q) => (t, k, cm, u) => { Q.gu.root.position.set(-1.85, 0, 0); const bate = Math.max(0, Math.sin(t * 9)) ; Q.gu.pose(soma({ shL: [62, 8], shR: [62, 8], elL: 30, elR: 30, lean: 8 }, { knR: bate * 20, hipR: [bate * 12, 0] }, vivo(t, 1, .5))); rosto(Q.gu, null, t, 'surpreso');
     avCalma(Q, t); const p = PR3(Q.gu, -.08, .05, .1); move(cm, [p[0] + .55, .22, p[2] + .7], [p[0] + .45, .18, p[2] + .55], p, [p[0], .08, p[2]], k); return {}; })],
   // "que neste exato momento": Guilherme na janela, boca aberta, luz violeta no rosto
   [F(0, 'que neste exato'), (a, b) => sala(a, b, (Q) => (t, k, cm) => { guJanela(Q, t, 1.2); avCalma(Q, t); Q.e = { violeta: 1.4 }; const f = P(Q.gu, 0, .2, 0); move(cm, [f[0] - .2, f[1] + .02, f[2] + 1.3], [f[0] - .3, f[1], f[2] + .95], [f[0] - .2, f[1], f[2]], [f[0] - .2, f[1], f[2]], k); return {}; })],
@@ -61,7 +61,7 @@ export const BLOCO_A = seq([
 
   // ===== 16:18 — MARGINAL: câmera baixa entre os carros, a pata pisa e o asfalto racha
   [F(1, 'quatro e dezoito'), (a, b) => marginal(a, b, (Q) => { const pp = []; for (let i = 0; i < 16; i++) { const s = sprite('#D8C8B0', .8, 0); Q.c.add(s); pp.push(s); }
-    return (t, k, cm, u) => { const pi = .55; Q.D.g.position.y = 0; const f = clamp((u - pi) / 1); pp.forEach((s, i) => { const a = i / 16 * PI * 2; s.position.set(1.6 + Math.cos(a) * (1 + f * 3), .3 + f * .6, 2.6 + Math.sin(a) * (1 + f * 3)); s.material.opacity = u > pi ? (1 - f) * .6 : 0; s.scale.setScalar(1 + f * 2); });
+    return (t, k, cm, u) => { const pi = .55; const f = clamp((u - pi) / 1); pp.forEach((s, i) => { const a = i / 16 * PI * 2; s.position.set(1.6 + Math.cos(a) * (1 + f * 3), .3 + f * .6, 2.6 + Math.sin(a) * (1 + f * 3)); s.material.opacity = u > pi ? (1 - f) * .6 : 0; s.scale.setScalar(1 + f * 2); });
       move(cm, [9, .55, 6.5], [8.4, .6, 5.6], [2, 1.2, 2.4], [2, 1.6, 2.4], k, { treme: u > pi ? Math.max(0, .06 - (u - pi) * .05) : 0, t }); return {}; }; })],
   // a câmera sobe pela perna enorme até o titanossauro de pescoço longo olhando o trânsito
   [F(1, 'surge parado'), (a, b) => marginal(a, b, (Q) => (t, k, cm) => { const cab = new THREE.Vector3(); Q.D.cab.getWorldPosition(cab); move(cm, [8, 1.2, 9], [12, 6, 13], [2, 2, 2.4], [cab.x, cab.y - 1, cab.z], k); return {}; })],
@@ -104,12 +104,13 @@ export const BLOCO_A = seq([
   [F(3, 'ela desligou'), (a, b) => sala(a, b, (Q) => (t, k, cm, u) => { Q.e = { tv: 1 - clamp((u - .45) / .5) }; avCalma(Q, t); const tv = Q.S.tv.position; move(cm, [tv.x + .3, tv.y + .32, tv.z - 1.3], [tv.x + .1, tv.y + .3, tv.z - .95], [tv.x, tv.y + .3, tv.z], [tv.x, tv.y + .3, tv.z], k); return {}; })],
 
   // AVÓ: "Ele tá chamando o outro controle, Vossa Alteza" — ela se levanta devagar, ajeita o óculos, metade do rosto em luz violeta
-  [F(4, 0), (a, b) => sala(a, b, (Q) => (t, k, cm, u) => { Q.e = { tv: 0, violeta: 2.2 }; const lev = ss(u, .1, 1.4); if (lev < .99) Q.av.pose(sentado(soma({ lean: 14 * lev, shL: [38, 10], shR: [38 + lev * 60, 10], elL: 70, elR: 70 + lev * 60 }, vivoS(t, 4, .4)))); else Q.av.pose(soma({ shR: [120, -6], elR: 140, shL: [10, 10], elL: 20 }, vivo(t, 4, .4)));
-    if (lev > .5) { Q.av.place(.35, -1.42 + .1 * lev, 0, 0); Q.av.sombra.visible = true; } rosto(Q.av, 'av', t, 'preocupado', { look: [-.5, .2] }); Q.gu.pose(soma(G.assustado, vivo(t, 1, 1))); rosto(Q.gu, null, t, 'surpreso', { look: [.6, 0] });
+  [F(4, 0), (a, b) => sala(a, b, (Q) => (t, k, cm, u) => { Q.e = { tv: 0, violeta: 2.2 }; // levanta de verdade: inclina pra frente, as pernas esticam e o quadril sobe do assento até ficar em pé na frente do sofá (sem atravessar nada)
+    const ap = ss(u, .1, .6), e = ss(u, .5, .9), ys = SOFA_H + .12 - .28 * Q.av.root.scale.x; Q.av.place(.35, lerp(-1.5, -1.1, e), lerp(ys, 0, e), 0); Q.av.sombra.visible = e > .9;
+    Q.av.pose(soma({ hipL: [88 * (1 - e), 6], hipR: [88 * (1 - e), 6], knL: 88 * (1 - e), knR: 88 * (1 - e), lean: 4 + 30 * ap * (1 - e) + 6 * e, shL: [lerp(38, 10, e), 10], elL: lerp(70, 20, e), shR: [lerp(38, 120, ap), lerp(10, -6, e)], elR: lerp(70, 140, ap) }, vivoS(t, 4, .4))); rosto(Q.av, 'av', t, 'preocupado', { look: [-.5, .2] }); Q.gu.pose(soma(G.assustado, vivo(t, 1, 1))); rosto(Q.gu, null, t, 'surpreso', { look: [.6, 0] });
     const f = P(Q.av, 0, .15, 0); move(cm, [f[0] + .2, f[1] - .05, f[2] + 1.5], [f[0] + .1, f[1], f[2] + 1.2], f, f, k); return { exposure: .95 }; })],
   // "terceira gaveta da cômoda, embaixo das toalhas": a câmera desliza até a cômoda de madeira escura
-  [F(4, 'terceira gaveta'), (a, b) => sala(a, b, (Q) => (t, k, cm, u) => { Q.e = { tv: 0, violeta: 1.8 }; Q.av.place(.35, -1.3, 0, -.6); Q.av.sombra.visible = true; fala(Q.av, 'av', t, 'neutro', soma(G.apontar, { shR: [86, -40] }), .6); rosto(Q.av, 'av', t, 'neutro', { look: [.6, 0] });
-    Q.gu.root.position.set(lerp(-1.4, 1.55, ss(u, .4, 2.2)), 0, lerp(.2, -.1, k)); Q.gu.root.rotation.y = PI / 2; Q.gu.pose(u < 2.6 ? soma(andar(t, { f: 2 }), {}) : soma(G.pegaChao, { lean: 20 })); rosto(Q.gu, null, t, 'preocupado', { look: [0, 0] }); if (u > 2.6) Q.S.cmd.abre?.(clamp((u - 2.6) / .6), 2);
+  [F(4, 'terceira gaveta'), (a, b) => sala(a, b, (Q) => (t, k, cm, u) => { Q.e = { tv: 0, violeta: 1.8 }; Q.av.place(.35, -1.1, 0, -.6); Q.av.sombra.visible = true; fala(Q.av, 'av', t, 'neutro', soma(G.apontar, { shR: [86, -40] }), .6); rosto(Q.av, 'av', t, 'neutro', { look: [.6, 0] });
+    Q.gu.root.position.set(lerp(-1.4, 1.22, ss(u, .4, 2.2)), 0, lerp(.2, -.1, k)); Q.gu.root.rotation.y = PI / 2; Q.gu.pose(u < 2.6 ? soma(andar(t, { f: 2 }), {}) : soma(G.pegaChao, { lean: 20 })); rosto(Q.gu, null, t, 'preocupado', { look: [0, 0] }); if (u > 2.6) Q.S.cmd.abre?.(clamp((u - 2.6) / .6), 2);
     const cmd = Q.S.cmd.position; move(cm, [cmd.x - 2.2, 1.5, cmd.z + 1.7], [cmd.x - 1.3, 1.15, cmd.z + 1.35], [cmd.x - 1, .9, cmd.z - .2], [cmd.x, .6, cmd.z], k); return {}; })],
 
   // ===== "Dentro de um lenço bordado com uma coroa e as letras M A": close nas mãos desembrulhando o lenço (LUPA nas letras)

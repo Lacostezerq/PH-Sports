@@ -23,3 +23,6 @@ export const HUD_T = [ // [t, bat, min, sinal]
 export function hudEm(t) { let r = HUD_T[0]; for (const h of HUD_T) if (t >= h[0]) r = h; const [t0, bat, min, sinal] = r; const prox = HUD_T[HUD_T.indexOf(r) + 1];
   const m = Math.max(prox ? prox[2] : 0, min - (t - t0) / 60);
   const seta = t >= 332.7 ? (t < 336.2 ? (t - 332.7) * 9 : .35) : null; return { bat, min: Math.max(0, m), sinal, seta }; }
+// Física de apoio: o "sentado no chão" original afundava o quadril ~25 cm no chão (medido pelo detector de colisão). Neste vídeo ele encosta no chão.
+import { G as _G } from './fx_comum.js';
+_G.sentadoChao.bob = -.22;

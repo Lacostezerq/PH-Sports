@@ -29,7 +29,7 @@ const deCostas = (t, i) => soma(andar(-t, { f: 1.5, ph: i * .37 }), { lean: -4 }
 // ------------------------------------------------------------------ UNIVERSO 7: rua lilás, placas ao contrário, todo mundo de costas
 function u7(a, b, fn, o = {}) { return cena(a, b, { fov: o.fov || 44, bg: '#000' }, (c) => { const S = L.rua7(c);
   const gu = ator(c, E.GUI, 5.0, 3.2, PI, .16); const { ct, up } = comCtrl(c, gu);
-  const gente = [0, 1, 2, 3, 4, 5, 6].map((i) => ator(c, E.GENTE(i + 2), (i % 2 ? -1 : 1) * (5.3 + (i % 3) * .35), 0, 0, .16));
+  const gente = [0, 1, 2, 3, 4, 5, 6].map((i) => ator(c, E.GENTE(i + 2), (i % 2 ? -5.65 : 5.05 + (i % 3) * .3), 0, 0, .16));
   const dono = ator(c, E.GENTE(10), -5.4, 0, 0, .16); const dog = cachorro('#E8D0A0'); dog.scale.setScalar(.9); c.add(dog);
   const guia = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: '#3A1A6A' })); c.add(guia);
   const dust = poeiraPouso(c, [5.0, .16, 3.2], '#A898C8'); const Q = { S, gu, ct, gente, dono, dog, c, e: {}, dust: () => {} }; Q.dustF = dust; const U = fn(Q);
@@ -43,7 +43,7 @@ function u7(a, b, fn, o = {}) { return cena(a, b, { fov: o.fov || 44, bg: '#000'
 function u3(a, b, fn, o = {}) { return cena(a, b, { fov: o.fov || 42, bg: '#000' }, (c) => { const S = L.correio(c);
   const gu = ator(c, E.GUI, 1.5, 2.2, PI / 2 + .3); const { ct, up } = comCtrl(c, gu);
   const fila = [0, 1, 2, 3, 4].map((i) => ator(c, E.GENTE(i + 11), (i % 2 ? .06 : -.06), -1.7 + i * 1.0, PI));
-  const men = ator(c, E.MENINO, .05, 3.3, PI / 2 - .5);
+  const men = ator(c, E.MENINO, .05, 2.95, PI / 2 - .5);
   const fol = new THREE.Mesh(new THREE.PlaneGeometry(.26, .33), new THREE.MeshBasicMaterial({ map: ctex(320, 400, (x, w, h) => L.memeGato(x, w, h)), side: THREE.DoubleSide })); c.add(fol);
   const dust = poeiraPouso(c, [1.5, 0, 2.2], '#E8D8B8'); const Q = { S, gu, ct, fila, men, fol, c, e: {}, dust: () => {} }; Q.dustF = dust; const U = fn(Q);
   return (t, k, cm, u) => { fila.forEach((p, i) => { p.pose(soma(i % 2 ? G.bracoCruzado : G.maosBolso, vivo(t, i + 3, .5), { headX: 4 })); rosto(p, null, t, i % 3 ? 'neutro' : 'triste', { look: [0, -.1] }); });

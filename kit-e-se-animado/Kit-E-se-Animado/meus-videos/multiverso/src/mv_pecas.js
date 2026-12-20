@@ -3,8 +3,16 @@
 import * as THREE from 'three';
 import { toon, tm, rb, bx, cyl, sph, ctex, toonTex } from './motor/toon.js';
 import { sprite } from './efeitos.js';
-import { mula, titanossauro } from './vt_bichos.js';
-export { titanossauro };
+import { mula, titanossauro as titanossauro0 } from './vt_bichos.js';
+/** O titanossauro (marcado como 'móvel' pro detector de colisão). */
+export function titanossauro(o) { const D = titanossauro0(o); D.g.userData.movel = 'titanossauro';
+  // pés no chão de verdade: depois de cada pose, sobe/desce o bicho até o ponto mais baixo encostar no asfalto (o modelo original afundava ~15 cm)
+  const v = new THREE.Vector3(); const pousa = () => { D.g.position.y = 0; D.g.updateMatrixWorld(true); let mn = Infinity;
+    D.g.traverse((m) => { if (!m.isMesh || !m.visible) return; const pa = m.geometry.attributes.position; if (!pa) return; const st = Math.max(1, Math.floor(pa.count / 120));
+      for (let i = 0; i < pa.count; i += st) { v.fromBufferAttribute(pa, i); m.localToWorld(v); if (v.y < mn) mn = v.y; } });
+    if (isFinite(mn)) { D.g.position.y = -mn; D.g.updateMatrixWorld(true); } };
+  for (const nome of ['parado', 'anda']) { const f0 = D[nome]; if (typeof f0 === 'function') D[nome] = function (...a) { const r = f0.apply(this, a); pousa(); return r; }; }
+  return D; }
 
 const PI = Math.PI;
 const basic = (c, o = {}) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, ...o });
@@ -133,7 +141,7 @@ export function xicara() { const g = new THREE.Group(); g.add(cyl(.045, .035, .0
 
 // ============================================================= CARRUAGEM IMPERIAL + CAVALOS BRANCOS
 export function cavalo(cor = '#F4F2EE') { const m = mula({ cor }); const tira = new Set(['7a5a3a', '8a6a42', 'c8b890']); m.corpo.traverse((n) => { if (n.isMesh && n.material?.color && tira.has(n.material.color.getHexString())) n.visible = false; });
-  m.g.scale.setScalar(1.25); const crina = new THREE.Group(); m.cab.parent.add(crina); for (let i = 0; i < 6; i++) crina.add(rb(.05, .14, .1, '#D8D4CC', 0, .3 - i * .03, .1 - i * .06, { r: .02 })); m.corpo.add(rb(.5, .06, .3, '#B0142A', 0, .36, 0, { out: .006 })); return m; }
+  m.g.scale.setScalar(1.25); const crina = new THREE.Group(); m.cab.parent.add(crina); for (let i = 0; i < 6; i++) crina.add(rb(.05, .14, .1, '#D8D4CC', 0, .3 - i * .03, .1 - i * .06, { r: .02 })); m.corpo.add(rb(.5, .06, .3, '#B0142A', 0, .36, 0, { out: .006 })); m.g.userData.movel = 'cavalo'; return m; }
 export function carruagem() { const g = new THREE.Group(); const o = ouroM(); const caixa = rb(1.4, 1.1, 2.0, '#E8C048', 0, 1.25, 0, { out: .014, r: .18 }); caixa.material = o; g.add(caixa); g.add(rb(1.5, .12, 2.1, '#8A1020', 0, 1.86, 0, { r: .05 }));
   for (const s of [-1, 1]) { g.add(rb(.02, .5, .7, '#6AA8D8', s * .71, 1.35, 0, { r: .01 })); const br = new THREE.Mesh(new THREE.CircleGeometry(.22, 24), new THREE.MeshToonMaterial({ map: toonTex(ctex(128, 128, (x, w, h) => { x.fillStyle = '#1E6A3A'; x.beginPath(); x.arc(w / 2, h / 2, w / 2, 0, 7); x.fill(); x.fillStyle = '#F2C040'; x.beginPath(); x.moveTo(30, 80); x.lineTo(24, 46); x.lineTo(44, 62); x.lineTo(64, 34); x.lineTo(84, 62); x.lineTo(104, 46); x.lineTo(98, 80); x.fill(); })).map }));
     br.position.set(s * .72, 1.0, -.6); br.rotation.y = s * PI / 2; g.add(br); }

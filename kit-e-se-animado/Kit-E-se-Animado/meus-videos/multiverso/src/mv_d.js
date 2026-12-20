@@ -19,13 +19,13 @@ const piscadinha = (t) => ({ blink: 0 });
 function neveD(a, b, fn, o = {}) { return cena(a, b, { fov: o.fov || 42, bg: '#000' }, (c) => { const S = L.neve(c, { inc: 4 }); const ys = (z) => -Math.tan(S.inc) * z;
   const gu = ator(c, E.GUI, 0, 1, 0); const dom = ator(c, E.DOM, -1.8, -2.5, .3); const cg = comCtrl(c, gu); const cd = comCtrl(c, dom, [-1.25, 0, 0], [0, -.06, .035], 'azul');
   const cgDom = naMaoDe(c, dom, cg.ct, 'L', [0, -.06, .035], [-1.25, 0, 0]);
-  const Q = { S, gu, dom, cg, cd, c, ys, e: {}, roubado: false }; const U = fn(Q);
+  if (dom.capa) dom.capa.chaoF = (x, z) => ys(z); const Q = { S, gu, dom, cg, cd, c, ys, e: {}, roubado: false }; const U = fn(Q);
   return (t, k, cm, u) => { const r = U(t, k, cm, u) || {}; for (const p of [gu, dom]) p.root.position.y = ys(p.root.position.z) + (p._dy || 0); gu.root.updateWorldMatrix(true, true); dom.root.updateWorldMatrix(true, true);
     cg.ct.upd(t, Q.visor || hudEm(t)); cd.ct.upd(t, PALACIO); if (Q.roubado) cgDom(); else cg.up(); cd.up(); S.upd(t); return { ...NEVE, ...r }; }; }); }
 /** O imperador ao fundo tentando levantar e escorregando (em loop). */
 function escorrega(dom, t) { const f = (t * .55) % 1; const lev = ss(f, 0, .45), esc = ss(f, .55, .12); const sen = esc;
   // levanta devagar (0-0.5), os pés escapam pra frente (0.55), cai sentado e fica (0.7-1)
-  dom.pose(soma({ bob: -.45 * (1 - lev) - .05 * sen + .45 * sen * 0 - .43 * sen * (lev > .99 ? 1 : 0), lean: 25 * (1 - lev) - 30 * Math.sin(esc * PI), hipL: [lerp(80 * (1 - lev), 85, sen), 10], hipR: [lerp(80 * (1 - lev), 85, sen), 10], knL: lerp(90 * (1 - lev), 10, sen), knR: lerp(90 * (1 - lev), 10, sen),
+  dom.pose(soma({ bob: -.22 * Math.max(1 - lev, sen), lean: 25 * (1 - lev) - 30 * Math.sin(esc * PI), hipL: [lerp(80 * (1 - lev), 85, sen), 10], hipR: [lerp(80 * (1 - lev), 85, sen), 10], knL: lerp(90 * (1 - lev), 10, sen), knR: lerp(90 * (1 - lev), 10, sen),
     shL: [60 + 90 * Math.sin(esc * PI) + 30 * lev * (1 - sen), 60], shR: [60 + 90 * Math.sin(esc * PI) + 30 * lev * (1 - sen), 60], elL: 20, elR: 20 }, treme(t, lev * (1 - sen))));
   rosto(dom, null, t, sen > .1 && sen < .9 ? 'surpreso' : 'bravo'); dom.capa?.vento(t, 1); dom.coroa.rotation.z = -.3; }
 
@@ -96,11 +96,11 @@ export const BLOCO_D = seq([
       move(cm, [0, .02, .44], [0, .01, .36], [0, -.0, 0], [0, -.0, 0], k); return { tint: '#FFF4E0', bloom: .6 }; }; }, {}, { bg: '#0A0E14' })],
   // ✔ nesse exato momento, o Guilherme caído agarra a ponta da capa (por isso ele pula junto)
   [F(31, 'e apertou o cinco') + 1.6, (a, b) => neveD(a, b, (Q) => (t, k, cm, u) => { Q.roubado = true; Q.dom.root.position.set(-.6, 0, .2); Q.dom.root.rotation.y = .4; Q.dom.pose(soma({ shL: [170, 20], shR: [170, 20], elL: 10, elR: 10, headX: -16 })); rosto(Q.dom, null, t, 'feliz'); Q.dom.capa?.vento(t, 1.4, .5);
-    Q.gu.root.position.set(-.55, 0, -.55); Q.gu.root.rotation.y = .6; const pega = ss(u, .2, .5); Q.gu.pose(soma(G.sentadoChao, { lean: 20, shR: [lerp(40, 100, pega), 0], elR: lerp(60, 20, pega) })); rosto(Q.gu, null, t, 'bravo', { look: [-.3, .3] });
+    Q.gu.root.position.set(-.6, 0, -.85); Q.gu.root.rotation.y = .6; const pega = ss(u, .2, .5); Q.gu.pose(soma(G.sentadoChao, { lean: 20, shR: [lerp(40, 100, pega), 0], elR: lerp(60, 20, pega) })); rosto(Q.gu, null, t, 'bravo', { look: [-.3, .3] });
     const m = PM(Q.gu, 'R'); move(cm, [m[0] + .7, m[1] + .2, m[2] + .7], [m[0] + .5, m[1] + .15, m[2] + .5], m, m, k); return {}; })],
   // DOM GUILHERME: "Agora tudo é meu" — gargalhada teatral com a capa voando
   [F(32, 0), (a, b) => neveD(a, b, (Q) => (t, k, cm) => { Q.roubado = true; Q.dom.root.position.set(-.6, 0, .2); Q.dom.root.rotation.y = .3; fala(Q.dom, 'dg', t, 'feliz', soma({ shL: [170, 30], shR: [170, 30], elL: 10, elR: 10, headX: -26, lean: -10 }, { bob: Math.abs(Math.sin(t * 9)) * .02 }), 1.4); Q.dom.capa?.vento(t * 1.5, 2.4, .9);
-    Q.gu.root.position.set(-.55, 0, -.55); Q.gu.pose(soma(G.sentadoChao, { shR: [100, 0], elR: 20 })); rosto(Q.gu, null, t, 'bravo'); const f = P(Q.dom, 0, 0, 0);
+    Q.gu.root.position.set(-.6, 0, -.85); Q.gu.pose(soma(G.sentadoChao, { shR: [100, 0], elR: 20 })); rosto(Q.gu, null, t, 'bravo'); const f = P(Q.dom, 0, 0, 0);
     orbita(cm, [f[0], f[1] - .2, f[2]], [2.4, 2.2], [-.4, -.5], 30, 60, k); return { bloom: .5 }; })],
 
   // ===== "Universo cinco, onde o asteroide errou a Terra": o asteroide passa de raspão
@@ -164,7 +164,7 @@ export const BLOCO_D = seq([
     move(cm, [12, 2.2, 6], [11, 2.0, 5], [0, 4, 0], [2, 2, 1], k); return {}; }; })],
   // "e quem tinha pulado de controle, ficou onde tava": o imperador lá longe no universo 5, ainda correndo do dinossauro
   [F(35, 'e quem tinha'), (a, b) => u5(a, b, (Q) => (t, k, cm, u) => { Q.donoG = 'solto'; Q.donoD = 'solto'; Q.cg.ct.visible = false; Q.cd.ct.visible = false; Q.gu.root.visible = false; Q.D.g.position.x = 6 + u * 3; Q.D.anda(6 + u * 3, t);
-    Q.dom.root.position.set(Q.hp.x + 14 + u * 4.5, 0, Q.hp.z + Math.sin(u * 3) * .8); Q.dom.root.rotation.y = PI / 2; Q.dom.pose(soma(correr(t, 3.4), { shL: [160, 40], shR: [160, 40] })); rosto(Q.dom, null, t, 'medo'); Q.dom.capa?.vento(t, 2.4, .9);
+    Q.dom.root.position.set(Q.hp.x + 14 + u * 4.5, 0, Q.hp.z + .6 + Math.sin(u * 3) * .3); // corre pela faixa livre, longe dos carros Q.dom.root.rotation.y = PI / 2; Q.dom.pose(soma(correr(t, 3.4), { shL: [160, 40], shR: [160, 40] })); rosto(Q.dom, null, t, 'medo'); Q.dom.capa?.vento(t, 2.4, .9);
     move(cm, [Q.hp.x + 34, 4, Q.hp.z + 14], [Q.hp.x + 36, 4.5, Q.hp.z + 12], [Q.hp.x + 12, 3, Q.hp.z], [Q.hp.x + 17, 3, Q.hp.z], k); return {}; })],
   // "um por cento no controle da avó, a setinha apontando reto": HUD 1% vermelho e a seta dourada reta
   [F(35, 'um por cento'), (a, b) => closeCtrl(a, b, { rx: -.15, ry: .2, rz: 0, estado: (t) => ({ ...hudEm(t), on: Math.sin(t * 8) > -.4 ? 1 : .4 }), fundo: '#1A0606', rim: '#FF3A3A', cam: (cm, k) => move(cm, [.02, .1, .26], [.0, .09, .18], [0, .08, 0], [0, .08, 0], k) })],
@@ -195,3 +195,4 @@ export const BLOCO_D = seq([
   [F(35, 'e o controle da avo'), (a, b) => closeCtrl(a, b, { rx: -.15, ry: .15, rz: 0, estado: (t, u) => ({ bat: 0, min: 0, sinal: 5, seta: .35, on: 1 - ss(u, 1.3, 1.8), cor: '#FF3A3A' }), fundo: '#1A120A', rim: '#FFC890', fx: { tint: '#FFF0E0' },
     cam: (cm, k) => move(cm, [.03, .1, .26], [.0, .092, .18], [0, .085, 0], [0, .085, 0], k) })],
 ], F(36, 0));
+export { u5, neveD };

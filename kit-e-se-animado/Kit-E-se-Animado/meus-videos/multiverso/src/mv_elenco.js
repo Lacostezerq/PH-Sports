@@ -37,7 +37,16 @@ export function capa(k, cor = '#B0142A') {
   for (let i = 0; i < 5; i++) { const g = new THREE.Group(); g.position.y = i ? -.17 : 0; par.add(g);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(.5 + i * .04, .18), new THREE.MeshToonMaterial({ map: tex, side: THREE.DoubleSide })); m.position.y = -.085; m.material.map = tex; m.castShadow = true; g.add(m); segs.push(g); par = g; }
   root.add(tm(new THREE.TorusGeometry(.1, .025, 8, 20, Math.PI), ouroM(), { pos: [0, 0, .04], rot: [0, 0, Math.PI] }));
-  const c = { root, segs, vento(t, f = 1, base = .25) { segs.forEach((s, i) => { s.rotation.x = (i ? .08 : base) * f + Math.sin(t * 5 + i * .9) * .07 * f + (i === 0 ? .1 : 0); }); } }; c.vento(0, 0); k.capa = c; return c; }
+  const c = { root, segs, vento(t, f = 1, base = .25) { segs.forEach((s, i) => { s.rotation.x = (i ? .08 : base) * f + Math.sin(t * 5 + i * .9) * .07 * f + (i === 0 ? .1 : 0); }); } }; c.vento(0, 0); k.capa = c; root.userData.capa = c; c.k = k;
+  // física da capa: se a ponta de um gomo for entrar no chão, ele dobra pra trás e deita no chão (em vez de atravessar)
+  const tip = new THREE.Vector3(), cen = new THREE.Vector3();
+  const fix = []; c.chao = (y00) => { const Y = (p) => (c.chaoF ? c.chaoF(p.x, p.z) : y00); segs.forEach((s, i) => { if (fix[i] && s.rotation.x === fix[i][1]) s.rotation.x = fix[i][0]; fix[i] = null; });
+    k.torsoG.getWorldPosition(cen); for (const [i, s] of segs.entries()) { s.updateWorldMatrix(true, false); tip.set(0, -.175, 0); s.localToWorld(tip); const y0 = Y(tip); if (tip.y >= y0 + .015) continue;
+      const r0 = s.rotation.x; let melhor = null;
+      for (let d = .05; d <= 2.2 && !melhor; d += .05) for (const sg of [-1, 1]) { s.rotation.x = r0 + sg * d; s.updateWorldMatrix(false, false); tip.set(0, -.175, 0); s.localToWorld(tip);
+        if (tip.y >= Y(tip) + .015) { const dist = Math.hypot(tip.x - cen.x, tip.z - cen.z); if (!melhor || dist > melhor.dist) melhor = { r: s.rotation.x, dist }; } }
+      s.rotation.x = melhor ? melhor.r : r0; fix[i] = [r0, s.rotation.x]; s.updateWorldMatrix(false, true); } };
+  return c; }
 /** Gibão branco com faixas e dragonas douradas. */
 const gibao = (x, w, h) => { x.fillStyle = '#F4EEE2'; x.fillRect(w * .36, 0, w * .28, h); x.fillStyle = '#F2C040'; for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(w / 2 - 40, 50 + i * 72, 10, 0, 7); x.fill(); x.beginPath(); x.arc(w / 2 + 40, 50 + i * 72, 10, 0, 7); x.fill(); }
   x.fillStyle = '#1E8A4A'; x.beginPath(); x.moveTo(w * .25, 0); x.lineTo(w * .75, h * .7); x.lineTo(w * .68, h * .76); x.lineTo(w * .18, h * .06); x.fill(); x.fillStyle = '#F2C040'; x.fillRect(0, h * .86, w, h * .06); };

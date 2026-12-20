@@ -15,10 +15,12 @@ export function dedo(pele = '#C99872') { const g = new THREE.Group(); const m = 
 export function maoSegura(pele = '#C99872') { const g = new THREE.Group(); const p = rb(.1, .14, .05, pele, 0, -.02, -.035, { r: .022, out: .004 }); g.add(p); for (let i = 0; i < 4; i++) { const d = tm(new THREE.CapsuleGeometry(.011, .05, 6, 10), pele, { out: .003 }); d.rotation.z = PI / 2; d.position.set(.045, -.06 + i * .028, -.005); g.add(d); } return g; }
 
 /** Sala da avó com Guilherme na janela e a avó sentada no sofá. fn(Q) → U. Q = { S, gu, av, c, e } — Q.e vai para S.upd (tv, abre, sol2...). */
+/** Altura do assento do sofá da avó (topo das almofadas). */
+export const SOFA_H = .64;
 export function sala(a, b, fn, o = {}) {
   return cena(a, b, { fov: o.fov || 40, bg: '#000' }, (c) => {
     const S = L.salaAvo(c, { tela: o.tela }); const gu = o.semGu ? null : ator(c, o.guDef || E.GUI, ...(o.gu || [-2.0, 0, -PI / 2]));
-    const av = o.semAv ? null : ator(c, E.CIDINHA, ...(o.av || [.35, -1.5, 0])); if (av && !o.avDePe) sentar(av, av.root.position.x, av.root.position.z, av.root.rotation.y, .5);
+    const av = o.semAv ? null : ator(c, E.CIDINHA, ...(o.av || [.35, -1.5, 0])); if (av && !o.avDePe) sentar(av, av.root.position.x, av.root.position.z, av.root.rotation.y, SOFA_H + .12);
     const ar = poeira(c, [0, 1.4, 0, 4.6, 2.4, 4.2], { n: 40, op: .35, cor: '#FFE8C8' }); const Q = { S, gu, av, c, e: {} }; const U = fn(Q);
     return (t, k, cm, u) => { ar(t); const r = U(t, k, cm, u) || {}; S.upd(t, Q.e); return { ...AVO, ...r }; };
   });
