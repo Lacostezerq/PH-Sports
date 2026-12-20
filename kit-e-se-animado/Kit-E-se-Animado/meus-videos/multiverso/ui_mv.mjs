@@ -282,8 +282,8 @@ var seta=t>=SETA[0]?(t<SETA[1]?(t-SETA[0])*9:.35):null;document.getElementById("
   pilula(T(21, 'a mesma pinta'), T(21, 'o mesmo jeito') - .05, 'MESMA PINTA NO PESCOÇO', { top: 70, cor: '#F2C040' });
   adesivo(T(22, 'quarenta universos'), T(22, 'eu sabia') + .3, '40 CÉUS RACHADOS', { pos: 'esq', top: 90, cor: '#C89AFF', sub: 'DE PROPÓSITO' });
   adesivo(T(23, 0), T.fim(23), 'SINCERO', { pos: 'dir', top: 290, cor: '#FFE14A', sub: 'AUTOCRÍTICA 100%', som: 'boing' });
-  regra(T(24, 0), T(24, 'dois controles') - .05, '1', '1 CONTROLE = 1 BURACO', { cor: '#F2C040', top: 300 });
-  regra(T(24, 'dois controles'), T.fim(24) + .3, '2', '2 CONTROLES = 1 MUNDO SÓ', { cor: '#E23A3A', top: 300 });
+  regra(T(24, 0), T(24, 'dois controles') - .05, '1', '1 CONTROLE = 1 BURACO', { cor: '#F2C040', top: 710 });
+  regra(T(24, 'dois controles'), T.fim(24) + .3, '2', '2 CONTROLES = 1 MUNDO SÓ', { cor: '#E23A3A', top: 710 });
   hora(T(25, 'mil novecentos'), T.fim(25) + .2, '1974', { cor: '#F2C040' });
   adesivo(T(26, 0), T(27, 'guardas') - .05, 'M.A. = ?', { pos: 'dir', top: 300, cor: '#F2E2B8', som: 'plimgrave' });
   // ---- a fuga: sal, nuvens, mar, neve ----
@@ -303,7 +303,7 @@ var seta=t>=SETA[0]?(t<SETA[1]?(t-SETA[0])*9:.35):null;document.getElementById("
   // ---- universo 5 ----
   pU(T(33, 'universo cinco'), T(33, 'e os dois') + .4, '5', 5, { sub: 'O ASTEROIDE ERROU' });
   onoma(T(33, 'e mugiu'), 'MUUUU', { x: 420, y: 340, dur: 1.6, size: 110, cor: '#FFFFFF', fundo: '#3AB04A', som: 'mugido' });
-  adesivo(T(34, 0) + .1, T(35, 'largou') , 'NINGUÉM VEIO', { pos: 'dir', top: 300, cor: '#FFFFFF', som: 'ops' });
+  adesivo(T(34, 0) + .1, T(35, 'largou') , 'NINGUÉM VEIO', { pos: 'dir', top: 560, cor: '#FFFFFF', som: 'ops' });
   // ---- o zero ----
   relogioG(T(35, 'trinta segundos'), T(35, 'com o zero') - .05, 30, { top: 300, size: 220, som: false });
   impacto(T(35, 'e apertou'), T(35, 'as rachaduras') - .05, 'ZERO', { top: 330, size: 200, cor: '#6AC8FF' });
