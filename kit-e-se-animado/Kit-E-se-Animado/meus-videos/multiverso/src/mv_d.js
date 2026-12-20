@@ -96,11 +96,11 @@ export const BLOCO_D = seq([
       move(cm, [0, .02, .44], [0, .01, .36], [0, -.0, 0], [0, -.0, 0], k); return { tint: '#FFF4E0', bloom: .6 }; }; }, {}, { bg: '#0A0E14' })],
   // ✔ nesse exato momento, o Guilherme caído agarra a ponta da capa (por isso ele pula junto)
   [F(31, 'e apertou o cinco') + 1.6, (a, b) => neveD(a, b, (Q) => (t, k, cm, u) => { Q.roubado = true; Q.dom.root.position.set(-.6, 0, .2); Q.dom.root.rotation.y = .4; Q.dom.pose(soma({ shL: [170, 20], shR: [170, 20], elL: 10, elR: 10, headX: -16 })); rosto(Q.dom, null, t, 'feliz'); Q.dom.capa?.vento(t, 1.4, .5);
-    Q.gu.root.position.set(-.6, 0, -.85); Q.gu.root.rotation.y = .6; const pega = ss(u, .2, .5); Q.gu.pose(soma(G.sentadoChao, { lean: 20, shR: [lerp(40, 100, pega), 0], elR: lerp(60, 20, pega) })); rosto(Q.gu, null, t, 'bravo', { look: [-.3, .3] });
+    Q.gu.root.position.set(-.6, 0, -1.02); Q.gu.root.rotation.y = .6; const pega = ss(u, .2, .5); Q.gu.pose(soma(G.sentadoChao, { lean: 20, shR: [lerp(40, 100, pega), 0], elR: lerp(60, 20, pega) })); rosto(Q.gu, null, t, 'bravo', { look: [-.3, .3] });
     const m = PM(Q.gu, 'R'); move(cm, [m[0] + .7, m[1] + .2, m[2] + .7], [m[0] + .5, m[1] + .15, m[2] + .5], m, m, k); return {}; })],
   // DOM GUILHERME: "Agora tudo é meu" — gargalhada teatral com a capa voando
   [F(32, 0), (a, b) => neveD(a, b, (Q) => (t, k, cm) => { Q.roubado = true; Q.dom.root.position.set(-.6, 0, .2); Q.dom.root.rotation.y = .3; fala(Q.dom, 'dg', t, 'feliz', soma({ shL: [170, 30], shR: [170, 30], elL: 10, elR: 10, headX: -26, lean: -10 }, { bob: Math.abs(Math.sin(t * 9)) * .02 }), 1.4); Q.dom.capa?.vento(t * 1.5, 2.4, .9);
-    Q.gu.root.position.set(-.6, 0, -.85); Q.gu.pose(soma(G.sentadoChao, { shR: [100, 0], elR: 20 })); rosto(Q.gu, null, t, 'bravo'); const f = P(Q.dom, 0, 0, 0);
+    Q.gu.root.position.set(-.6, 0, -1.02); Q.gu.pose(soma(G.sentadoChao, { shR: [100, 0], elR: 20 })); rosto(Q.gu, null, t, 'bravo'); const f = P(Q.dom, 0, 0, 0);
     orbita(cm, [f[0], f[1] - .2, f[2]], [2.4, 2.2], [-.4, -.5], 30, 60, k); return { bloom: .5 }; })],
 
   // ===== "Universo cinco, onde o asteroide errou a Terra": o asteroide passa de raspão

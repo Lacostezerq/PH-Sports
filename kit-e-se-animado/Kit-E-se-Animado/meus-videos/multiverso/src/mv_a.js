@@ -79,7 +79,7 @@ export const BLOCO_A = seq([
   [F(1, 'no meio dos onibus'), (a, b) => viaduto(a, b, (Q) => (t, k, cm) => { Q.pos(lerp(2, 8, k)); Q.bus(lerp(30, 0, k), lerp(-10, 14, k)); rosto(Q.co, null, t, 'surpreso', { look: [-.6, 0] }); move(cm, [-6.2, 1.7, 12], [-6, 1.8, 14], [-1.6, 1.4, 4], [-1.6, 1.4, 8], k); return {}; })],
 
   // ===== "Ó, não sai não, sério": Guilherme vira da janela pra câmera, cola o rosto na lente, mãos pedindo calma
-  [F(2, 0), (a, b) => sala(a, b, (Q) => (t, k, cm, u) => { const v = ss(u, .1, .5); Q.gu.root.rotation.y = lerp(-PI / 2, PI / 2 - .1, v); Q.gu.root.position.set(lerp(-2.0, -1.8, v), 0, 0);
+  [F(2, 0), (a, b) => sala(a, b, (Q) => (t, k, cm, u) => { const v = ss(u, .1, .5); Q.gu.root.rotation.y = lerp(-PI / 2, PI / 2 - .1, v); Q.gu.root.position.set(lerp(-1.84, -1.8, v), 0, 0);
     fala(Q.gu, 'gu', t, 'medo', soma(G.maosFrente, { shL: [88, 12], shR: [88, 12], elL: 30, elR: 30, lean: 12 + 6 * Math.sin(t * 6) }), 1.4); avCalma(Q, t); const f = P(Q.gu, 0, .2, 0); move(cm, [f[0] + 1.1, f[1], f[2] + .3], [f[0] + .55, f[1], f[2] + .15], f, f, k, { ease: 'out' }); return {}; })],
   // "você vai entender por que você precisa ficar": atrás dele, pela janela, o céu rachado brilhando
   [F(2, 'voce vai entender'), (a, b) => sala(a, b, (Q) => (t, k, cm) => { Q.gu.root.rotation.y = PI / 2 - .2; Q.gu.root.position.set(-1.6, 0, .4); fala(Q.gu, 'gu', t, 'preocupado', soma(G.desculpa, { lean: 6 }), 1.6); avCalma(Q, t);
