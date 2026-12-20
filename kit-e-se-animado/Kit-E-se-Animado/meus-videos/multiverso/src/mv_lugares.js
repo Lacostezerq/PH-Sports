@@ -226,12 +226,12 @@ export function estadio(c, o = {}) {
     g.add(bx(68 + off * 2, .9, 1.4, cor, 0, y, -22 - off)); g.add(bx(68 + off * 2, .9, 1.4, cor, 0, y, 22 + off)); g.add(bx(1.4, .9, 44 + off * 2, cor, -34 - off, y, 0)); g.add(bx(1.4, .9, 44 + off * 2, cor, 34 + off, y, 0)); }
   // refletores
   const refl = []; for (const [x, z] of [[-52, -38], [52, -38], [-52, 38], [52, 38]]) { const t = new THREE.Group(); t.position.set(x, 0, z); g.add(t); t.add(cyl(.5, .7, 34, '#8A9098', 0, 17, 0, { seg: 8 })); const pan = rb(8, 4, .6, '#3A3E46', 0, 35, 0); pan.lookAt(new THREE.Vector3(-x, -30, -z)); t.add(pan);
-    for (let i = 0; i < 8; i++) { const s = sprite('#FFFFFF', 3, .8); s.position.set((i % 4 - 1.5) * 1.8, 35 + (i < 4 ? .9 : -.9), .5); t.add(s); refl.push(s); } const l = new THREE.SpotLight('#F4FAFF', 120, 140, .7, .4, 1.1); l.position.set(0, 35, 0); l.target.position.set(-x * .8, 0, -z * .8); t.add(l); t.add(l.target); refl.push(l); }
-  c.add(new THREE.HemisphereLight('#F4FAFF', '#2A6A30', 1.0)); c.add(new THREE.AmbientLight('#FFFFFF', .2)); const sol = new THREE.DirectionalLight('#F4FAFF', 1.2); sol.position.set(20, 40, 25); sol.castShadow = true; Object.assign(sol.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, far: 120 }); sol.shadow.mapSize.set(2048, 2048); c.add(sol);
+    for (let i = 0; i < 8; i++) { const s = sprite('#FFFFFF', 3, .8); s.position.set((i % 4 - 1.5) * 1.8, 35 + (i < 4 ? .9 : -.9), .5); t.add(s); refl.push(s); } const l = new THREE.SpotLight('#F4FAFF', 45, 140, .7, .4, 1.1); l.position.set(0, 35, 0); l.target.position.set(-x * .8, 0, -z * .8); t.add(l); t.add(l.target); refl.push(l); }
+  c.add(new THREE.HemisphereLight('#F4FAFF', '#2A6A30', .8)); c.add(new THREE.AmbientLight('#FFFFFF', .15)); const sol = new THREE.DirectionalLight('#F4FAFF', 1.2); sol.position.set(20, 40, 25); sol.castShadow = true; Object.assign(sol.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, far: 120 }); sol.shadow.mapSize.set(2048, 2048); c.add(sol);
   const tel = new THREE.Group(); tel.position.set(0, 16, -42); g.add(tel); tel.add(rb(26, 12, 1, '#1A1A20', 0, 0, -.6)); tel.add(cyl(.5, .5, 12, '#5A5E66', -9, -10, -.8, { seg: 8 })); tel.add(cyl(.5, .5, 12, '#5A5E66', 9, -10, -.8, { seg: 8 }));
   const placar = X.canvasVivo(25, 11, 1024, o.placar || ((x, w, h) => { x.fillStyle = '#000'; x.fillRect(0, 0, w, h); })); tel.add(placar);
   const rach = X.rachadura(c, 70, 50, [0, 70, -170], { ceus: ['#5AE05A', '#FFE07A', '#B85AFF', '#2AD8C8'] });
-  return { g, placar, refl, rach, upd: (t, e = {}) => { placar.upd(t, ...(e.placar || [])); rach.upd(t, { abre: e.abre ?? 1 }); const on = e.luz ?? 1; refl.forEach((r) => { if (r.isSpotLight) r.intensity = 120 * on; else r.material.opacity = .8 * on; }); } };
+  return { g, placar, refl, rach, upd: (t, e = {}) => { placar.upd(t, ...(e.placar || [])); rach.upd(t, { abre: e.abre ?? 1 }); const on = e.luz ?? 1; refl.forEach((r) => { if (r.isSpotLight) r.intensity = 45 * on; else r.material.opacity = .8 * on; }); } };
 }
 
 // ================================================================== UNIVERSO 70 (rua vazia, cinza, balanço sozinho, TVs desligadas)

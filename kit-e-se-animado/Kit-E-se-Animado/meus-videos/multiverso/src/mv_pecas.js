@@ -23,14 +23,15 @@ export function desenhaVisor(x, w, h, e = {}) {
   const on = e.on ?? 1; x.fillStyle = '#0A1A0E'; x.fillRect(0, 0, w, h); if (on <= 0) return;
   const bat = e.bat ?? 12; const cor = e.cor || (bat <= 2 ? '#FF3A3A' : bat < 5 ? '#FFD23A' : '#5CFF8A'); x.globalAlpha = on; x.shadowColor = cor; x.shadowBlur = h * .08;
   x.fillStyle = cor; x.font = fonte(800, h * .26, 'IBM Plex Mono'); x.textBaseline = 'middle'; x.textAlign = 'left';
+  const ms = e.mostra || [1, 1, 1];
   // bateria
-  x.strokeStyle = cor; x.lineWidth = h * .035; x.strokeRect(w * .05, h * .17, w * .14, h * .24); x.fillRect(w * .19, h * .24, w * .015, h * .1); x.fillRect(w * .065, h * .2, w * .11 * Math.min(1, bat / 12), h * .18);
+  x.globalAlpha = on * ms[0]; x.strokeStyle = cor; x.lineWidth = h * .035; x.strokeRect(w * .05, h * .17, w * .14, h * .24); x.fillRect(w * .19, h * .24, w * .015, h * .1); x.fillRect(w * .065, h * .2, w * .11 * Math.min(1, bat / 12), h * .18);
   x.fillText(`${bat}%`, w * .23, h * .3);
   // relógio
-  const m = Math.max(0, e.min ?? 57); const mm = Math.floor(m), ss = Math.floor((m - mm) * 60); x.textAlign = 'right'; x.fillText(`${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`, w * .95, h * .3);
+  x.globalAlpha = on * ms[1]; const m = Math.max(0, e.min ?? 57); const mm = Math.floor(m), ss = Math.floor((m - mm) * 60); x.textAlign = 'right'; x.fillText(`${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`, w * .95, h * .3);
   // sinal: barrinhas ou setinha
   if (e.seta != null) { x.save(); x.translate(w * .5, h * .72); x.rotate(e.seta); x.fillStyle = '#FFD23A'; x.shadowColor = '#FFD23A'; x.beginPath(); x.moveTo(0, -h * .2); x.lineTo(h * .13, h * .02); x.lineTo(h * .045, h * .02); x.lineTo(h * .045, h * .18); x.lineTo(-h * .045, h * .18); x.lineTo(-h * .045, h * .02); x.lineTo(-h * .13, h * .02); x.closePath(); x.fill(); x.restore(); }
-  else { const s = e.sinal ?? 1; for (let i = 0; i < 5; i++) { const bh = h * (.08 + i * .05); x.globalAlpha = on * (i < s ? 1 : .18); x.fillRect(w * (.36 + i * .065), h * .88 - bh, w * .045, bh); } x.globalAlpha = on; }
+  else { const s = e.sinal ?? 1; for (let i = 0; i < 5; i++) { const bh = h * (.08 + i * .05); x.globalAlpha = on * ms[2] * (i < s ? 1 : .18) * (e.busca && i === s - 1 ? .3 + .7 * (Math.sin(e.busca * 12) > 0) : 1); x.fillRect(w * (.36 + i * .065), h * .88 - bh, w * .045, bh); } x.globalAlpha = on; }
   x.shadowBlur = 0; x.globalAlpha = 1; for (let y = 0; y < h; y += 4) { x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0, y, w, 1); }
 }
 /** Controle prateado retrô (em pé, frente +z, ~0.3 de altura). o.zero = 'rachado' | 'azul'. c.upd(t, estadoVisor) ; c.aperta(n, k 0..1). */
@@ -38,7 +39,7 @@ export function controle(o = {}) {
   const g = new THREE.Group(); const pm = prataM();
   g.add(tm(new THREE.CapsuleGeometry(.05, .2, 8, 16), pm, { out: .005, rot: [0, 0, 0] })); g.children[0].scale.set(1, 1, .45);
   const vis = (() => { const m = new THREE.Group(); const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const x = cv.getContext('2d'); const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
-    const pl = new THREE.Mesh(new THREE.PlaneGeometry(.078, .039), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false })); pl.position.set(0, .085, .0236); m.add(pl); let ult = '';
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(.078, .039), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false })); pl.position.set(0, .085, .0252); m.add(pl); let ult = '';
     m.upd = (e) => { const k = JSON.stringify(e); if (k === ult) return; ult = k; desenhaVisor(x, 256, 128, e); tx.needsUpdate = true; }; return m; })();
   g.add(vis); g.add(rb(.088, .05, .006, '#2A2E34', 0, .085, .0215, { r: .004 }));
   const bt = {}; const nums = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
