@@ -55,6 +55,13 @@ const RC = new THREE.Raycaster(); const _h = new THREE.Vector3(), _d = new THREE
 function solidos(sc) { if (sc.userData._sol) return sc.userData._sol; const L = []; sc.traverse((n) => { if (!n.isMesh || n.isReflector) return; let p = n; while (p) { if (p.userData && p.userData.ator) return; p = p.parent; }
   const m = Array.isArray(n.material) ? n.material[0] : n.material; if (!m || m.transparent || m.opacity < 1 || m.isShaderMaterial || n.userData.semOclusao) return; L.push(n); }); return (sc.userData._sol = L); }
 const vivoNa = (n) => { while (n) { if (!n.visible) return false; n = n.parent; } return true; };
+/** O número de k (em P) está atrás da cabeça de outra pessoa mais perto da câmera? Cabeça é opaca: o número dela não pode aparecer por cima de outro rosto. */
+const _rd = new THREE.Vector3(), _hc = new THREE.Vector3(), _hp = new THREE.Vector3();
+function atrasDeCabeca(sc, cam, k, P) { _rd.subVectors(P, cam.position); const dist = _rd.length(); if (dist < .3) return false; _rd.multiplyScalar(1 / dist);
+  for (const o of ATORES) { if (o === k || !vivoNaCena(o, sc)) continue; o.headG.getWorldPosition(_hp); _hc.subVectors(_hp, cam.position); const along = _hc.dot(_rd); if (along <= .1 || along >= dist - .1) continue;
+    if (_hc.lengthSq() - along * along > 1.0) continue; centroCab(o, _hc); _hc.sub(cam.position); const al = _hc.dot(_rd); if (al <= .1 || al >= dist - .1) continue;
+    const r = raioCab(o); if (_hc.lengthSq() - al * al < r * r * .95) return true; }
+  return false; }
 /** A cabeça de k está escondida da câmera por algum objeto sólido? */
 export function ocluido(sc, cam, k) { k.headG.getWorldPosition(_h); _h.y += .18 * (k.root.scale.y || 1); _d.subVectors(_h, cam.position); const dist = _d.length(); if (dist < .3) return false;
   RC.set(cam.position, _d.multiplyScalar(1 / dist)); RC.near = .05; RC.far = dist - .2; const hs = RC.intersectObjects(solidos(sc), false); for (const h of hs) if (vivoNa(h.object)) return true; return false; }
@@ -65,7 +72,7 @@ export function numero(c, k, K, o = {}) {
   // Por cima de tudo, mas some se a cabeça da pessoa estiver escondida atrás de algo sólido (parede, lataria). Nos espelhos, só o número do Guilherme (espelha).
   s.onBeforeRender = (r, sc, cam) => { let op = N.op0; if (k && !k.root.visible) op = 0;
     if (cam.userData.reflexo ? !o.espelha : !!o.espelha) op = 0;
-    if (op > 0 && k && !cam.userData.reflexo && ocluido(sc, cam, k)) op = 0; mat.opacity = op;
+    if (op > 0 && k && !cam.userData.reflexo && (ocluido(sc, cam, k) || atrasDeCabeca(sc, cam, k, s.position))) op = 0; mat.opacity = op;
     // perto da câmera o número não pode tomar a tela: no máximo ~7% da altura do quadro
     if (!o.alvo) { const d = s.position.distanceTo(cam.position), fov = (cam.fov || 45) * Math.PI / 180, lim = .075 * 2 * d * Math.tan(fov / 2) * (1 + 1.3 * N.focoK), pul = 1 + N.focoK * (.22 + .06 * Math.sin(performance.now() * 0 + (N.tF || 0) * 14)), h2 = Math.min(hh * (1 + .5 * N.focoK), lim) * pul; s.scale.set(h2 * N.ar, h2, 1); s.updateMatrixWorld(); } };
   N.upd = (t) => {
