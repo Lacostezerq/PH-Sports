@@ -258,7 +258,7 @@ const BLOCO_QUI = [
   [T(25, 'capuz') - .3, (a, b) => quiti(a, b, (S) => { const { Q, gu, g1, g2, capuz } = S; return (t, k, cm) => { Q.relogio('00:06'); Q.porta(1, 0, t); const pz = Q.D / 2; g1.place(.2, -.25, 0, PI / 2 + .25); g2.place(.2, .85, 0, PI / 2 - .3);
     const h = gu.headG.getWorldPosition(new THREE.Vector3()); const u = smooth((t - a) / .5); capuz.visible = true; capuz.position.set(h.x, h.y + .25 * (1 - u), h.z); capuz.scale.setScalar(lerp(1.3, 1.08, u));
     const p1 = soma({ lean: 12 }, vivo(t, 3, .3)); const q = alcanca(g1, 'L', [h.x - .1, h.y + .3 * (1 - u) + .1, h.z - .25], p1); alcanca(g1, 'R', [h.x + .1, h.y + .3 * (1 - u) + .1, h.z - .25], q); g2.pose(soma({ lean: 10, shR: [80, 10], shL: [80, -10] }, vivo(t, 5, .3)));
-    rosto(g1, null, t, 'bravo'); rosto(g2, null, t, 'bravo'); move(cm, [-.4, 1.5, 1.5], [-.3, 1.45, 1.3], [1.3, .8, .4], [1.3, .75, .4], k); return { blur: .15 }; }; }, { fov: 44 })],
+    rosto(g1, null, t, 'bravo'); rosto(g2, null, t, 'bravo'); move(cm, [1.0, 2.3, 1.55], [1.05, 2.15, 1.35], [1.2, .85, .4], [1.25, .8, .4], k); return { blur: .15 }; }; }, { fov: 46 })],
 ];
 // 283.9 — POV dentro do capuz: escuro, um fio de luz passando pelo tecido
 function povCapuz(a, b) { return cena(a, b, { fov: 60, bg: '#000000', perto: .01 }, (c) => { const tec = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), new THREE.MeshBasicMaterial({ map: C.CEU_TARDE ? (() => { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 192; const x = cv.getContext('2d'); x.fillStyle = '#050505'; x.fillRect(0, 0, 256, 192); x.strokeStyle = 'rgba(40,40,44,.8)'; for (let i = 0; i < 256; i += 4) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 192); x.stroke(); } const t = new THREE.CanvasTexture(cv); return t; })() : null }));
@@ -319,7 +319,8 @@ const BLOCO_VAN = [
   [T.ini(29) - .1, (a, b) => vanCena(a, b, (Q) => { const { gu } = Q; return (t, k, cm) => { rosto(gu, 'gu', t, 'preocupado', { look: [0, 0] }); move(cm, [GB[0] - .95, 1.35, GB[1] - .55], [GB[0] - .85, 1.33, GB[1] - .45], [GB[0], 1.3, GB[1]], [GB[0], 1.3, GB[1]], k); }; })],
   // 308.2 — "Quarta-feira, dezesseis e dez": a câmera mergulha no café do Ferraz
   [T.ini(30) - .1, (a, b) => vanCena(a, b, (Q) => { const { copo, fe } = Q; return (t, k, cm) => { rosto(fe, 'fe', t, 'desconfiado', { look: [0, 0] }); const p = copo.getWorldPosition(new THREE.Vector3()); const kk = smooth(clamp((t - a) / (b - a)));
-    cam1(cm, [p.x + lerp(.5, .01, kk), p.y + lerp(.5, .14, kk), p.z + lerp(.2, 0, kk)], [p.x, p.y + .1, p.z]); return { blur: .2 * kk, exposure: 1 - .3 * kk }; }; })],
+    const f = new THREE.Vector3(0, 0, 1).applyQuaternion(fe.root.getWorldQuaternion(new THREE.Quaternion())); f.y = 0; f.normalize(); const dd = lerp(.65, .02, kk);
+    cam1(cm, [p.x + f.x * dd, p.y + lerp(.32, .14, kk), p.z + f.z * dd], [p.x, p.y + .1, p.z]); return { blur: .2 * kk, exposure: 1 - .3 * kk }; }; })],
 ];
 // "E por que vocês não evacuam?" (323.1) e o Ferraz responde (325.0)
 BLOCO_VAN.push(null);
@@ -396,7 +397,8 @@ const BLOCO_OFERTA = [
   [T(32, 'tem um lugar') - .1, (a, b) => vanCena(a, b, (Q) => { const { fe } = Q; return (t, k, cm) => { const u = smooth(clamp((t - a) / (b - a))); fe.pose(sentado(soma({ hipL: [80, 0], knL: 40, hipR: [70, 0], knR: 75, shR: [40, 10], elR: 95, lean: 22 * u, headX: 6 }, vivo(t, 2, .2)))); rosto(fe, 'fe', t, 'feliz', { look: [0, 0], smile: .35 });
     move(cm, [GB[0] - .35, 1.45, GB[1] + .7], [GB[0] - .45, 1.42, GB[1] + .55], [FB[0] + .2 * u, 1.3, FB[1]], [FB[0] + .3, 1.15, FB[1]], k); }; })],
   // 353.6 — "E quando o Guilherme pensou no sim, só pensou": close nos olhos que hesitam
-  [T.ini(33) - .1, (a, b) => vanCena(a, b, (Q) => { const { gu } = Q; return (t, k, cm) => { rosto(gu, null, t, 'preocupado', { look: [Math.sin(t * 1.3) * .5, -.2] }); const h = gu.headG.getWorldPosition(new THREE.Vector3()); move(cm, [h.x - 1.0, h.y + .36, h.z + .06], [h.x - .85, h.y + .35, h.z + .04], [h.x, h.y + .3, h.z], [h.x, h.y + .3, h.z], k); }; }, { fov: 34 })],
+  [T.ini(33) - .1, (a, b) => vanCena(a, b, (Q) => { const { gu, fe } = Q; return (t, k, cm) => { rosto(gu, null, t, 'preocupado', { look: [Math.sin(t * 1.3) * .5, -.2] }); const h = gu.headG.getWorldPosition(new THREE.Vector3()); const f = fe.headG.getWorldPosition(new THREE.Vector3()).sub(h); f.y = 0; f.normalize();
+    move(cm, [h.x + f.x * .75, h.y + .34, h.z + f.z * .75], [h.x + f.x * .62, h.y + .33, h.z + f.z * .62], [h.x, h.y + .3, h.z], [h.x, h.y + .3, h.z], k); }; }, { fov: 34 })],
   // 357.0 — "o número dele, refletido na janela da van": ele vira o rosto pra janela; no reflexo, o 8
   [T(33, 'o numero') - .1, (a, b) => vanCena(a, b, (Q) => { const { gu } = Q; return (t, k, cm) => { const u = smooth((t - a) / .7); gu.pose(sentado(soma({ headY: -70 * u, shL: [20, 10], shR: [20, -10], elL: 40, elR: 40 }, vivo(t, 1, .3)))); rosto(gu, null, t, 'preocupado', { look: [0, 0] });
     move(cm, [GB[0] - .6, 1.25, GB[1] - .5], [GB[0] - .5, 1.25, GB[1] - .45], [.98, 1.15, .4], [.98, 1.18, .4], k); }; })],
