@@ -269,25 +269,25 @@ function vanFora(a, b) { return cena(a, b, { fov: 44, bg: '#05081A', perto: .5 }
   return (t, k, cm) => { const d = 18 * (t - a); R.mov.position.z = d % 400; V.roda(d); move(cm, [MX - 4.5, 1.2, -6], [MX - 3.5, 1.4, -3], [MX, 1.2, 0], [MX, 1.3, 1], k); return { ...NOITE_SP, blur: .3 }; }; }); }
 
 // ================================================================= DENTRO DA VAN (Ferraz, o café, os seguranças, o reflexo)
-const FB = [-.58, -.2], GB = [.58, -.2];   // onde sentam o Ferraz (banco esquerdo) e o Guilherme (direito)
-function vanCena(a, b, fn, o = {}) {
+export const FB = [-.58, -.2], GB = [.58, -.2];   // onde sentam o Ferraz (banco esquerdo) e o Guilherme (direito)
+export function vanCena(a, b, fn, o = {}) {
   return cena(a, b, { fov: o.fov || 58, bg: '#04060E', perto: .03 }, (c) => {
     const V = C.vanDentro(c); const fe = ator(c, E.FERRAZ, 0, 0, 0); const NF = numero(c, fe, [[0, 14210]], { h: .22 });
     const gu = ator(c, E.GU, 0, 0, 0); const s1 = ator(c, E.SEGURANCA(0), 0, 0, 0), s2 = ator(c, E.SEGURANCA(1), 0, 0, 0);
     const copo = E.copoCafe(); const fCopo = naMao(c, fe, copo, 'R', [0, -.06, .03]); const vap = [0, 1, 2].map((i) => { const s = sprite('#E8ECF4', .12, .35); c.add(s); return s; });
     const NG = numeroReflexo(c, gu, o.reflexo || [[0, 8], [T(33, 'virou') + .05, 22300]], { h: .16, dy: .55 }); soNoReflexo(V.esp, NG);
     const Q = { V, fe, NF, gu, NG, s1, s2, copo, fCopo, vap, c, e: {} }; const U = fn(Q);
-    return (t, k, cm, u) => { V.luzes(t); NF.upd(t); NG.upd(t); const bal = Math.sin(t * 9) * .004;
+    return (t0, k, cm, u) => { const t = o.tw ? o.tw(t0) : t0; Q.tReal = t0; V.luzes(t); NF.upd(t0); NG.upd(t0); const bal = Math.sin(t * 9) * .004;
       sentar(fe, FB[0], FB[1], PI / 2, .45 + bal); sentar(gu, GB[0], GB[1], -PI / 2, .45 + bal); sentar(s1, GB[0], GB[1] - .75, -PI / 2, .45 + bal); sentar(s2, GB[0], GB[1] + .78, -PI / 2, .45 + bal);
       fe.pose(sentado(soma({ hipL: [80, 0], knL: 40, hipR: [70, 0], knR: 75, shR: [40, 10], elR: 95 }, vivo(t, 2, .3)))); fCopo(); const cp = copo.getWorldPosition(new THREE.Vector3()); vap.forEach((s, i) => { const y = ((t * .4 + i / 3) % 1); s.position.set(cp.x + Math.sin(t * 2 + i) * .02, cp.y + .08 + y * .12, cp.z); s.material.opacity = .2 * Math.sin(PI * y); s.scale.set(.06 + y * .08, .1 + y * .1, 1); });
       gu.pose(sentado(soma({ shL: [20, 10], shR: [20, -10], elL: 40, elR: 40 }, vivo(t, 1, .4)))); for (const [s, i] of [[s1, 4], [s2, 5]]) { s.pose(sentado(soma({ shL: [10, 8], shR: [10, 8] }, vivo(t, i, .3)))); rosto(s, null, t, 'neutro', { look: [0, 0] }); }
       rosto(fe, null, t, 'neutro', { look: [0, 0] }); rosto(gu, null, t, 'medo', { look: [0, 0] });
-      const r = U(t, k, cm, u) || {}; return { ...VAN, bloom: .4, bloomT: .75, ...r }; }; }); }
+      const r = U(t0, k, cm, u) || {}; return { ...VAN, bloom: .4, bloomT: .75, ...r }; }; }); }
 // câmeras padrão: por cima do ombro de cada um
-const sobreGu = (cm, k, d = 0) => move(cm, [GB[0] + .02, 1.62, GB[1] + .9 + d], [GB[0], 1.6, GB[1] + .8 + d], [FB[0], 1.2, FB[1]], [FB[0], 1.22, FB[1]], k);
-const sobreFe = (cm, k, d = 0) => move(cm, [FB[0] - .02, 1.62, FB[1] - .9 - d], [FB[0], 1.6, FB[1] - .8 - d], [GB[0], 1.15, GB[1]], [GB[0], 1.17, GB[1]], k);
+export const sobreGu = (cm, k, d = 0) => move(cm, [GB[0] + .02, 1.62, GB[1] + .9 + d], [GB[0], 1.6, GB[1] + .8 + d], [FB[0], 1.2, FB[1]], [FB[0], 1.22, FB[1]], k);
+export const sobreFe = (cm, k, d = 0) => move(cm, [FB[0] - .02, 1.62, FB[1] - .9 - d], [FB[0], 1.6, FB[1] - .8 - d], [GB[0], 1.15, GB[1]], [GB[0], 1.17, GB[1]], k);
 // grade holográfica de silhuetas (42 cinzas, a 43ª acende vermelha, a 44ª com mochila roxa vira fumaça)
-function gradeHolo(c) { const g = new THREE.Group(); c.add(g); const L0 = [];
+export function gradeHolo(c) { const g = new THREE.Group(); c.add(g); const L0 = [];
   const tx = (cor, mochila) => { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 96; const x = cv.getContext('2d'); x.fillStyle = cor; x.beginPath(); x.arc(32, 22, 16, 0, 7); x.fill(); x.beginPath(); x.roundRect(14, 42, 36, 50, 10); x.fill(); if (mochila) { x.fillStyle = '#9A4AF0'; x.fillRect(40, 46, 16, 26); } const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; };
   const cinza = tx('rgba(170,190,210,.85)'), verm = tx('rgba(255,60,60,1)'), roxa = tx('rgba(170,190,210,.85)', true);
   for (let i = 0; i < 44; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.06, .09), new THREE.MeshBasicMaterial({ map: i === 42 ? verm : i === 43 ? roxa : cinza, transparent: true, depthWrite: false, toneMapped: false, opacity: 0 })); m.position.set(-.3 + (i % 11) * .06, .32 - Math.floor(i / 11) * .1, 0); g.add(m); L0.push(m); }

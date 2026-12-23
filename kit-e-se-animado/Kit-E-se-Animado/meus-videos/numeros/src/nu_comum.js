@@ -78,7 +78,7 @@ export function numero(c, k, K, o = {}) {
     }
     N.op0 = (txt.trim() === '' ? 0 : 1) * (o.op ?? 1) * (v === 0 || v === '0' ? luz : 1); mat.opacity = N.op0; mat.color.setScalar(v === 0 || v === '0' ? .6 + .4 * luz : 1);
     const W = cv.width || 160; N.ar = W / H; s.scale.set(hh * W / H, hh, 1);
-    if (o.alvo) s.position.set(...o.alvo(t)); else if (k) { k.headG.updateWorldMatrix(true, false); k.headG.getWorldPosition(v3); const e = k.root.scale.y || 1; s.position.set(v3.x, v3.y + (o.dy ?? .62) * e, v3.z); }
+    if (o.alvo) s.position.set(...o.alvo(t)); else if (k) { k.headG.updateWorldMatrix(true, false); k.headG.getWorldPosition(v3); const e = k.root.scale.y || 1; const dC = k.capacete && k.capacete.visible && k.capacete.parent === k.headG ? .95 : .62; s.position.set(v3.x, v3.y + (o.dy ?? dC) * e, v3.z); }
     s.visible = N.vis && (k ? k.root.visible !== false : true);
   };
   return N;
@@ -103,7 +103,7 @@ export const alto = (i) => 6000 + ((i * 7919) % 23000);
 export const lerpN = (a, b, u) => a + (b - a) * clamp(u);
 
 /** Número padrão de quem não recebeu número próprio, pelo tempo do vídeo (contador da cidade). Os limites de cada dia são ajustados nos blocos. */
-export const DIAS_CIDADE = [[0, null], [95.4, 9], [277.1, 8]];
+export const DIAS_CIDADE = [[0, null], [95.4, 9], [277.1, 8], [508.6, 7], [536.0, 6], [536.4, 5], [536.8, 4], [555.0, 3], [557.8, 2], [622.3, 0], [694.6, null]];
 export function numeroPadrao(t, i) { let v = null; for (const [t0, n] of DIAS_CIDADE) if (t >= t0) v = n; return v === null ? alto(i) : v; }
 
 /** Tira gente de dentro de objetos (lixeira, poste, banco, árvore, ponto): empurra cada pessoa pra fora da caixa do objeto mais perto.
