@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 export * from './mv_comum.js';
 import { espelho as espelhoTC } from './tc_comum.js';
-import { clamp, cena as cenaBase } from './mv_comum.js';
+import { clamp, cena as cenaBase, ator as atorBase } from './mv_comum.js';
 import { numerosFalados } from './nu_falados.js';
 import PALAVRAS from '../assets/audio/transcript_final.json';
 
@@ -128,6 +128,9 @@ export function semColisao(lista, raiz, r = .32) {
 // Quando o narrador fala um número que está na tela (em cima de alguém ou no reflexo), a câmera vira e aproxima até ele,
 // e o número cresce e pulsa. Vale pra todas as cenas (o cena deste vídeo embrulha o do kit).
 const NUMS = [];
+const ATORES = [];
+/** ator deste vídeo = ator do kit + registro (pra física das cabeças). */
+export function ator(c, ...r) { const k = atorBase(c, ...r); ATORES.push(k); return k; }
 export const FALADOS = numerosFalados(PALAVRAS).filter((x) => x.v !== 1);
 const _P = new THREE.Vector3(), _Q = new THREE.Vector3(), _n = new THREE.Vector3(), _o = new THREE.Vector3(), _q = new THREE.Quaternion(), _q0 = new THREE.Quaternion(), _m = new THREE.Matrix4(), _wq = new THREE.Quaternion();
 const raiz = (x) => { while (x.parent) x = x.parent; return x; };
@@ -156,5 +159,27 @@ function focoNumero(c, t, cm) {
 export function cena(a, b, o, build) {
   return cenaBase(a, b, o, (c, st) => { const U = build(c, st); return (t, k, cm, u) => {
     const sv = cm && cm.userData.focoSalvo; if (sv) { cm.fov = sv.fov; cm.quaternion.copy(sv.q); cm.updateProjectionMatrix(); cm.userData.focoSalvo = null; }
-    const r = U(t, k, cm, u); if (cm && !(o && o.semFoco)) focoNumero(c, t, cm); return r; }; });
+    desfazCabecas(ATORES); const r = U(t, k, cm, u); if (!(o && o.semFisica)) separaCabecas(raiz(c)); if (cm && !(o && o.semFoco)) focoNumero(c, t, cm); return r; }; });
+}
+
+// ---------------------------------------------------------------- FÍSICA DAS CABEÇAS (todas as cenas)
+// Duas cabeças nunca se atravessam: se encostarem, cada pessoa inclina o tronco pro seu lado só o necessário.
+const _hA = new THREE.Vector3(), _hB = new THREE.Vector3(), _bxH = new THREE.Box3(), _sH = new THREE.Vector3(), _tp = new THREE.Vector3(), _c2 = new THREE.Vector3();
+function raioCab(k) { if (k._rCab == null) { const s0 = k.root.scale.x || 1; k.root.updateMatrixWorld(true); _bxH.setFromObject(k.head); _bxH.getSize(_sH); k._rCab = Math.max(_sH.x, _sH.z) / 2 / s0; } return k._rCab * (k.root.scale.x || 1); }
+function centroCab(k, out) { k.headG.updateWorldMatrix(true, true); _bxH.setFromObject(k.head); return _bxH.getCenter(out); }
+function desfazCabecas(lista) { for (const k of lista) if (k._tiltFix) { k.torsoG.rotation.z -= k._tiltFix; k._tiltFix = 0; } }
+function vivoNaCena(k, R) { let n = k.root; if (!n.visible) return false; while (n.parent) { n = n.parent; if (!n.visible) return false; } return n === R; }
+function separaCabecas(R) {
+  const L = ATORES.filter((k) => vivoNaCena(k, R)); if (L.length < 2) return;
+  const C = L.map((k) => { k.headG.updateWorldMatrix(true, false); return k.headG.getWorldPosition(new THREE.Vector3()); });
+  for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+    if (C[i].distanceToSquared(C[j]) > 1.0) continue; const A = L[i], B = L[j];
+    for (let it = 0; it < 3; it++) {
+      centroCab(A, _hA); centroCab(B, _hB); const rA = raioCab(A), rB = raioCab(B); const d = Math.hypot(_hA.x - _hB.x, _hA.z - _hB.z), dy = Math.abs(_hA.y - _hB.y);
+      const falta = rA + rB + .02 - d; if (falta <= 0 || dy > (rA + rB) * .9) break;
+      for (const [k, c, o] of [[A, _hA, _hB], [B, _hB, _hA]]) { const base = k.torsoG.rotation.z; k.torsoG.getWorldPosition(_tp); const h = Math.max(.25, c.distanceTo(_tp));
+        k.torsoG.rotation.z = base + .05; centroCab(k, _c2); const sg = Math.hypot(_c2.x - o.x, _c2.z - o.z) > Math.hypot(c.x - o.x, c.z - o.z) ? 1 : -1;
+        const nv = clamp(base + sg * (falta / 2 + .005) / h, base - .45, base + .45); k._tiltFix = (k._tiltFix || 0) + (nv - base); k.torsoG.rotation.z = nv; }
+    }
+  }
 }
