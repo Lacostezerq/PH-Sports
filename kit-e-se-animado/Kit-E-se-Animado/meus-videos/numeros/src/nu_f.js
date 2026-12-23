@@ -305,7 +305,8 @@ function desenhaCopa(x, W, H, t) { const g = x.createLinearGradient(0, 0, 0, H);
 function padaria(Q) { const zr = Q.R.g.position.z; Q.R.g.position.z = 0; Q.R.g.updateMatrixWorld(true); const zona = new THREE.Box3(V3([Q.XP - .5, -1, -ZP + .3 - 3.6]), V3([Q.XP + 4, 8, -ZP + .3 + 3.6])); let esc = 0;
   Q.R.g.traverse((m) => { if (!m.isMesh || !m.visible) return; const bb = new THREE.Box3().setFromObject(m); const sz = bb.getSize(new THREE.Vector3()); if (sz.x > 30 || sz.z > 30) return; if (bb.intersectsBox(zona) && bb.min.x > Q.XP - 1.2) { m.visible = false; esc++; } });
   Q.R.g.position.z = zr; Q.R.g.updateMatrixWorld(true); console.log('padaria: escondi', esc);
-  const g = new THREE.Group(); Q.R.g.add(g); g.position.set(Q.XP, 0, -ZP + .3); g.rotation.y = -PI / 2;   // frente (+z local) virada pra rua (-x)
+  const g = new THREE.Group(); Q.R.g.add(g); g.position.set(Q.XP, .165, -ZP + .3); g.rotation.y = -PI / 2;   // em cima da calçada (topo em .16)
+    // frente (+z local) virada pra rua (-x)
   const parede = toonM('#F2E2C0'); const add = (m, x, y, z) => { m.position.set(x, y, z); g.add(m); return m; };
   add(new THREE.Mesh(new THREE.BoxGeometry(6, 3.6, .25), parede), 0, 1.8, -3); add(new THREE.Mesh(new THREE.BoxGeometry(.25, 3.6, 3), parede), -3, 1.8, -1.5); add(new THREE.Mesh(new THREE.BoxGeometry(.25, 3.6, 3), parede), 3, 1.8, -1.5);
   add(new THREE.Mesh(new THREE.BoxGeometry(6.2, .8, .3), toonM('#C8642A')), 0, 3.4, 0); add(new THREE.Mesh(new THREE.BoxGeometry(6, .12, 3), toonM('#D8C8A8')), 0, 3.66, -1.5); add(new THREE.Mesh(new THREE.BoxGeometry(6, .06, 3), toonM('#C8B89A')), 0, .03, -1.5);
