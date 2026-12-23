@@ -321,7 +321,7 @@ var seta=t>=SETA[0]?(t<SETA[1]?(t-SETA[0])*9:.35):null;document.getElementById("
   hora(T(67, 'dezesseis e onze'), T(67, 'a doutora') + .3, '16:11', { cor: VERM });
   hora(T(67, 'dezesseis e catorze'), T.fim(67) + .2, '16:14', { cor: VERM });
   // ---- hospital ----
-  pilula(T(69, 'tres minutos'), T(69, 'agora olha') - .05, '3 MINUTOS NO ZERO', { top: 70, cor: '#FFB060' });
+  adesivo(T(69, 'tres minutos'), T(69, 'agora olha') - .05, '3 MINUTOS', { pos: 'esq', top: 110, cor: '#FFB060', sub: 'NO ZERO' });
   impacto(T(70, 'sessenta e quatro'), T.fim(70) + 1.0, '23.402 DIAS = 64 ANOS', { top: 90, size: 100, cor: VERDE, lento: true });
   adesivo(T(72, 'prendeu'), T(72, 'e a lista') + .3, 'PRESO', { pos: 'dir', top: 110, cor: '#E23A3A', tc: '#fff', sub: 'RAUL FERRAZ · 14.210', som: 'carimbo' });
   pilula(T(72, 'foi publicada'), T(72, 'e o numero') - .05, 'A LISTA FOI PUBLICADA INTEIRA', { top: 70, cor: OURO });
