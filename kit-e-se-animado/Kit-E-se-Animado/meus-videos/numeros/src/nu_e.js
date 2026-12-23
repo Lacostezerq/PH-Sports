@@ -53,7 +53,7 @@ const tw = (t) => (t < tS ? t : t < tE ? tS + (t - tS) * .07 : tS + (tE - tS) * 
 const PJ = [8.9, 3.0], PG = [7.6, 3.35];   // onde o seu Joel e o Guilherme conversam
 function parana(a, b, fn, o = {}) {
   return cena(a, b, { fov: o.fov || 44, bg: '#8A98AA', perto: .05 }, (c) => {
-    const P = D.paranapiacaba(c); const jo = ator(c, E.JOEL, PJ[0], PJ[1], -PI / 2 - .2); jo._num = true; const NJ = numero(c, jo, [[0, 7], [T(52, 'nove'), 9000]], { h: .26 });
+    const P = D.paranapiacaba(c); const jo = ator(c, E.JOEL, PJ[0], PJ[1], -PI / 2 - .2); jo._num = true; const NJ = numero(c, jo, [[0, 7], [T(52, 'nove'), 9000]], { h: .26, dy: .9 });   // acima do boné de maquinista
     const gu = ator(c, E.GU, PG[0], PG[1], PI / 2 + .2); const cn = caneca(), ln = lanterna(); const fC = naMao(c, jo, cn, 'R', [0, -.06, .05]), fL = naMao(c, jo, ln, 'L', [0, -.12, .02]);
     const fum = fumaca(c, 7); const Q = { P, jo, gu, c, cn, ln, tl: a }; const U = fn(Q);
     return (t, k, cm, u) => { Q.tl = tw(t); P.vento(Q.tl, 1); const r = U(t, k, cm, u) || {}; fC(); fL(); cn.rotation.set(0, 0, 0); fum(cn.getWorldPosition(new THREE.Vector3()), Q.tl, jo.root.visible ? .5 : 0); NJ.upd(t); return { ...PARANA, ...r }; }; }); }
@@ -71,7 +71,7 @@ const BLOCO_PARANA = [
   // 515.4 — a porta da casinha abre (antes) e o seu Joel sai com a caneca fumegando e a lanterna acesa; número 7
   [T(50, 'seu') - .05, (a, b) => parana(a, b, ({ P, jo, gu }) => { gu.root.visible = false; return (t, k, cm) => { const tp = a + .1; P.portaCasa(ss(t, tp, .6)); const w = ss(t, tp + .55, 1.3);
     jo.root.visible = t > tp + .4; const jx = lerp(10.1, PJ[0], w), jz = w < .4 ? 2.0 : lerp(2.0, PJ[1], (w - .4) / .6); jo.place(jx, jz, 0, -PI / 2 - .5 * w); jo.pose(w > 0 && w < 1 ? soma(andar(t, { amp: .4 }), { elR: 80, shR: [30, 10], elL: 40 }) : soma(vivo(t, 3, .4), { elR: 80, shR: [30, 10], elL: 40 })); rosto(jo, null, t, 'neutro', { look: [-.3, 0] });
-    move(cm, [7.0, 1.35, 4.9], [7.3, 1.3, 4.6], [10.3, 1.1, 2.0], [9.4, 1.0, 2.6], ss(t, a, b - a)); }; })],
+    move(cm, [7.2, 1.45, 1.2], [7.5, 1.4, 1.5], [10.1, 1.1, 2.0], [9.2, 1.0, 2.3], ss(t, a, b - a)); }; })],
   // 518.3 — por cima do ombro do seu Joel: o Guilherme fala rápido, gesticulando pra direção de Mauá
   [T.ini(51) - .05, (a, b) => parana(a, b, ({ jo, gu }) => (t, k, cm) => { jo.pose(soma(vivo(t, 3, .4), { elR: 80, shR: [30, 10], elL: 40 })); rosto(jo, null, t, 'desconfiado', { look: [-.2, 0] });
     gu.pose(soma(vivo(t, 1, .5), fala(t, 1.2))); rosto(gu, 'gu', t, 'determinado', { look: [.2, .1] });

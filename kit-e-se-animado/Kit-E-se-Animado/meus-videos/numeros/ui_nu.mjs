@@ -15,8 +15,8 @@ export function envUI(W) {
   const AMB = '#FFB02E', VERM = '#E23A3A', GELO = '#8FD8FF';
 
   // ================= TEXTO IMPACTO (branco, contorno preto, tremida + TUM) =================
-  const impacto = (a, b, txt, { top = 150, size = 110, cor = '#FFFFFF', lento = false, som = true } = {}) => {
-    const i = clip('imp', a, b, `<span class="impt" style="font-size:${size}px;color:${cor}">${txt}</span>`, `top:${top}px`);
+  const impacto = (a, b, txt, { top = 150, size = 110, cor = '#FFFFFF', lento = false, som = true, lado = '' } = {}) => {
+    const i = clip('imp', a, b, `<span class="impt" style="font-size:${size}px;color:${cor}">${txt}</span>`, `top:${top}px` + (lado === 'esq' ? ';left:90px;right:auto;width:auto;text-align:left' : ''));
     if (som) SFX.push([a, lento ? 'swell' : 'tum']);
     if (lento) J.push(`tl.fromTo("#${i} .impt",{opacity:0,scale:1.08,filter:"blur(14px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.8,ease:"power2.out"},${f2(a)});`);
     else { J.push(`tl.fromTo("#${i} .impt",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.16,ease:"power4.in"},${f2(a)});`); tremida(`#${i} .impt`, a + .16, 16); }
@@ -233,7 +233,7 @@ var seta=t>=SETA[0]?(t<SETA[1]?(t-SETA[0])*9:.35):null;document.getElementById("
   regra(T(8, 'o numero conta'), T(8, 'a meia-noite') - .05, '1', 'NÚMERO = DIAS DE VIDA', { cor: VERM });
   regra(T(8, 'a meia-noite'), T(8, 'e o numero nao') - .05, '2', 'MEIA-NOITE: TODO MUNDO PERDE 1', { cor: OURO });
   regra(T(8, 'e o numero nao'), T.fim(8) + .3, '3', 'NÚMERO NÃO É DESTINO', { cor: VERDE });
-  impacto(T(9, 'nove dias'), T.fim(9) + .4, '9 DIAS', { top: 90, size: 140, cor: VERM });
+  impacto(T(9, 'nove dias'), T.fim(9) + .4, '9 DIAS', { top: 90, size: 140, cor: VERM, lado: 'esq' });   // de lado: não cobre a cabeça dele
   // ---- Praça da Sé / Bandeirantes ----
   hora(T(10, 0), T(10, 'ele desceu') - .1, '9:20');
   cidade(T(10, 'o mesmo numero'), 9, { d: 3.6 });

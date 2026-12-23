@@ -198,5 +198,5 @@ export const BLOCO_A = seq([
   // 91.5 — "Então eu tenho nove dias...": punho fechado, o reflexo no chão brilhante com o 9 em cima
   [T.ini(9) - .1, (a, b) => salaCena(a, b, (Q) => { const esp = vidro(6, 6, { cor: '#5A7AC0', res: 1024 }); esp.rotation.x = -PI / 2; esp.position.set(0, .012, .4); Q.c.add(esp); const an = new THREE.Mesh(new THREE.RingGeometry(2.9, 3.0, 64), L.basic('#6AF0FF')); an.rotation.x = -PI / 2; an.position.set(0, .014, .4); Q.c.add(an);
     const NG = soNoReflexo(esp, numeroReflexo(Q.c, Q.gu, [[0, 9]], { h: .45, dy: .9 })); return (t, k, cm) => { const g = Q.gu; const f = smooth((t - a - .4) / .6); g.pose(soma({ shR: [40 + 40 * f, 14], elR: 30 + 80 * f, shL: [10, 10], elL: 20, headX: -4, lean: -2 }, vivo(t, 1, .5))); rosto(g, 'gu', t, 'determinado', { look: [0, 0] }); NG.upd(t);
-      move(cm, [.5, 1.55, 3.6], [.3, 1.45, 3.1], [0, -.1, .4], [0, -.25, .4], k); }; }, { mesa: false, gu: [0, .4, 0] })],
+      move(cm, [.6, 2.6, 4.6], [.4, 2.5, 4.2], [0, .05, .4], [0, -.05, .4], k); }; }, { mesa: false, gu: [0, .4, 0], fov: 50 })],
 ], T.ini(10));
