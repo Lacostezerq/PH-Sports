@@ -1,7 +1,7 @@
 // BLOCO A — o ônibus dos números, o freio de mão, a Bianca, o nove no vidro, o flashback da moto e as regras na Sala do Mapa (linhas 0 a 9).
 import * as THREE from 'three';
 import { cena, ator, rosto, fala, soma, vivo, vivoS, clamp, lerp, smooth, easeIO, sprite, seq, move, G, andar, correr, sentado, sentar, ss, treme, ofego,
-  numero, alto, soNoReflexo, numeroReflexo, vidro, ONIBUS, MAPA, fmt } from './nu_comum.js';
+  numero, alto, soNoReflexo, numeroReflexo, vidro, ONIBUS, MAPA, fmt, semColisao } from './nu_comum.js';
 import { onibusDentro, salaCena, holoPessoa, proCeu, blend, senta, mundo, alcanca, naMao } from './nu_base.js';
 import * as L from './nu_lugares.js';
 import * as E from './nu_elenco.js';
@@ -35,6 +35,7 @@ function ladeiraCena(a, b, fn, o = {}) {
     const NV = numero(c, va, [[0, 0]]);
     let amb = null; if (o.amb) { amb = L.ambulancia(); amb.position.set(-2.8, 0, 44); R.g.add(amb); }
     const fum = []; for (let i = 0; i < 26; i++) { const s = sprite('#F4F4F4', 1, 0, false); R.g.add(s); fum.push(s); } const fa = []; for (let i = 0; i < 14; i++) { const s = sprite('#FFB040', .18, 0); R.g.add(s); fa.push(s); }
+    semColisao(bi ? [...gente, bi] : gente, R.g);
     const Q = { R, O, va, ppl, gente, bi, NB, N, NV, amb, c, e: {}, w: R.w };
     const U = fn(Q);
     return (t, k, cm, u) => { const B = busEm(t); O.B.position.set(B.x, 0, B.z); O.B.rotation.y = PI + B.yaw; O.g.anda(t, B.d, 1); O.balanca(t, B.v > .5 ? 1.5 : .3);
@@ -151,7 +152,7 @@ export const BLOCO_A = seq([
     move(cm, Q.w(-5.6, 1.6, 37.4), Q.w(-5.7, 1.6, 37.0), Q.w(-4.2, 1.5, 35.1), Q.w(-5.3, 1.55, 35.0), k); }; })],
   // 54.8 — ela olha pra CIMA da cabeça dele, sorri, vira e some no meio do povo
   [T(4, 'olhou', 2) - .1, (a, b) => ladeiraCena(a, b, (Q) => { const g = ator(Q.c, E.GU_SEM, -4.85, 35.0, -PI / 2); Q.R.g.add(g.root); g.noChao = true; Q.biLivre = true; return (t, k, cm) => { Q.O.U.abre(1); g.place(-4.85, 35.0, .16, -PI / 2); g.pose(soma(ofego(t, .4), vivo(t, 1, .5))); rosto(g, null, t, 'surpreso', { look: [0, 0] });
-    const bi = Q.bi; const tv = T(4, 'e sumiu') - .3; const u = clamp((t - tv) / 2.4); const ang = PI / 2 + PI * smooth(clamp((t - tv) / .6)); bi.place(lerp(-5.5, -7.6, u), lerp(34.8, 37.2, u), .16, ang);
+    const bi = Q.bi; const tv = T(4, 'e sumiu') - .3; const u = clamp((t - tv) / 2.4); const ang = PI / 2 - PI / 2 * smooth(clamp((t - tv) / .6)); bi.place(lerp(-5.5, -5.35, u), lerp(34.8, 41.5, u), .16, ang);
     bi.pose(u > 0 ? andar(t, { amp: .8 }) : soma({ shL: [8, 6], shR: [8, 6], elL: 25, elR: 25 }, vivo(t, 5, .5))); rosto(bi, null, t, t > T(4, 'sorriu') ? 'feliz' : 'neutro', { look: [0, .85], smile: t > T(4, 'sorriu') ? .7 : .2 });
     move(cm, Q.w(-4.35, 1.75, 33.0), Q.w(-4.3, 1.8, 32.8), Q.w(-5.5, 1.7, 34.9), Q.w(-6.4, 1.6, 36.2), k); }; })],
   // 59.5 — o seu Valdir não levantou: maca, ambulância, as portas fecham e o zero some atrás delas

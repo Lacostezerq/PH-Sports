@@ -105,3 +105,18 @@ export const lerpN = (a, b, u) => a + (b - a) * clamp(u);
 /** Número padrão de quem não recebeu número próprio, pelo tempo do vídeo (contador da cidade). Os limites de cada dia são ajustados nos blocos. */
 export const DIAS_CIDADE = [[0, null], [95.4, 9]];
 export function numeroPadrao(t, i) { let v = null; for (const [t0, n] of DIAS_CIDADE) if (t >= t0) v = n; return v === null ? alto(i) : v; }
+
+/** Tira gente de dentro de objetos (lixeira, poste, banco, árvore, ponto): empurra cada pessoa pra fora da caixa do objeto mais perto.
+ *  lista = atores já posicionados (pais quaisquer); raiz = onde procurar os objetos. Objetos grandes (prédio, rua) são ignorados. */
+export function semColisao(lista, raiz, r = .32) {
+  raiz.updateMatrixWorld(true); const caixas = []; const B = new THREE.Box3(), S = new THREE.Vector3();
+  raiz.traverse((n) => { if (!n.isMesh || !n.visible) return; for (let p = n; p; p = p.parent) if (p.userData && p.userData.ator) return;
+    const m = Array.isArray(n.material) ? n.material[0] : n.material; if (m && m.transparent && m.opacity < .5) return;
+    B.setFromObject(n); B.getSize(S); if (S.x > 3.2 || S.z > 3.2 || S.y < .25 || B.min.y > 1.4 || B.max.y < .3) return; caixas.push(B.clone()); });
+  const v = new THREE.Vector3();
+  for (const k of lista) { for (let it = 0; it < 4; it++) { k.root.getWorldPosition(v); let mexeu = false;
+      for (const b of caixas) { if (v.x < b.min.x - r || v.x > b.max.x + r || v.z < b.min.z - r || v.z > b.max.z + r) continue;
+        const dx1 = (b.max.x + r) - v.x, dx2 = v.x - (b.min.x - r), dz1 = (b.max.z + r) - v.z, dz2 = v.z - (b.min.z - r); const mn = Math.min(dx1, dx2, dz1, dz2);
+        if (mn === dx1) v.x += dx1; else if (mn === dx2) v.x -= dx2; else if (mn === dz1) v.z += dz1; else v.z -= dz2; mexeu = true; }
+      if (!mexeu) break; const loc = k.root.parent.worldToLocal(v.clone()); k.root.position.x = loc.x; k.root.position.z = loc.z; k.root.updateMatrixWorld(true); } }
+}
