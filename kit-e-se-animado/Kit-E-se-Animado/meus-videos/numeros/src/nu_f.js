@@ -337,7 +337,20 @@ function onibus2(a, b, fn, o = {}) { const v0 = 8;
       else if (!o.parado) { z = ZP - 60 + v0 * (t - a); vb = 1; }
       Q.R.g.position.z = z; O.g.anda(t, z, 1); O.balanca(t, vb); Q.e.balanca = vb;
       if (bi && !Q.biLivre) { sentaBi(t); bi.pose(senta(t, 4, { shL: [34, 8], shR: [34, 8], elL: 80, elR: 80 })); rosto(bi, null, t, 'neutro'); }
-      const r = U(t, k, cm, u) || {}; if (NB) NB.upd(t); if (NG2) NG2.upd(t); if (PD) PD.upd(t); return { ...ONIBUS, ...r }; }; }, { dia2: true, mochila: false, v: 0, ...o }); }
+      const r = U(t, k, cm, u) || {}; if (bi) afastaCabecas(Q.gu, bi); if (NB) NB.upd(t); if (NG2) NG2.upd(t); if (PD) PD.upd(t); return { ...ONIBUS, ...r }; }; }, { dia2: true, mochila: false, v: 0, ...o }); }
+/** Física: as cabeças grandes dos dois sentados lado a lado não podem se atravessar — inclina o tronco de cada um pro lado oposto até haver folga. */
+const _bx = new THREE.Box3(), _s = new THREE.Vector3(), _cA = new THREE.Vector3(), _cB = new THREE.Vector3(), _p = new THREE.Vector3();
+function cabeca(k, out) { k.root.updateMatrixWorld(true); _bx.setFromObject(k.head); _bx.getCenter(out); _bx.getSize(_s); return Math.max(_s.x, _s.z) / 2; }
+function afastaCabecas(A, B) {
+  if (!A.root.visible || !B.root.visible) return;
+  for (let it = 0; it < 4; it++) {
+    const rA = cabeca(A, _cA), rB = cabeca(B, _cB); const d = Math.hypot(_cA.x - _cB.x, _cA.z - _cB.z), dy = Math.abs(_cA.y - _cB.y);
+    const falta = rA + rB + .03 - d; if (falta <= 0 || dy > rA + rB) return;
+    for (const [k, c] of [[A, _cA], [B, _cB]]) { const base = k.torsoG.rotation.z; k.torsoG.getWorldPosition(_p); const h = Math.max(.25, c.distanceTo(_p));
+      k.torsoG.rotation.z = base + .05; const c2 = new THREE.Vector3(); cabeca(k, c2); const o = k === A ? _cB : _cA; const sg = Math.hypot(c2.x - o.x, c2.z - o.z) > Math.hypot(c.x - o.x, c.z - o.z) ? 1 : -1;
+      k.torsoG.rotation.z = clamp(base + sg * (falta / 2 + .005) / h, -.45, .45); }
+  }
+}
 const zDoor = (Q) => Q.O.U.F + .7;
 const BLOCO_ONIBUS = [
   // 771.4 — "Quinta-feira, 6:52": o ônibus de fora, a câmera entra pela janela e desliza pelo corredor (igual ao começo)
