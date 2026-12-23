@@ -131,4 +131,8 @@ ev(L(77, 'em todas'), torcida(2.5) * .4, .25); ev(L(77, 'trinta'), S(flap(), tum
 ev(L(80, 0) + .2, porta_pneu(), .35); ev(L(80, 0) + .6, motor_onibus(5.0), .3)
 ev(L(80, 'dois') , sino(), .2)
 
+# ---------- foco no número falado: a câmera dá um zoom rápido até o número (lista medida no próprio vídeo) ----------
+for ln in open(os.path.join(AQUI, 'focos.txt')):
+    t_, v_ = ln.split(); ev(float(t_) - .1, S(woosh(.32, 700, 4200) * .7, tique() * .6), .22)
+
 exec(fim_src)
