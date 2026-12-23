@@ -11,6 +11,9 @@ import * as D from './nu_lugD.js';
 import * as E from './nu_elenco.js';
 import { mascara, luva } from './nu_e.js';
 import { sprite } from './efeitos.js';
+import { ceu } from './lugares2.js';
+import { luzToon, ctex, toonTex } from './motor/toon.js';
+import { plano } from './bil_lugares.js';
 import { T } from './tempo.js';
 
 const PI = Math.PI;
@@ -195,8 +198,8 @@ const T_CAP = T(67, 'subiu') + .2;
 function capacete(Q, t) { const { X, cap } = Q; const s0 = .7, s1 = .62; const u = clamp((t - T_CAP) / 1.1); if (t < T_CAP) { cap.visible = false; return; } cap.visible = true;
   const s = lerp(s0, s1, u); const [x, y, z] = X.ptEsc(s, .1); const quica = Math.abs(Math.sin(u * PI * 3)) * (1 - u) * .45; cap.position.set(x, y + .1 + quica, z); cap.rotation.set(u * 9, u * 4, u * 2); if (u >= 1) cap.rotation.set(.35, 1, .25); }
 const posCPR = (Q, t, f = 1) => { const { gu, he } = Q; deita(gu, AD, 5.7); gu.pose({ shL: [10, 30], shR: [10, 30], elL: 10, elR: 10 }); rosto(gu, null, t, 'cansado', { blink: 1 });
-  const peito = gu.torsoG.localToWorld(V3([0, .12, .12])); const rp = Math.hypot(peito.x, peito.z), hx = peito.x * (rp - .62) / rp, hz = peito.z * (rp - .62) / rp; he.root.position.set(hx, TOPO - .26, hz); he.root.rotation.set(0, Math.atan2(peito.x - hx, peito.z - hz), 0); he.noChao = true; if (he.sombra) he.sombra.visible = false;
-  const comp = f * Math.max(0, Math.sin(t * 2 * PI * 1.8)); const base = soma({ hipL: [0, 4], hipR: [0, 4], knL: 95, knR: 95, lean: 32 + 6 * comp }, vivo(t, 3, .1)); const p = peito.clone(); p.y += .05 - .035 * comp; const q = alcanca(he, 'R', [p.x, p.y + .02, p.z], base); alcanca(he, 'L', [p.x, p.y + .05, p.z], q); rosto(he, null, t, 'determinado', { look: [0, -.6] }); return peito; };
+  const peito = gu.torsoG.localToWorld(V3([0, .12, .12])); const rp = Math.hypot(peito.x, peito.z), hx = peito.x * (rp - .74) / rp, hz = peito.z * (rp - .74) / rp; he.root.position.set(hx, TOPO - .26, hz); he.root.rotation.set(0, Math.atan2(peito.x - hx, peito.z - hz), 0); he.noChao = true; if (he.sombra) he.sombra.visible = false;
+  const comp = f * Math.max(0, Math.sin(t * 2 * PI * 1.8)); const base = soma({ hipL: [0, 4], hipR: [0, 4], knL: 95, knR: 95, lean: 24 + 5 * comp }, vivo(t, 3, .1)); const p = peito.clone(); p.y += .05 - .035 * comp; const q = alcanca(he, 'R', [p.x, p.y + .02, p.z], base); alcanca(he, 'L', [p.x, p.y + .05, p.z], q); rosto(he, null, t, 'determinado', { look: [0, -.6] }); return peito; };
 const BLOCO_HELENA = [
   // 710.2 — "dezesseis e onze, a doutora Helena subiu os quinze metros de escada": correndo; o capacete cai e quica degrau abaixo
   [T(67, 'dezesseis', 5) - .05, (a, b) => topoHelena(a, b, (Q) => (t, k, cm) => { const { he, X, gu } = Q; const p1 = rad(AS, 6.0); gu.root.position.set(p1[0], TOPO - .3, p1[2]); gu.root.rotation.y = AS + PI; gu.noChao = true; gu.pose(soma(sentado({ lean: -16, headX: 18, headY: -12 }), vivo(t, 1, .05))); rosto(gu, null, t, 'cansado', { blink: 1 });
@@ -204,7 +207,7 @@ const BLOCO_HELENA = [
     capacete(Q, t); const an = X.ang(s) - .5; move(cm, [Math.sin(an) * 8.5, y + .6, Math.cos(an) * 8.5], [Math.sin(an) * 8.5, y + .6, Math.cos(an) * 8.5], [x, y + .9, z], [x, y + .9, z], 0); return { sat: .8 }; }, { fov: 46 })],
   // 712.6 — o capacete branco parado no degrau (continuidade), a Helena sumindo lá em cima
   [T(67, 'os quinze') - .05, (a, b) => topoHelena(a, b, (Q) => (t, k, cm) => { const { he, X } = Q; capacete(Q, Math.max(t, T_CAP + 2)); const s = lerp(.86, 1, clamp((t - a) / (b - a))); const [x, y, z] = X.ptEsc(Math.min(s, .995)); const [x2, , z2] = X.ptEsc(Math.min(1, s + .01)); he.root.position.set(x, y + .04, z); he.root.rotation.set(0, Math.atan2(x2 - x, z2 - z), 0); he.noChao = true; he.pose(soma({ lean: 18 }, andar(t * 1.7, { amp: .8 }))); rosto(he, null, t, 'medo');
-    Q.gu.root.visible = false; const c0 = Q.cap.position; const pc = X.ptEsc(.6, .25); move(cm, [pc[0], pc[1] + .6, pc[2]], [pc[0], pc[1] + .75, pc[2]], [c0.x, c0.y, c0.z], [x, y + 1, z], ss(t, a + .5, b - a - .5)); return { sat: .8 }; }, { fov: 44 })],
+    Q.gu.root.visible = false; const c0 = Q.cap.position; const pc0 = X.ptEsc(.6, .25), rr = Math.hypot(pc0[0], pc0[2]), f = (rr + 1.8) / rr, pc = [pc0[0] * f, pc0[1], pc0[2] * f]; move(cm, [pc[0], pc[1] + .9, pc[2]], [pc[0], pc[1] + 1.05, pc[2]], [c0.x, c0.y, c0.z], [x, y + 1, z], ss(t, a + .5, b - a - .5)); return { sat: .8 }; }, { fov: 44 })],
   // 714.6 — "trinta compressões no peito, duas respirações": plano médio, com respeito (sem rosto sofrendo); mãos sobrepostas no centro do peito
   [T(67, 'trinta', 2) - .05, (a, b) => topoHelena(a, b, (Q) => (t, k, cm) => { const resp = t > T(67, 'duas') - .1 && t < T(67, 'trinta', 3) - .1; const peito = posCPR(Q, t, resp ? 0 : 1); if (resp) { Q.he.pose(soma(Q.he._ultP || {}, {})); }
     move(cm, rad(AD - .02, 6.15, TOPO + 1.65), rad(AD - .015, 6.15, TOPO + 1.6), [peito.x, TOPO + .35, peito.z], [peito.x, TOPO + .35, peito.z], ss(t, a, b - a)); return { sat: .7, vig: .7 }; }, { fov: 40 })],
@@ -287,4 +290,157 @@ const BLOCO_HOSP = [
     const g = Q.gu.headG.getWorldPosition(new THREE.Vector3()), h = Q.he.headG.getWorldPosition(new THREE.Vector3()); const m = g.clone().lerp(h, .5); move(cm, [m.x + .4, m.y + .1, m.z + 1.9], [m.x + .3, m.y + .1, m.z + 1.6], [m.x, m.y - .05, m.z], [m.x, m.y - .05, m.z], ss(t, a, b - a)); }; }, { fov: 40 })],
 ];
 
-export const BLOCO_F = seq([...BLOCO_VALVULA, ...BLOCO_ZEROS, ...BLOCO_UM, ...BLOCO_HELENA, ...BLOCO_HOSP].sort((x, y) => x[0] - y[0]), T.ini(74) - .05);
+
+// ================================================================= CENA 23 — QUINTA-FEIRA, 6:52, ÔNIBUS 875
+const ZP = 40;                    // onde o ônibus para (rua.z), com a padaria do lado
+const kpF = (K, u) => { let i = 0; while (i + 1 < K.length && u > K[i + 1][0]) i++; if (i + 1 >= K.length) return K[i][1]; const [u0, a] = K[i], [u1, b] = K[i + 1]; const e = smooth((u - u0) / (u1 - u0)); return a.map((v, j) => lerp(v, b[j], e)); };
+/** Imagem da TV da padaria: a repórter em Copacabana e todo mundo atrás com 30. */
+function desenhaCopa(x, W, H, t) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5AAEF2'); g.addColorStop(.42, '#BFE4FA'); g.addColorStop(.43, '#1E7AC8'); g.addColorStop(.55, '#3A9AD8'); g.addColorStop(.56, '#F2D9A2'); g.addColorStop(1, '#E8C88A'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(255,255,255,.8)'; x.lineWidth = 3; for (let k = 0; k < 3; k++) { x.beginPath(); for (let i = 0; i <= W; i += 10) { const y = H * (.47 + k * .03) + Math.sin(i / 30 + t * 2 + k) * 2; i ? x.lineTo(i, y) : x.moveTo(i, y); } x.stroke(); }
+  for (let k = 0; k < 9; k++) { const px = 30 + k * (W - 60) / 8 + Math.sin(t + k) * 4, py = H * (.62 + (k % 3) * .06), sc = .7 + (k % 3) * .2; x.fillStyle = ['#E84A3A', '#2A8AE8', '#F2C21A', '#3AB86A'][k % 4]; x.fillRect(px - 9 * sc, py, 18 * sc, 34 * sc); x.beginPath(); x.arc(px, py - 9 * sc, 10 * sc, 0, PI * 2); x.fillStyle = '#C8946E'; x.fill(); placar2d(x, '30', px, py - 30 * sc, 14 * sc); }
+  // a repórter na frente, de vermelho, microfone
+  const rx = W * .3; x.fillStyle = '#D8202E'; x.fillRect(rx - 34, H * .6, 68, H * .4); x.beginPath(); x.arc(rx, H * .52, 36, 0, PI * 2); x.fillStyle = '#E4BA9A'; x.fill(); x.fillStyle = '#6A3A1E'; x.beginPath(); x.arc(rx, H * .5, 37, PI, 0); x.fill(); x.fillStyle = '#222'; x.fillRect(rx + 30, H * .6, 10, 40); x.beginPath(); x.arc(rx + 35, H * .59, 10, 0, PI * 2); x.fill(); placar2d(x, '30', rx, H * .37, 24);
+  x.fillStyle = '#E8262A'; x.fillRect(0, H * .86, W, H * .14); txt(x, 'AO VIVO · COPACABANA', W / 2, H * .93, 26, '#FFFFFF'); x.fillStyle = '#FF2A2A'; x.beginPath(); x.arc(24, 22, 8, 0, PI * 2); x.fill(); }
+/** Padaria do lado direito da rua (presa na rua, pra passar quando o ônibus anda). */
+function padaria(Q) { const zr = Q.R.g.position.z; Q.R.g.position.z = 0; Q.R.g.updateMatrixWorld(true); const zona = new THREE.Box3(V3([Q.XP - .5, -1, -ZP + .3 - 3.6]), V3([Q.XP + 4, 8, -ZP + .3 + 3.6])); let esc = 0;
+  Q.R.g.traverse((m) => { if (!m.isMesh || !m.visible) return; const bb = new THREE.Box3().setFromObject(m); const sz = bb.getSize(new THREE.Vector3()); if (sz.x > 30 || sz.z > 30) return; if (bb.intersectsBox(zona) && bb.min.x > Q.XP - 1.2) { m.visible = false; esc++; } });
+  Q.R.g.position.z = zr; Q.R.g.updateMatrixWorld(true); console.log('padaria: escondi', esc);
+  const g = new THREE.Group(); Q.R.g.add(g); g.position.set(Q.XP, 0, -ZP + .3); g.rotation.y = -PI / 2;   // frente (+z local) virada pra rua (-x)
+  const parede = toonM('#F2E2C0'); const add = (m, x, y, z) => { m.position.set(x, y, z); g.add(m); return m; };
+  add(new THREE.Mesh(new THREE.BoxGeometry(6, 3.6, .25), parede), 0, 1.8, -3); add(new THREE.Mesh(new THREE.BoxGeometry(.25, 3.6, 3), parede), -3, 1.8, -1.5); add(new THREE.Mesh(new THREE.BoxGeometry(.25, 3.6, 3), parede), 3, 1.8, -1.5);
+  add(new THREE.Mesh(new THREE.BoxGeometry(6.2, .8, .3), toonM('#C8642A')), 0, 3.4, 0); add(new THREE.Mesh(new THREE.BoxGeometry(6, .12, 3), toonM('#D8C8A8')), 0, 3.66, -1.5); add(new THREE.Mesh(new THREE.BoxGeometry(6, .06, 3), toonM('#C8B89A')), 0, .03, -1.5);
+  const pl = tela(2.4, .5, 512); pl.draw((x, W, H) => { x.fillStyle = '#C8642A'; x.fillRect(0, 0, W, H); txt(x, 'PADARIA', W / 2, H / 2, H * .7, '#FFF4D8'); }); add(pl, 0, 3.4, .16);
+  // toldo listrado
+  for (let k = 0; k < 8; k++) { const m = add(new THREE.Mesh(new THREE.BoxGeometry(.75, .04, 1.1), toonM(k % 2 ? '#FFFFFF' : '#2A9A5A')), -2.62 + k * .75, 2.95, .5); m.rotation.x = .35; }
+  add(new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.0, .6), toonM('#8A5A3A')), -.4, .5, -1.2); add(new THREE.Mesh(new THREE.BoxGeometry(4.2, .05, .62), toonM('#E8E4DA')), -.4, 1.03, -1.2);
+  for (let k = 0; k < 5; k++) { const pao = add(new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 6), toonM('#D8A050')), -2 + k * .7, 1.1, -1.2); pao.scale.set(1.6, .7, 1); }
+  const tv = tela(1.3, .75, 512); add(tv, .9, 2.25, -2.85); add(new THREE.Mesh(new THREE.BoxGeometry(1.42, .86, .06), toonM('#14161C')), .9, 2.25, -2.9);
+  // balconista e dois clientes vivos com número
+  const gente = [[-1.4, -1.9, 0], [.6, -.4, PI * .9], [1.8, -.6, -PI * .7]].map(([x, z, ry], i) => { const k = ator(Q.c, E.GENTE(40 + i * 3), 0, 0, 0); g.add(k.root); k.noChao = true; k.place(x, z, 0, ry); k.N = numero(Q.c, k, [[0, [18210, 9033, 24410][i]]]); return k; });
+  return { g, tv, upd: (t) => { tv.draw((x, W, H) => desenhaCopa(x, W, H, t)); gente.forEach((k, i) => { k.pose(soma(i ? { shR: [30, 10], elR: 60 } : { shL: [40, 10], elL: 80, shR: [40, 10], elR: 80 }, vivo(t, i + 2, .8))); rosto(k, null, t, i === 2 ? 'surpreso' : 'neutro', { look: [.6, .2] }); k.N.upd(t); }); } }; }
+/** Ônibus de quinta (dia 2). o.para: [t0, t1] desacelera até parar; o.parado: parado em ZP; o.sai: t em que volta a andar. */
+function onibus2(a, b, fn, o = {}) { const v0 = 8;
+  return onibusDentro(a, b, (Q) => { const { O, c } = Q; const ZG = Q.ZG, SENTA = O.SENTA;
+    sentar(Q.gu, .98, ZG, PI, SENTA);  // ele na janela; o banco do corredor fica livre pra ela
+    // a Bianca (mochila roxa com chaveiro de estrela) — 21.305
+    let bi = null, NB = null; if (o.bianca !== false) { bi = ator(c, E.BIANCA, 0, 0, 0); O.B.add(bi.root); bi.noChao = true; const nAnt = bi.torsoG.children.length; E.mochilaRoxa(bi); bi.moch = bi.torsoG.children[nAnt] || bi.torsoG.children[bi.torsoG.children.length - 1]; NB = numero(c, bi, [[0, 21305]]); }
+    Q.bi = bi; Q.NB = NB; Q.XP = 7.2; const PD = o.padaria !== false ? padaria(Q) : null; Q.PD = PD;
+    // vidro escuro da janela direita (os dois reflexos do final)
+    let espR = null, NG2 = null; if (o.reflexoD) { espR = vidro(1.6, 1.0, { cor: '#6E7890', res: 1024 }); espR.position.set(O.U.W / 2 - .05, 1.55, ZG - .3); espR.rotation.y = -PI / 2; O.g.add(espR); NG2 = soNoReflexo(espR, numeroReflexo(c, Q.gu, [[0, 23402]], { h: .16, dy: .82 })); }
+    Q.espR = espR;
+    const sentaBi = (t) => { sentar(bi, .58, ZG, PI, SENTA); if (bi.moch) { bi.moch.position.set(0, -.02, .26); bi.moch.rotation.set(0, PI, 0); } };
+    Q.sentaBi = sentaBi; Q.wv = (p) => V3(Q.w(p)); const U = fn(Q);
+    return (t, k, cm, u) => {
+      // movimento da rua: andando, freando, parado ou saindo
+      let z = ZP, vb = 0; if (o.para) { const [t0, t1] = o.para, Td = t1 - t0, d = clamp(t - t0, 0, Td); z = ZP - v0 * Td / 2 + v0 * d * (1 - d / (2 * Td)) + (t < t0 ? v0 * (t - t0) : 0); vb = t < t1 ? 1 - d / Td : 0; Q.e.dz = t > t0 && t < t1 + .4 ? 8 * Math.sin(clamp((t - t0) / (Td + .4)) * PI) : 0; }
+      else if (o.sai != null) { const d = Math.max(0, t - o.sai); z = ZP + v0 * d * d / (2 * 2.5) * (d < 2.5 ? 1 : 0) + (d >= 2.5 ? v0 * 1.25 + v0 * (d - 2.5) : 0); vb = clamp(d / 2.5); }
+      else if (!o.parado) { z = ZP - 60 + v0 * (t - a); vb = 1; }
+      Q.R.g.position.z = z; O.g.anda(t, z, 1); O.balanca(t, vb); Q.e.balanca = vb;
+      if (bi && !Q.biLivre) { sentaBi(t); bi.pose(senta(t, 4, { shL: [34, 8], shR: [34, 8], elL: 80, elR: 80 })); rosto(bi, null, t, 'neutro'); }
+      const r = U(t, k, cm, u) || {}; if (NB) NB.upd(t); if (NG2) NG2.upd(t); if (PD) PD.upd(t); return { ...ONIBUS, ...r }; }; }, { dia2: true, mochila: false, v: 0, ...o }); }
+const zDoor = (Q) => Q.O.U.F + .7;
+const BLOCO_ONIBUS = [
+  // 771.4 — "Quinta-feira, 6:52": o ônibus de fora, a câmera entra pela janela e desliza pelo corredor (igual ao começo)
+  [T.ini(74) - .05, (a, b) => onibus2(a, b, (Q) => (t, k, cm) => { const zE = Q.O.assento(6, 1)[1];
+    const kk = [[0, [5.6, 1.95, zE + .4]], [.3, [2.6, 1.9, zE]], [.46, [.9, 2.0, zE]], [.62, [.1, 2.2, zE + .3]], [1, [0, 2.2, -.9]]]; const qq = [[0, [0, 1.6, zE - 1.2]], [.3, [0, 1.6, zE - .9]], [.46, [-.4, 1.6, zE - 3.3]], [.62, [-.1, 1.6, -2.2]], [1, [-.35, 1.5, -3.6]]];
+    const p = Q.wv(kpF(kk, k)), q = Q.wv(kpF(qq, k)); cm.position.copy(p); cm.lookAt(q); }, { bianca: false, fov: 46 })],
+  // 776.2 — a senhora do tricô: 11.037 (três dias a menos, tricotando igual)
+  [T(74, 'sentido') - .05, (a, b) => onibus2(a, b, (Q) => (t, k, cm) => { const h = Q.P.senhora.headG.getWorldPosition(new THREE.Vector3()); move(cm, [h.x + .45, h.y + .15, h.z - .95], [h.x + .3, h.y + .12, h.z - .8], [h.x, h.y + .12, h.z], [h.x, h.y + .2, h.z], ss(t, a, b - a)); }, { bianca: false, fov: 40 })],
+  // 777.4 — "todo mundo com um número diferente de novo": pan pelos passageiros até o motorista novo (16.210)
+  [T(74, 'todo') - .05, (a, b) => onibus2(a, b, (Q) => (t, k, cm) => { const u = ss(t, a, b - a); const p = Q.wv([lerp(-.2, .25, u), 1.85, lerp(2.4, -3.2, u)]); const q = Q.wv([lerp(.9, -.9, u), 1.25, lerp(-1.5, -6.2, u)]); cm.position.copy(p); cm.lookAt(q); }, { bianca: false, fov: 48 })],
+  // 779.7 — "como deveria ser": o ônibus freia no ponto (todo mundo vai pra frente um pouco), a porta abre, ela sobe o degrau
+  [T(74, 'como') - .05, (a, b) => onibus2(a, b, (Q) => { Q.biLivre = true; const { bi, O } = Q; const t0 = T(74, 'e no') - .3;
+    return (t, k, cm) => { O.U.abre(ss(t, a + 1.0, .6)); const u = clamp((t - t0) / 1.6); const zD = zDoor(Q);
+      const x = lerp(2.1, .55, smooth(u)), y = u < .3 ? 0 : u < .7 ? lerp(0, .2, (u - .3) / .4) : lerp(.2, L.PISO_ON, (u - .7) / .3); bi.place(x, zD + .05 * u, y, -PI / 2 + (u > .8 ? (u - .8) * 5 * PI / 2 : 0)); bi.pose(t < t0 ? soma(vivo(t, 4, .8), { shR: [20, 8] }) : andar(t, { amp: .6 })); rosto(bi, null, t, 'neutro', { look: [-.3, 0] });
+      cm.position.copy(Q.wv([-.15, 1.95, zD + 2.6])); cm.lookAt(Q.wv([.8, 1.0, zD])); }; }, { para: [T(74, 'como') - .05, T(74, 'como') + 1.0], fov: 44 })],
+  // 782.0 — "sentou uma menina de mochila roxa": ela passa pelo corredor, tira a mochila das costas e senta do lado dele
+  [T(74, 'sentou') - .05, (a, b) => onibus2(a, b, (Q) => { Q.biLivre = true; const { bi, O, gu } = Q; const zD = zDoor(Q), ZG = Q.ZG; const tS = T.ini(75) - .5;
+    return (t, k, cm) => { O.U.abre(1 - ss(t, a + 1.2, .6)); const u = clamp((t - a) / (tS - .5 - a));
+      if (t < tS - .5) { const zz = lerp(zD + .3, ZG - .05, smooth(u)); bi.place(lerp(.05, 0, u), zz, L.PISO_ON, 0); bi.pose(andar(t, { amp: .55 })); bi.moch.position.set(0, .28, -.22); bi.moch.rotation.set(0, 0, 0); }
+      else { const s = ss(t, tS - .5, .5); bi.place(lerp(0, .58, s), ZG, L.PISO_ON + (O.SENTA - L.PISO_ON) * 0, lerp(0, PI, s)); if (s >= 1) Q.sentaBi(t); bi.pose(s < 1 ? soma(andar(t, { amp: .2 }), { shL: [60, 10], elL: 70 }) : senta(t, 4, { shL: [34, 8], shR: [34, 8], elL: 80, elR: 80 })); if (s >= 1) { bi.moch.position.set(0, -.02, .26); bi.moch.rotation.set(0, PI, 0); } }
+      rosto(bi, null, t, 'neutro', { look: [.2, 0] }); rosto(gu, null, t, 'neutro', { look: [-.4, 0] });
+      cm.position.copy(Q.wv([-.5, 1.62, ZG - 1.55])); cm.lookAt(Q.wv([.35, 1.05, ZG - .3])); }; }, { parado: true, fov: 46 })],
+  // 784.2 — BIANCA: "Bianca, quadragésima quarta. Você foi bem, entregador, mas olha a TV da padaria" (aponta com o queixo pra janela)
+  [T.ini(75) - .05, (a, b) => onibus2(a, b, (Q) => (t, k, cm) => { const { bi, gu } = Q; const q = ss(t, T(75, 'olha') - .2, .4); bi.pose(senta(t, 4, { shL: [34, 8], shR: [34, 8], elL: 80, elR: 80, headY: lerp(-25, 35, q), headX: -4 * q })); rosto(bi, 'bi', t, t < T(75, 'voce') ? 'neutro' : 'feliz', { look: [lerp(-.5, .6, q), 0] });
+    gu.pose(senta(t, 1, { shL: [30, 6], shR: [30, 6], elL: 70, elR: 70, headY: lerp(30, 70, q) })); rosto(gu, null, t, t < T(75, 'voce') ? 'surpreso' : 'feliz', { look: [.3 + q * .4, 0] });
+    const ZG = Q.ZG; move(cm, Q.wv([.74, 1.78, ZG - 1.7]).toArray(), Q.wv([.76, 1.74, ZG - 1.55]).toArray(), Q.wv([.78, 1.2, ZG]).toArray(), Q.wv([.78, 1.2, ZG]).toArray(), ss(t, a, b - a)); }, { parado: true, fov: 40 })],
+  // 788.7 — a TV da padaria pela janela: Copacabana ao vivo
+  [T(75, 'a tv') - .05, (a, b) => onibus2(a, b, (Q) => (t, k, cm) => { const { bi, gu } = Q; bi.pose(senta(t, 4, { headY: 40 })); gu.pose(senta(t, 1, { headY: 75 })); const tv = Q.PD.tv.getWorldPosition(new THREE.Vector3()); const p0 = Q.wv([1.0, 1.62, Q.ZG + .65]);
+    move(cm, p0.toArray(), [lerp(p0.x, tv.x, .45), lerp(p0.y, tv.y, .45), lerp(p0.z, tv.z, .45)], [tv.x, tv.y - .2, tv.z], [tv.x, tv.y, tv.z], ss(t, a, b - a)); return { blur: 0 }; }, { parado: true, fov: 40 })],
+  // 790.1 — REPÓRTER na TV: "Bom dia, eu tô aqui em Copacabana" (a câmera mergulha na tela)
+  [T.ini(76) - .05, (a, b) => onibus2(a, b, (Q) => (t, k, cm) => { const tv = Q.PD.tv.getWorldPosition(new THREE.Vector3()); const n = V3([0, 0, 1]).applyQuaternion(Q.PD.tv.getWorldQuaternion(new THREE.Quaternion()));
+    move(cm, [tv.x + n.x * 1.6, tv.y, tv.z + n.z * 1.6], [tv.x + n.x * .55, tv.y, tv.z + n.z * .55], [tv.x, tv.y, tv.z], [tv.x, tv.y, tv.z], ss(t, a, b - a)); return { flash: ss(t, b - .35, .3) * .8 }; }, { parado: true, fov: 40 })],
+];
+
+
+// ---------------------------------------------------------------- Copacabana (3D): areia, mar, calçadão de ondas, prédios, palmeiras, barracas, todo mundo com 30
+const CEU_PRAIA = [[0, '#2E8AE4'], [.42, '#86C8F4'], [.52, '#E8F6FC'], [1, '#C8E0EA']];
+function copa(a, b, fn, o = {}) {
+  return cena(a, b, { fov: o.fov || 44, bg: '#86C8F4', perto: .1 }, (c) => {
+    ceu(c, CEU_PRAIA, 320); luzToon(c, { r: 45, pos: [-20, 32, 18], ki: 2.4, hemi: 1.4, target: [0, 0, 6], key: '#FFF4DC' }); c.fog = new THREE.Fog('#D8ECF6', 70, 240);
+    const g = new THREE.Group(); c.add(g); const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); t.needsUpdate = true; return t; };
+    // areia (z -2 a 36), mar (z > 34), calçadão de ondas pretas e brancas (z -8 a -2), avenida, prédios
+    g.add(plano(260, 40, toonM('#F2D9A2'), 0, 0, 16, -PI / 2));
+    const mar = plano(260, 120, toonM('#2A8ED8'), 0, .03, 96, -PI / 2); g.add(mar);
+    const espumas = []; for (let k = 0; k < 4; k++) { const m = plano(260, .35, basicM('#F4FBFF', { transparent: true, opacity: .85 }), 0, .05, 36 + k * 3, -PI / 2); g.add(m); espumas.push(m); }
+    const onda = ctex(512, 256, (x, W, H) => { x.fillStyle = '#F4F2EC'; x.fillRect(0, 0, W, H); x.fillStyle = '#1A1A1E'; for (let k = 0; k < 2; k++) { x.beginPath(); for (let i = 0; i <= W; i += 4) { const y = H * (.25 + k * .5) + Math.sin(i / W * PI * 2) * H * .18; i ? x.lineTo(i, y) : x.moveTo(i, y); } for (let i = W; i >= 0; i -= 4) { const y = H * (.25 + k * .5) + Math.sin(i / W * PI * 2) * H * .18 + H * .2; x.lineTo(i, y); } x.closePath(); x.fill(); } });
+    g.add(plano(260, 6, toonTex(rep(onda, 52, 2)), 0, .02, -5, -PI / 2));
+    g.add(plano(260, 9, toonM('#3A3C44'), 0, .01, -12.5, -PI / 2)); for (let k = -26; k < 26; k++) g.add(plano(2.2, .15, basicM('#F4F4F0'), k * 5, .015, -12.5, -PI / 2));
+    const cores = ['#F2EDE2', '#E8D2B0', '#D8E4EE', '#F2C8A8', '#C8D8C8', '#EAE0F0'];
+    for (let k = -9; k <= 9; k++) { const w = 8 + (k * 7 % 3 + 3) % 3 * 1.5, h = 16 + ((k * 13) % 5 + 5) % 5 * 5; const pr = B.predioFundo(w, h, 9, cores[(k + 9) % cores.length], k + 20); pr.position.set(k * 10.5, 0, -22); g.add(pr); }
+    for (let k = -8; k <= 8; k++) { const pm = B.palmeira(6.5 + (k % 3), k + 5); pm.position.set(k * 7.5 + 2, 0, -9.7); g.add(pm); }
+    const BAR = [[-9, 16], [-3, 19], [5, 15], [11, 18], [17, 15], [-15, 18], [24, 18], [-21, 15]]; BAR.forEach(([x, z], i) => { const br = B.barraca(['#E2443A', '#F2C21A', '#2A8AE8', '#3AB86A'][i % 4], i); br.position.set(x, 0, z); g.add(br); });
+    // gente: na areia, no calçadão (andando), perto da água — longe da repórter, das barracas e da câmera
+    const REP = [0, 1.2]; const livre = ([x, z]) => Math.hypot(x - REP[0], z - REP[1]) > 2.4 && !(Math.abs(x) < 2.2 && z < 1.5) && BAR.every(([bx, bz]) => Math.hypot(x - bx, z - bz) > 1.4);
+    const pts = [...grade(-22, 3.5, 15, 4, 3.1, 3.6, PI, ['parado', 'celular', 'parado', 'anda']), ...grade(-24, -6.4, 16, 2, 3.2, 2.6, PI / 2, ['anda']), ...grade(-20, 26, 12, 2, 3.5, 3, 0, ['parado', 'festa'])].filter(livre);
+    const M = multidao(c, pts, () => [[0, 30]], { seed: 500, h: .3, giro: .9, emo: (t, i) => (i % 3 ? 'neutro' : 'feliz') });
+    // a repórter de vermelho com microfone
+    const re = ator(c, E.REPORTER, REP[0], REP[1], PI); const NR = numero(c, re, [[0, 30]], { h: .26 });
+    const mic = new THREE.Group(); mic.add(new THREE.Mesh(new THREE.CylinderGeometry(.014, .011, .16, 10), toonM('#1A1A1E'))); const cab = new THREE.Mesh(new THREE.SphereGeometry(.03, 12, 8), toonM('#2A2A30')); cab.position.y = .09; mic.add(cab); c.add(mic); const fMic = naMao(c, re, mic, 'R', [0, .02, .02], [0, 0, 0]);
+    const Q = { c, M, re, NR, mar, REP }; const U = fn(Q);
+    return (t, k, cm, u) => { espumas.forEach((m, i) => { m.position.z = 34 + ((t * .6 + i * 1.7) % 6); m.material.opacity = .85 * (1 - ((t * .6 + i * 1.7) % 6) / 6); });
+      re.pose(soma({ shR: [70, -24], elR: 112, shL: [16, 9], elL: 30, headX: -2 }, vivo(t, 7, .8))); rosto(re, o.fala ? 're' : null, t, 'feliz', { look: [0, 0] }); fMic(); M.upd(t); NR.upd(t);
+      const r = U(t, k, cm, u) || {}; return { ...SE, tint: '#FFF6E2', ...r }; }; }); }
+const BLOCO_COPA = [
+  // 792.2 — "onde o movimento de turistas é recorde": a repórter, de vermelho, microfone, mar e areia atrás (o 30 em cima dela também)
+  [T(76, 'onde') - .05, (a, b) => copa(a, b, (Q) => (t, k, cm) => { const h = Q.re.headG.getWorldPosition(new THREE.Vector3()); move(cm, [h.x + .5, h.y + .02, h.z - 2.4], [h.x + .3, h.y + .02, h.z - 2.0], [h.x, h.y - .1, h.z], [h.x, h.y - .05, h.z], ss(t, a, b - a)); return { flash: .8 * (1 - ss(t, a, .4)) }; }, { fala: true, fov: 40 })],
+  // 795.4 — "E atrás da repórter": a câmera sobe por cima dela e revela a praia inteira, todo mundo com 30
+  [T.ini(77) - .05, (a, b) => copa(a, b, (Q) => (t, k, cm) => { move(cm, [.5, 1.6, -1.2], [3, 7.5, -9.5], [0, 1.3, 1.2], [0, 1, 12], ss(t, a, b - a)); }, { fov: 46 })],
+  // 796.8 — "na areia, no calçadão": travelling baixo pela areia e pelo calçadão
+  [T(77, 'na areia') - .05, (a, b) => copa(a, b, (Q) => (t, k, cm) => { const u = ss(t, a, b - a); move(cm, [-10, 1.0, 1.4], [-4, 1.1, -1.6], [-10, 1.2, 6], [-4, 1.1, -6], u); }, { fov: 48 })],
+  // 798.4 — "em todas as pessoas, o mesmo número": aérea da praia, um mar de 30
+  [T(77, 'em todas') - .05, (a, b) => copa(a, b, (Q) => (t, k, cm) => { move(cm, [-24, 20, -14], [-12, 17, -16], [0, 0, 10], [4, 0, 10], ss(t, a, b - a)); }, { fov: 48 })],
+  // 801.2 — "trinta": três números de perto, um depois do outro
+  [T(77, 'trinta') - .05, (a, b) => copa(a, b, (Q) => { const sel = Q.M.L.filter((k) => k.z0 > 3 && k.z0 < 9).slice(2, 5); return (t, k, cm) => { const i = Math.min(sel.length - 1, Math.floor(clamp((t - a) / (b - a)) * sel.length)); const h = sel[i].headG.getWorldPosition(new THREE.Vector3()); cm.position.set(h.x + .35, h.y + .4, h.z - 1.9); cm.lookAt(h.x, h.y + .28, h.z); return { flash: .4 * (1 - ss(t, a, .25)) }; }; }, { fov: 40 })],
+];
+// de volta ao ônibus: "e dessa vez o Ferraz não é o único que sabe", o CTA, o ônibus volta a andar e os dois reflexos
+const pBi = (Q, t, extra = {}) => Q.bi.pose(senta(t, 4, { shL: [34, 8], shR: [34, 8], elL: 80, elR: 80, ...extra }));
+const camFrente = (Q, t, a, b, dz = 0) => { const h = Q.gu.headG.getWorldPosition(new THREE.Vector3()); const p0 = Q.wv([.85, 1.74, Q.ZG - 1.05 + dz]); return [p0, h]; };
+const BLOCO_FIM = [
+  // 801.9 — BIANCA "E dessa vez, o Ferraz não é o único que sabe": ela vira e olha pra ele (perfil dos dois)
+  [T.ini(78) - .05, (a, b) => onibus2(a, b, (Q) => (t, k, cm) => { const q = ss(t, a + .2, .5); pBi(Q, t, { headY: lerp(30, -60, q) }); rosto(Q.bi, 'bi', t, 'feliz', { look: [-.6 * q, 0] }); Q.gu.pose(senta(t, 1, { headY: lerp(70, 40, q) })); rosto(Q.gu, null, t, 'feliz', { look: [.3, 0] });
+    const ZG = Q.ZG; move(cm, Q.wv([-.15, 1.72, ZG - 1.25]).toArray(), Q.wv([-.1, 1.7, ZG - 1.1]).toArray(), Q.wv([.78, 1.25, ZG]).toArray(), Q.wv([.78, 1.25, ZG]).toArray(), ss(t, a, b - a)); }, { parado: true, fov: 38 })],
+  // 805.2 — GUILHERME vira pra câmera: "E aí, se fosse você, você teria entrado naquele helicóptero?"
+  [T.ini(79) - .05, (a, b) => onibus2(a, b, (Q) => (t, k, cm) => { const q = ss(t, a, .5); Q.gu.pose(soma(senta(t, 1, { headY: lerp(-40, 0, q), shR: [lerp(30, 70, q), 14], elR: lerp(70, 90, q) }), vivo(t, 1, .5))); rosto(Q.gu, 'gu', t, 'feliz', { look: [0, 0] }); pBi(Q, t, { headY: -40 }); rosto(Q.bi, null, t, 'feliz', { look: [-.5, 0] });
+    const [p0, h] = camFrente(Q, t); move(cm, p0.toArray(), [p0.x, p0.y, p0.z + .2], [h.x, h.y - .05, h.z], [h.x, h.y - .05, h.z], ss(t, a, b - a)); }, { parado: true, fov: 40 })],
+  // 809.0 — "quem comentou VAI lá no meio mudou de ideia": balões VAI/FICA voando em volta dele
+  [T(79, 'eu quero') - .05, (a, b) => onibus2(a, b, (Q) => { const bs = []; for (let i = 0; i < 6; i++) { const m = balao(i % 2 ? 'FICA' : 'VAI'); Q.c.add(m); bs.push(m); } return (t, k, cm) => { Q.gu.pose(soma(senta(t, 1, { shR: [100, 20], elR: 60, headX: -6 }), vivo(t, 1, .7))); rosto(Q.gu, 'gu', t, 'desconfiado', { look: [0, 0] }); pBi(Q, t, { headY: -40 });
+    const [p0, h] = camFrente(Q, t); move(cm, p0.toArray(), [p0.x - .05, p0.y, p0.z + .15], [h.x, h.y - .05, h.z], [h.x, h.y - .05, h.z], ss(t, a, b - a)); cm.updateMatrixWorld();
+    bs.forEach((m, i) => { const ap = ss(t, T(79, 'vai') - .3 + i * .12, .3); const ang = i / 6 * PI * 2 + t * .4; m.position.copy(cm.localToWorld(V3([Math.cos(ang) * .38, Math.sin(ang) * .2 + .02, -1.0]))); m.quaternion.copy(cm.quaternion); m.scale.setScalar(ap * (.9 + .1 * Math.sin(t * 5 + i))); m.visible = ap > .01; }); }; }, { parado: true, fov: 40 })],
+  // 812.2 — "comenta RIO": aponta pra baixo (pros comentários)
+  [T(79, 'comenta') - .05, (a, b) => onibus2(a, b, (Q) => (t, k, cm) => { const p = ss(t, a, .35); Q.gu.pose(soma(senta(t, 1, { shR: [lerp(40, 75, p), 10], elR: lerp(80, 10, p), headX: 8 * p }), vivo(t, 1, .5))); rosto(Q.gu, 'gu', t, 'feliz', { look: [0, -.2 * p] }); pBi(Q, t, { headY: -40 });
+    const [p0, h] = camFrente(Q, t); move(cm, [p0.x, p0.y, p0.z - .1], [p0.x, p0.y - .02, p0.z], [h.x, h.y - .1, h.z], [h.x, h.y - .14, h.z], ss(t, a, b - a)); }, { parado: true, fov: 42 })],
+  // 815.4 — "e se inscreve": aperta o botão de inscrever (vermelho, sem marca), que afunda
+  [T(79, 'e se') - .05, (a, b) => onibus2(a, b, (Q) => { const bt = botaoInscrever(); Q.c.add(bt); return (t, k, cm) => { const base = senta(t, 1, { headX: 4 }); const BP = Q.wv([.98, 1.25, Q.ZG - .4]); bt.position.copy(BP); bt.lookAt(BP.x, BP.y, BP.z - 1); bt.rotateX(.4);
+      const pr = ss(t, a + .3, .35) * (1 - ss(t, a + 1.6, .4)); const alvo = BP.clone().add(V3([0, .02, .03])); Q.gu.pose(base); const pz = pr > .05 ? alcanca(Q.gu, 'R', [alvo.x, alvo.y + .08 * (1 - pr), alvo.z], base) : base; Q.gu.pose(soma(pz, vivo(t, 1, .3))); bt.botao.position.z = -.025 * ss(t, a + .55, .1) * (1 - ss(t, a + 1.0, .2));
+      rosto(Q.gu, 'gu', t, 'feliz', { look: [0, 0] }); pBi(Q, t, { headY: -30 }); rosto(Q.bi, null, t, 'feliz', { look: [-.4, -.2] });
+      const [p0, h] = camFrente(Q, t); move(cm, p0.toArray(), [p0.x, p0.y + .05, p0.z + .12], [h.x, h.y - .16, h.z - .15], [h.x, h.y - .14, h.z - .15], ss(t, a, b - a)); }; }, { parado: true, fov: 44 })],
+  // 819.4 — "O Rio de Janeiro tem seis milhões de pessoas": o ônibus volta a andar; de fora, passando pela padaria (a TV ainda com os 30)
+  [T.ini(80) - .05, (a, b) => onibus2(a, b, (Q) => (t, k, cm) => { pBi(Q, t, { headY: 30 }); Q.gu.pose(senta(t, 1, { headY: 60 })); cm.position.copy(Q.wv([3.6, 1.5, 5.5])); cm.lookAt(Q.wv([0, 1.6, -2.5])); }, { sai: T.ini(80) + .2, fov: 46 })],
+  // 822.1 — "trinta dias, e agora são dois que conseguem ver": luz dourada, os dois de perfil e os dois reflexos no vidro escuro
+  [T(80, 'trinta') - .05, (a, b) => onibus2(a, b, (Q) => (t, k, cm) => { pBi(Q, t, { headY: 70 }); rosto(Q.bi, null, t, 'feliz', { look: [.6, 0] }); Q.gu.pose(senta(t, 1, { headY: 80 })); rosto(Q.gu, null, t, 'feliz', { look: [.6, 0] });
+    const ZG = Q.ZG; move(cm, Q.wv([-.3, 1.58, ZG + 1.75]).toArray(), Q.wv([-.25, 1.56, ZG + 1.6]).toArray(), Q.wv([1.3, 1.5, ZG - .45]).toArray(), Q.wv([1.3, 1.5, ZG - .45]).toArray(), ss(t, a, b - a));
+    return { tint: '#FFE2B0', bloom: .6, exposure: 1.08 - .9 * ss(t, 824.2, .6) }; }, { sai: T.ini(80) - 3, reflexoD: true, padaria: false, fov: 34 })],
+];
+
+export const BLOCO_F = seq([...BLOCO_VALVULA, ...BLOCO_ZEROS, ...BLOCO_UM, ...BLOCO_HELENA, ...BLOCO_HOSP, ...BLOCO_ONIBUS, ...BLOCO_COPA, ...BLOCO_FIM].sort((x, y) => x[0] - y[0]), 824.85);
