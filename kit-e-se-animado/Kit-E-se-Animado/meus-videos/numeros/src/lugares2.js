@@ -15,7 +15,9 @@ const parede = (cor, a = 1, b = 1) => toonTex(rep(reboco(cor), a, b));
 /** Céu em degradê (esfera grande, sem luz). */
 export function ceu(c, cores, r = 220) {
   const t = ctex(8, 512, (x) => { const g = x.createLinearGradient(0, 0, 0, 512); cores.forEach(([a, b]) => g.addColorStop(a, b)); x.fillStyle = g; x.fillRect(0, 0, 8, 512); });
-  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, depthWrite: false })); m.renderOrder = -10; c.add(m); return m;
+  const m = new THREE.Mesh(new THREE.SphereGeometry(Math.min(r, 350), 24, 16), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, depthWrite: false })); m.renderOrder = -10; m.frustumCulled = false;
+  // o céu anda junto com a câmera (a câmera só enxerga até 400 m; sem isso a esfera era cortada e aparecia um buraco no céu)
+  m.onBeforeRender = (r2, sc, cam) => { m.position.copy(cam.position); m.updateMatrixWorld(true); }; c.add(m); return m;
 }
 const CEUS = {
   tarde: [[0, '#5A7AB8'], [.38, '#E89A62'], [.5, '#F7C98A'], [.56, '#F2B070'], [1, '#C8946A']],

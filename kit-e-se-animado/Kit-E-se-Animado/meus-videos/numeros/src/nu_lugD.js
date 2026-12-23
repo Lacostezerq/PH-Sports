@@ -89,7 +89,7 @@ export function complexo(c, o = {}) {
   const g = new THREE.Group(); c.add(g);
   g.add(plano(1400, 1400, toonTex(rep(calcada(), 280, 280), { color: '#C8C4BC' }), 0, 0, 0, -PI / 2));
   // muro do perímetro (portão na frente, z = 34)
-  for (const [x, z, w, d] of [[-27.5, 34, 53, .4], [31.5, 34, 45, .4], [-54, 0, .4, 68], [54, 0, .4, 68], [0, -34, 108, .4]]) g.add(bx(w, 3, d, '#D8D2C4', x, 1.5, z));
+  for (const [x, z, w, d] of [[-27.5, 34, 53, .4], [15, 34, 12, .4], [39.75, 34, 28.5, .4], [-54, 0, .4, 68], [54, 0, .4, 68], [-16.75, -34, 74.5, .4], [39.75, -34, 28.5, .4]]) g.add(bx(w, 3, d, '#D8D2C4', x, 1.5, z));
   const tanques = [];
   const tanque = (x, z, r, h, num) => { const t = new THREE.Group(); t.position.set(x, 0, z); g.add(t); t.add(cyl(r, r, h, '#F2F4F6', 0, h / 2, 0, { seg: 40, out: .03 })); const top = tm(new THREE.SphereGeometry(r, 40, 12, 0, PI * 2, 0, PI / 2), '#E8EAEE'); top.scale.y = .18; top.position.y = h; t.add(top);
     for (let k = 1; k < 4; k++) t.add(tm(new THREE.TorusGeometry(r + .02, .05, 6, 48), '#C8CCD4', { rot: [PI / 2, 0, 0], pos: [0, h * k / 4, 0] }));
@@ -144,7 +144,7 @@ export function complexo(c, o = {}) {
   const sala = new THREE.Group(); sala.position.set(-16, 0, 20); g.add(sala); sala.add(rb(10, 4, 7, '#E8E4DC', 0, 2, 0, { r: .05, out: .02 })); sala.add(bx(10.05, .5, 7.05, '#2A6AB8', 0, 3.4, 0));
   for (const z of [-2.2, 2.2]) { const j = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.1), toon('#3A5A7A')); j.position.set(5.01, 2.2, z); j.rotation.y = PI / 2; sala.add(j); }
   const ps = new THREE.Group(); ps.position.set(5.02, 0, -.55); sala.add(ps); ps.add(rb(.06, 2.1, 1.1, '#8A9098', 0, 1.05, .55, { r: .02 })); ps.add(cyl(.03, .03, .14, '#2A2A30', .07, 1.0, .95, { rot: [0, 0, PI / 2], seg: 8 }));
-  sala.add(new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.1), basic('#101218'))).position.set(5.005, 1.05, 0); sala.children.at(-1).rotation.y = PI / 2;
+  { const pv = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.1), basic('#101218')); pv.position.set(5.005, 1.05, 0); pv.rotation.y = PI / 2; sala.add(pv); }
   const portaSala = (u) => { ps.rotation.y = -u * 1.6; };
   const MESA = [-8.6, 22.6]; const mesa = new THREE.Group(); mesa.position.set(MESA[0], 0, MESA[1]); g.add(mesa); mesa.add(rb(2.0, .07, .9, '#E8E8EE', 0, .76, 0, { r: .02, out: .01 })); for (const [x, z] of [[-.9, -.38], [.9, -.38], [-.9, .38], [.9, .38]]) mesa.add(cyl(.03, .03, .74, '#8A8E96', x, .37, z, { seg: 6 }));
   // portaria com cancela (barra gira pra cima) + guarita
@@ -157,7 +157,7 @@ export function complexo(c, o = {}) {
   for (let i = 0; i < 10; i++) { const p = predioFundo(10, 10 + (i * 5) % 14, 8, ['#C8B89A', '#B8C8D8', '#D8C0B0'][i % 3], i + 70); p.position.set(-60 + i * 13, 0, 56); g.add(p); }
   // holofotes de noite / tempestade (cabos balançando)
   const holo = []; if (!dia) for (const [x, z] of [[-10, -4], [10, 6], [16, -14], [-6, 14]]) { const p = new THREE.Group(); p.position.set(x, 0, z); g.add(p); p.add(cyl(.12, .16, 14, '#4A4A54', 0, 7, 0, { seg: 8 })); const lm = rb(1.2, .5, .4, '#F4F4F0', 0, 14, 0, { r: .05 }); lm.material = emis('#FFFFFF', 2); p.add(lm);
-    const sl = new THREE.SpotLight(noite ? '#F4F8FF' : '#E8D8FF', 80, 50, .7, .5, 1.2); sl.position.set(0, 13.8, 0); sl.target.position.set(-x * .4, 0, -z * .4); p.add(sl, sl.target); holo.push(p); }
+    const sl = new THREE.SpotLight(noite ? '#F4F8FF' : '#E8D8FF', 30, 45, .7, .5, 1.3); sl.position.set(0, 13.8, 0); sl.target.position.set(-x * .4, 0, -z * .4); p.add(sl, sl.target); holo.push(p); }
   const cabos = []; for (let i = 0; i < 4; i++) { const cb = cyl(.025, .025, 9, '#1A1A1E', 0, 0, 0, { seg: 4 }); cb.position.set(-30 + i * 2.2, 10, 30); g.add(cb); cabos.push(cb); }
   const vento = (t, f = 1) => cabos.forEach((cb, i) => { cb.rotation.z = Math.sin(t * 2.4 + i) * .2 * f; cb.rotation.x = Math.cos(t * 1.7 + i) * .1 * f; });
   return { g, T4, TQ4, TOPO, tanques, ptEsc, ang, NDEG, vol, val, AV, VOL: [vx, TOPO + 1.0, vz], RACHA, vapor, chapa, raioX, vagoes, valvs, portaSala, MESA, cancela, PORT, PONTO, SALA: [-16, 20], vento };
@@ -207,14 +207,14 @@ export function paranapiacaba(c) {
     const jan = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .8), emis('#FFD890', .5)); jan.position.set(0, 3.4, 2.59); jan.rotation.y = PI; L0.add(jan); locos.push(L0); return L0; };
   loco(-7, -8, '#6A1A1A'); loco(-2.5, -24, '#1A3A6A'); const J = loco(2.5, -6, '#2A5A3A'); loco(7, -14, '#6A4A1A'); loco(-2.5, 12, '#4A4A52');
   // escadinha da cabine (lado +x da locomotiva do seu Joel) + porta da cabine
-  const ESC = new THREE.Group(); ESC.position.set(2.5 + 1.32, 0, -6 + 3.2); g.add(ESC); for (let k = 0; k < 6; k++) ESC.add(bx(.36, .05, .26, '#8A8E96', .12, .3 + k * .42, 0)); for (const z of [-.2, .2]) ESC.add(cyl(.025, .025, 3, '#E8C21A', .3, 1.7, z, { seg: 6 }));
-  const pc = new THREE.Group(); pc.position.set(2.5 + 1.31, 2.6, -6 + 3.2 - .45); g.add(pc); pc.add(rb(.05, 1.8, .9, '#2A5A3A', 0, .9, .45, { r: .02 })); g.add(new THREE.Mesh(new THREE.PlaneGeometry(.9, 1.8), basic('#14140E'))).position.set(2.5 + 1.305, 3.5, -6 + 3.2); g.children.at(-1).rotation.y = PI / 2;
-  const portaCab = (u) => { pc.rotation.y = u * 1.6; };
+  const ESC = new THREE.Group(); ESC.position.set(2.5 + 1.32, 0, -6 + 3.2); g.add(ESC); for (let k = 0; k < 6; k++) ESC.add(bx(.36, .05, .7, '#8A8E96', .12, .3 + k * .42, 0)); for (const z of [-.42, .42]) ESC.add(cyl(.025, .025, 3, '#E8C21A', .08, 1.7, z, { seg: 6 }));
+  const pc = new THREE.Group(); pc.position.set(2.5 + 1.31, 2.6, -6 + 3.2 - .45); g.add(pc); pc.add(rb(.05, 1.8, .9, '#2A5A3A', 0, .9, .45, { r: .02 })); { const pv = new THREE.Mesh(new THREE.PlaneGeometry(.9, 1.8), basic('#14140E')); pv.position.set(2.5 + 1.305, 3.5, -6 + 3.2); pv.rotation.y = PI / 2; g.add(pv); }
+  const portaCab = (u) => { pc.rotation.y = -u * 1.5; };
   // casinha de plantão (porta virada pros trilhos) + lampião
   const CAS = [12, 2]; const cas = new THREE.Group(); cas.position.set(CAS[0], 0, CAS[1]); g.add(cas); cas.add(rb(3.4, 2.7, 3.2, '#D8C8A0', 0, 1.35, 0, { r: .04, out: .015 })); const tel = tm(new THREE.ConeGeometry(2.7, 1.2, 4), '#8A2A1A', { rot: [0, PI / 4, 0], pos: [0, 3.3, 0] }); g.add(tel); tel.position.set(CAS[0], 3.3, CAS[1]);
-  const pcas = new THREE.Group(); pcas.position.set(CAS[0] - 1.71, 0, CAS[1] - .45); g.add(pcas); pcas.add(rb(.05, 2.0, .9, '#5A3A22', 0, 1.0, .45, { r: .02 })); const vao = new THREE.Mesh(new THREE.PlaneGeometry(.9, 2.0), emis('#FFC878', .6)); vao.position.set(CAS[0] - 1.705, 1.0, CAS[1]); vao.rotation.y = -PI / 2; g.add(vao);
+  const pcas = new THREE.Group(); pcas.position.set(CAS[0] - 1.71, 0, CAS[1] - .45); g.add(pcas); pcas.add(rb(.05, 2.0, .9, '#5A3A22', 0, 1.0, .45, { r: .02 })); const vao = new THREE.Mesh(new THREE.PlaneGeometry(.9, 2.0), emis('#C8904A', .25)); vao.position.set(CAS[0] - 1.705, 1.0, CAS[1]); vao.rotation.y = -PI / 2; g.add(vao);
   const portaCasa = (u) => { pcas.rotation.y = -u * 1.7; };
-  const lp = new THREE.PointLight('#FFC070', 5, 8, 1.5); lp.position.set(CAS[0] - 2.2, 2.4, CAS[1]); g.add(lp);
+  const lp = new THREE.PointLight('#FFC070', 1.6, 6, 1.6); lp.position.set(CAS[0] - 2.2, 2.4, CAS[1]); g.add(lp);
   // relógio da estação no poste: 5:40
   const rel = new THREE.Group(); rel.position.set(-10.5, 0, -2); g.add(rel); rel.add(cyl(.1, .12, 4, '#2A2A30', 0, 2, 0, { seg: 8 })); rel.add(cyl(.55, .55, .14, '#1A1A1E', 0, 4.3, 0, { rot: [PI / 2, 0, 0], seg: 28 }));
   const face = placa(1.0, 1.0, (x, w, h) => { x.fillStyle = '#F4F0E4'; x.beginPath(); x.arc(w / 2, h / 2, w * .48, 0, 7); x.fill(); x.fillStyle = '#1A1A1E'; for (let k = 0; k < 12; k++) { const a = k / 12 * PI * 2; x.fillRect(w / 2 + Math.sin(a) * w * .4 - 4, h / 2 - Math.cos(a) * h * .4 - 4, 8, 8); }
