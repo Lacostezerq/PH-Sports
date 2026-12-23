@@ -1,0 +1,92 @@
+// Base comum do vídeo "E se você pudesse ver quantos dias cada pessoa ainda tem de vida?".
+// Reaproveita as ferramentas do kit e define: paletas por lugar, o NÚMERO de placar em cima das cabeças (com o giro de placar),
+// o número que só aparece no REFLEXO e o espelho escuro (vidro do ônibus, vitrine, janela da van, chapa do tanque).
+import * as THREE from 'three';
+export * from './mv_comum.js';
+import { espelho as espelhoTC } from './tc_comum.js';
+import { clamp } from './mv_comum.js';
+
+// ---------------------------------------------------------------- paletas (Parte C do roteiro)
+export const ONIBUS = { tint: '#FFF4E4', sat: 1.45, vig: .35, bloom: .45, bloomT: .78, exposure: 1.06 };      // dourado do sol + azul-petróleo
+export const SE = { tint: '#FFF0C8', sat: 1.35, vig: .3, bloom: .4, bloomT: .8, exposure: 1.04 };           // Praça da Sé: amarelo quente, céu azul
+export const ESTRADA = { tint: '#F4FAFF', sat: 1.3, vig: .25, bloom: .45, bloomT: .78, exposure: 1.06 };     // estrada: azul-céu estourado
+export const DELEG = { tint: '#E4FFD8', sat: 1.15, vig: .55, bloom: .35, bloomT: .82, exposure: .97 };       // delegacia: verde fluorescente
+export const ALPHA = { tint: '#E8F4FF', sat: 1.25, vig: .4, bloom: .5, bloomT: .74, exposure: 1.02 };        // vidro espelhado prata/gelo
+export const POR_SOL = { tint: '#FFD4B0', sat: 1.45, vig: .35, bloom: .6, bloomT: .7, exposure: 1.05 };      // perseguição no fim de tarde
+export const NOITE_SP = { tint: '#C8D4FF', sat: 1.5, vig: .6, bloom: .8, bloomT: .6, exposure: 1.05 };       // noite: azul profundo + neon
+export const VAN = { tint: '#B8C8FF', sat: 1.4, vig: .7, bloom: .7, bloomT: .62, exposure: 1.0 };            // dentro da van: luz azul do painel
+export const COMPLEXO = { tint: '#FFF6E8', sat: 1.35, vig: .3, bloom: .4, bloomT: .82, exposure: 1.03 };     // complexo de dia
+export const COMPLEXO_N = { tint: '#D8E4FF', sat: 1.35, vig: .5, bloom: .75, bloomT: .62, exposure: 1.02 };  // complexo de noite (holofotes)
+export const ULTIMO = { tint: '#E8D0FF', sat: 1.3, vig: .55, bloom: .55, bloomT: .7, exposure: .98 };        // último dia: céu roxo de tempestade
+export const PARANA = { tint: '#D8E4F0', sat: 1.1, vig: .55, bloom: .7, bloomT: .62, exposure: 1.0 };        // neblina cinza-azulada
+export const HOSP = { tint: '#F0FFF8', sat: 1.12, vig: .3, bloom: .45, bloomT: .78, exposure: 1.05 };        // hospital: branco e verde-menta
+export const MAPA = { tint: '#D8F0FF', sat: 1.35, vig: .55, bloom: .9, bloomT: .55, exposure: 1.0 };         // Sala do Mapa: azul-marinho + ciano
+export const DELEG_ESC = { tint: '#DCE8FF', sat: 1.2, vig: .6, bloom: .5, bloomT: .72, exposure: .98 };
+
+// ---------------------------------------------------------------- número de placar
+/** 11040 → "11.040" (ponto de milhar). Texto passa direto. */
+export const fmt = (v) => (typeof v === 'number' ? Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') : String(v));
+const H = 160;
+/** Desenha o placar no canvas: painel escuro, dígitos de LED com brilho. cor: '#FF2A2A' (vermelho) | verde. txt já formatado. */
+export function desenhaPlacar(x, W, txt, cor = '#FF2A2A', luz = 1, painel = true, flip = false) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); if (flip) x.setTransform(-1, 0, 0, 1, W, 0);
+  if (painel) { x.fillStyle = 'rgba(14,4,6,.72)'; const r = 26; x.beginPath(); x.roundRect(6, 10, W - 12, H - 20, r); x.fill(); x.strokeStyle = 'rgba(255,60,50,.35)'; x.lineWidth = 4; x.stroke(); }
+  x.font = "800 104px 'IBM Plex Mono', monospace"; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.shadowColor = cor; x.shadowBlur = 34 * luz; x.globalAlpha = .35 + .65 * luz; x.fillStyle = cor; x.fillText(txt, W / 2, H / 2 + 6);
+  x.shadowBlur = 0; x.globalAlpha = 1; x.fillStyle = 'rgba(255,255,255,' + (.28 * luz) + ')'; x.fillText(txt, W / 2, H / 2 + 6);
+  // grade de LED por cima
+  x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,.28)'; for (let yy = 22; yy < H - 18; yy += 9) x.fillRect(10, yy, W - 20, 2.5); x.globalCompositeOperation = 'source-over';
+}
+const larg = (txt) => Math.max(160, 40 + txt.length * 66);
+const CACHE = new Map();
+/** Textura do placar parado (compartilhada entre todos que mostram o mesmo número). */
+function texParada(txt, cor, flip = false) { const k = txt + '|' + cor + (flip ? '|f' : ''); if (CACHE.has(k)) return CACHE.get(k); const W = larg(txt); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; desenhaPlacar(cv.getContext('2d'), W, txt, cor, 1, true, flip);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const r = { t, W }; CACHE.set(k, r); return r; }
+
+/** Valor de um programa de chaves [[t, v], ...] no instante t: { v, ant (valor anterior), tc (instante da troca) }. */
+export function valorEm(K, t) { let i = 0; while (i + 1 < K.length && t >= K[i + 1][0]) i++; return { v: K[i][1], ant: i ? K[i - 1][1] : null, tc: i ? K[i][0] : -99 }; }
+
+/** Número de placar em cima de uma pessoa (ou num ponto fixo).
+ *  K: [[t, valor], ...] (o valor muda girando como placar). o.h altura do painel em metros (.15), o.dy acima da cabeça, o.giro duração do giro,
+ *  o.alvo(): ponto [x,y,z] em vez da cabeça, o.so (reflexo): veja reflexoNumero. Devolve { s (sprite), upd(t), vis }. */
+export function numero(c, k, K, o = {}) {
+  const mat = new THREE.SpriteMaterial({ transparent: true, depthWrite: false, fog: false, toneMapped: false }); const s = new THREE.Sprite(mat); s.renderOrder = 20; c.add(s);
+  const cv = document.createElement('canvas'); cv.height = H; let tx = null; const dur = o.giro ?? .9, hh = o.h ?? .15; const v3 = new THREE.Vector3();
+  let ult = ''; const N = { s, vis: true, K }; s.onBeforeRender = () => { if (k && !k.root.visible) mat.opacity = 0; };
+  N.upd = (t) => {
+    const { v, ant, tc } = valorEm(N.K, t); const txt = fmt(v); const du = t - tc; let cor = '#FF2A2A', luz = 1, chave;
+    if (v === 0 || v === '0') { const b = (t * 1.1) % 1; luz = .45 + .55 * Math.max(Math.exp(-b * 9), .6 * Math.exp(-Math.max(0, b - .22) * 9) * (b > .22 ? 1 : 0)); cor = '#E0101A'; }
+    const sobe = typeof v === 'number' && typeof ant === 'number' && v > ant;
+    if (du >= 0 && du < dur) { // girando
+      const n = txt.length; let out = ''; for (let i = 0; i < n; i++) { const fim = dur * (.35 + .65 * (i + 1) / n); const ch = txt[i]; out += (du >= fim || ch === '.') ? ch : String(Math.floor(du * 34 + i * 7 + (typeof ant === 'number' ? ant : 0)) % 10); }
+      chave = 'g' + out; if (chave !== ult) { cv.width = larg(txt); desenhaPlacar(cv.getContext('2d'), cv.width, out, sobe ? '#4AFF6A' : cor, 1, true, !!o.espelha); if (!tx) { tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; } tx.needsUpdate = true; mat.map = tx; mat.needsUpdate = true; ult = chave; }
+    } else {
+      const verde = sobe && du >= 0 && du < dur + .5; const c2 = verde ? '#4AFF6A' : cor; chave = 'p' + txt + c2; if (chave !== ult) { const r = texParada(txt, c2, !!o.espelha); mat.map = r.t; mat.needsUpdate = true; cv.width = r.W; ult = chave; }
+    }
+    mat.opacity = (o.op ?? 1) * (v === 0 || v === '0' ? luz : 1); mat.color.setScalar(v === 0 || v === '0' ? .6 + .4 * luz : 1);
+    const W = cv.width || 160; s.scale.set(hh * W / H, hh, 1);
+    if (o.alvo) s.position.set(...o.alvo(t)); else if (k) { k.headG.updateWorldMatrix(true, false); k.headG.getWorldPosition(v3); const e = k.root.scale.y || 1; s.position.set(v3.x, v3.y + (o.dy ?? .62) * e, v3.z); }
+    s.visible = N.vis && (k ? k.root.visible !== false : true);
+  };
+  return N;
+}
+/** Vários números de uma vez (multidão): lista de atores e programa por ator (função i → K). Devolve upd(t). */
+export function numeros(c, atores, Kf, o = {}) { const L = atores.map((k, i) => numero(c, k, Kf(i, k), typeof o === 'function' ? o(i) : o)); const f = (t) => L.forEach((n) => n.upd(t)); f.L = L; return f; }
+
+// ---------------------------------------------------------------- reflexos (o número do Guilherme só existe no reflexo)
+/** Espelho / vidro escuro de verdade. o.cor tom (escuro = vitrine/janela). Devolve o grupo do kit (g.R = Reflector). */
+export function vidro(w, h, o = {}) { return espelhoTC(w, h, { cor: o.cor || '#6A7484', moldura: o.moldura ?? false, res: o.res || 1024 }); }
+/** Faz o número N aparecer SÓ dentro do espelho esp (fica invisível pra câmera normal). O sprite é espelhado pra ler certo no reflexo. */
+export function soNoReflexo(esp, N, ...outros) { const R = esp.R; const orig = R.onBeforeRender.bind(R); N.s.visible = false; const L = [N, ...outros];
+  R.onBeforeRender = (r, s, c) => { const v = L.map((n) => n.s.visible); L.forEach((n) => { n.s.visible = n.vis; }); orig(r, s, c); L.forEach((n, i) => { n.s.visible = false; }); };
+  // fora do reflexo, sempre escondido (o upd liga; aqui desliga antes de cada quadro da câmera)
+  const u0 = N.upd; N.upd = (t) => { u0(t); N.s.visible = false; }; return N; }
+/** Número do Guilherme pra usar com soNoReflexo (espelhado, um pouco maior). */
+export const numeroReflexo = (c, k, K, o = {}) => numero(c, k, K, { h: .17, espelha: true, ...o });
+
+// ---------------------------------------------------------------- tabelas do roteiro
+/** Contador da cidade por dia. */
+export const DIA = { seg1: 9, ter1: 8, qua1: 7, qui: 6, sex: 5, sab: 4, dom: 3, seg2: 2, ter2: 1, qua2: 0 };
+/** Número aleatório "alto" fixo por pessoa (vida normal). */
+export const alto = (i) => 6000 + ((i * 7919) % 23000);
+export const lerpN = (a, b, u) => a + (b - a) * clamp(u);
