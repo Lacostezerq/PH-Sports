@@ -56,7 +56,7 @@ const jaquetaMoto = (cor) => (x, w, h) => { x.fillStyle = cor; x.fillRect(0, 0, 
 const PELE_G = '#C99872';
 /** GUILHERME: 19, moreno, cacheado curto, jaqueta verde-limão sobre camiseta mostarda, jeans escuro, tênis branco de cadarço vermelho, mochila térmica verde. */
 const cadarco = (k) => { for (const s of ['L', 'R']) { const f = k.legs?.[s]?.an; if (f) f.add(bx(.08, .012, .07, '#E8202A', 0, .014, .07)); } };
-export const GU = { pele: PELE_G, cabelo: 'cacheado', corCabelo: '#141010', nariz: true, sobr: '#141010', camisa: '#A8E02A', manga: 'longa', calca: '#26334E', meia: '#F4F2EC', tenis: '#F6F4EE', sola: '#D8D4CC', escala: .95, estampa: jaqueta, extra: junta(mochilaTermica, cadarco) };
+export const GU = { pele: PELE_G, cabelo: 'topete', corCabelo: '#121010', nariz: true, sobr: '#121010', camisa: '#A8E02A', manga: 'longa', calca: '#26334E', meia: '#F4F2EC', tenis: '#F6F4EE', sola: '#D8D4CC', escala: .95, estampa: jaqueta, extra: junta(mochilaTermica, cadarco), escala: .94 };
 /** Guilherme sem a mochila (quarto, maca, van sem mochila). */
 export const GU_SEM = { ...GU, extra: cadarco };
 /** Guilherme no hospital: camisola verde-menta. */

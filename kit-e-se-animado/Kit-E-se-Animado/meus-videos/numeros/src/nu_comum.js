@@ -51,7 +51,7 @@ export function valorEm(K, t) { let i = 0; while (i + 1 < K.length && t >= K[i +
  *  o.alvo(): ponto [x,y,z] em vez da cabeça, o.so (reflexo): veja reflexoNumero. Devolve { s (sprite), upd(t), vis }. */
 export function numero(c, k, K, o = {}) {
   const mat = new THREE.SpriteMaterial({ transparent: true, depthWrite: false, fog: false, toneMapped: false }); const s = new THREE.Sprite(mat); s.renderOrder = 20; c.add(s);
-  const cv = document.createElement('canvas'); cv.height = H; let tx = null; const dur = o.giro ?? .9, hh = o.h ?? .15; const v3 = new THREE.Vector3();
+  const cv = document.createElement('canvas'); cv.height = H; let tx = null; const dur = o.giro ?? .9, hh = o.h ?? .24; if (k) k._num = true; const v3 = new THREE.Vector3();
   let ult = ''; const N = { s, vis: true, K }; s.onBeforeRender = () => { if (k && !k.root.visible) mat.opacity = 0; };
   N.upd = (t) => {
     const { v, ant, tc } = valorEm(N.K, t); const txt = fmt(v); const du = t - tc; let cor = '#FF2A2A', luz = 1, chave;
@@ -90,3 +90,7 @@ export const DIA = { seg1: 9, ter1: 8, qua1: 7, qui: 6, sex: 5, sab: 4, dom: 3, 
 /** Número aleatório "alto" fixo por pessoa (vida normal). */
 export const alto = (i) => 6000 + ((i * 7919) % 23000);
 export const lerpN = (a, b, u) => a + (b - a) * clamp(u);
+
+/** Número padrão de quem não recebeu número próprio, pelo tempo do vídeo (contador da cidade). Os limites de cada dia são ajustados nos blocos. */
+export const DIAS_CIDADE = [[0, null], [95.4, 9]];
+export function numeroPadrao(t, i) { let v = null; for (const [t0, n] of DIAS_CIDADE) if (t >= t0) v = n; return v === null ? alto(i) : v; }

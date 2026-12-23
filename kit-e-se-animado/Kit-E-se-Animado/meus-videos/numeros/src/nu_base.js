@@ -49,9 +49,9 @@ export function onibusDentro(a, b, fn, o = {}) {
     for (const [nome, [def, i, lado, x, num, jeito]] of Object.entries(lista)) { if ((o.sem || []).includes(nome)) continue; const z = O.assento(i, lado)[1]; const k = add(def, x, z); sentar(k, x, z, PI, O.SENTA); P[nome] = k; J[nome] = jeito;
       if (jeito === 'trico') { const nA = E.agulha(), nB = E.agulha(), pano = E.tricoPano(), nov = E.novelo(); k.extras = [naMaoDe(c, k, nA, 'L', [0, -.06, .03], [.6, 0, .5]), naMaoDe(c, k, nB, 'R', [0, -.06, .03], [.6, 0, -.5]), naMaoDe(c, k, pano, 'L', [.05, -.1, .05], [0, 0, 0])]; O.B.add(nov); nov.position.set(x + .05, O.SENTA + .02, z - .12); }
       if (jeito === 'cel') { const cel = E.celular(); cel.tela((x2, W, H) => { x2.fillStyle = ['#2A6AE8', '#E84A8A', '#3AB86A'][i % 3]; x2.fillRect(0, 0, W, H); x2.fillStyle = '#FFFFFF'; for (let j = 0; j < 6; j++) x2.fillRect(20, 60 + j * 70, W - 40, 40); }, 'c'); k.extras = [naMaoDe(c, k, cel, 'R', [0, -.08, .04], [-1.2, 0, 0])]; }
-      if (o.numeros !== false) N[nome] = numero(c, k, [[0, num]], { h: .13 }); }
+      if (o.numeros !== false) N[nome] = numero(c, k, [[0, num]]); }
     // motorista
-    const va = add(o.dia2 ? E.GENTE(20, { camisa: '#A8D0F2' }) : E.VALDIR, -.7, O.U.F + 1.15); sentar(va, -.7, O.U.F + 1.15, PI, O.SENTA); P.va = va; if (o.numeros !== false) N.va = numero(c, va, [[0, o.dia2 ? 16210 : 0]], { h: .13 });
+    const va = add(o.dia2 ? E.GENTE(20, { camisa: '#A8D0F2' }) : E.VALDIR, -.7, O.U.F + 1.15); sentar(va, -.7, O.U.F + 1.15, PI, O.SENTA); P.va = va; if (o.numeros !== false) N.va = numero(c, va, [[0, o.dia2 ? 16210 : 0]]);
     // Guilherme no banco do corredor (lado direito, fileira 3)
     let gu = null; if (o.gu !== false) { const [, zg] = O.assento(3, 1); gu = add(o.guDef || E.GU_SEM, .58, zg); sentar(gu, .58, zg, PI, O.SENTA); }
     const Q = { O, R, P, N, J, gu, va, c, e: {}, w: (p) => mundo(O.g, p), v: o.v ?? 8, ZG: O.assento(3, 1)[1] };

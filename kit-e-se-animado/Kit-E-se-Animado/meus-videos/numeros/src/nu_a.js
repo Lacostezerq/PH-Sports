@@ -30,9 +30,9 @@ function ladeiraCena(a, b, fn, o = {}) {
     const va = ator(c, E.VALDIR, -.7, O.U.F + 1.15, PI); O.B.add(va.root); sentar(va, -.7, O.U.F + 1.15, PI, O.SENTA); va.noChao = true;
     const ppl = [[E.SENHORA, -.6, 0], [E.MENINO_FONE, .98, 1], [E.GENTE(3), -.98, 2], [E.GENTE(6), -.6, 4]].map(([d, x, i]) => { const z = O.assento(i, x > 0 ? 1 : -1)[1]; const k = ator(c, d, x, z, PI); O.B.add(k.root); sentar(k, x, z, PI, O.SENTA); k.noChao = true; return k; });
     const gente = []; const N = []; const pos = [[-6.6, 31.2], [-7.4, 32.0], [-7.2, 33.3], [-6.8, 36.9], [-7.6, 37.2], [-7.3, 38.4], [-6.0, 39.6], [-7.0, 35.6]];
-    if (o.gente !== false) pos.forEach(([x, z], i) => { const k = ator(c, E.GENTE(i + 30), x, z, PI / 2 + (i % 3 - 1) * .3); R.g.add(k.root); gente.push(k); N.push(numero(c, k, [[0, alto(i + 40)]], { h: .14 })); });
-    let bi = null, NB = null; if (o.bianca !== false) { bi = ator(c, E.BIANCA, -5.5, 34.8, PI / 2); R.g.add(bi.root); NB = numero(c, bi, [[0, 0], [T(4, 'girou'), 21308]], { h: .15, giro: T(4, 'oito') - T(4, 'girou') + .2 }); }
-    const NV = numero(c, va, [[0, 0]], { h: .14 });
+    if (o.gente !== false) pos.forEach(([x, z], i) => { const k = ator(c, E.GENTE(i + 30), x, z, PI / 2 + (i % 3 - 1) * .3); R.g.add(k.root); gente.push(k); N.push(numero(c, k, [[0, alto(i + 40)]])); });
+    let bi = null, NB = null; if (o.bianca !== false) { bi = ator(c, E.BIANCA, -5.5, 34.8, PI / 2); R.g.add(bi.root); NB = numero(c, bi, [[0, 0], [T(4, 'girou'), 21308]], { giro: T(4, 'oito') - T(4, 'girou') + .2 }); }
+    const NV = numero(c, va, [[0, 0]]);
     let amb = null; if (o.amb) { amb = L.ambulancia(); amb.position.set(-2.8, 0, 44); R.g.add(amb); }
     const fum = []; for (let i = 0; i < 26; i++) { const s = sprite('#F4F4F4', 1, 0, false); R.g.add(s); fum.push(s); } const fa = []; for (let i = 0; i < 14; i++) { const s = sprite('#FFB040', .18, 0); R.g.add(s); fa.push(s); }
     const Q = { R, O, va, ppl, gente, bi, NB, N, NV, amb, c, e: {}, w: R.w };
