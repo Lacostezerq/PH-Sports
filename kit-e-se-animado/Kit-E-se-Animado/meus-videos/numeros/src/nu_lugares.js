@@ -67,7 +67,7 @@ export function onibus875(c, o = {}) { const B = new THREE.Group(); c.add(B); co
   // barrinha amarela de segurar no alto de cada encosto
   for (const a of U.assentos || []) g.add(cyl(.017, .017, .7, '#F2C230', a.x, PISO_ON + 1.1, a.z + .25, { rot: [0, 0, PI / 2], seg: 8 }));
   // vidro escuro espelhado (janela da esquerda onde o sol não bate): o reflexo do Guilherme
-  const esp = vidro(1.5, 1.4, { cor: o.corVidro || '#606A7A', res: 1024 }); esp.position.set(-U.W / 2 + .04, 1.8, 1.55); esp.rotation.y = PI / 2; g.add(esp);
+  const esp = vidro(1.5, 1.4, { cor: o.corVidro || '#A4AEC0', res: 1024 }); esp.position.set(-U.W / 2 + .04, 1.8, 1.55); esp.rotation.y = PI / 2; g.add(esp);
   const balanca = (t, f = 1) => { B.rotation.z = (Math.sin(t * 1.7) * .006 + Math.sin(t * 4.1) * .002) * f; B.position.y = Math.abs(Math.sin(t * 3.3)) * .012 * f; B.rotation.x = Math.sin(t * 1.1) * .003 * f; };
   const assento = (i, lado) => [lado * .78, U.F + 2.9 + i * 1.08];
   const puxador = () => { alav.updateWorldMatrix(true, false); const v = alav.localToWorld(new THREE.Vector3(0, .42, 0)); return [v.x, v.y, v.z]; };

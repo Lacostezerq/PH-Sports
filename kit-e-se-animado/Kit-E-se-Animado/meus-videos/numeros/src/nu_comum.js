@@ -49,10 +49,23 @@ export function valorEm(K, t) { let i = 0; while (i + 1 < K.length && t >= K[i +
 /** Número de placar em cima de uma pessoa (ou num ponto fixo).
  *  K: [[t, valor], ...] (o valor muda girando como placar). o.h altura do painel em metros (.15), o.dy acima da cabeça, o.giro duração do giro,
  *  o.alvo(): ponto [x,y,z] em vez da cabeça, o.so (reflexo): veja reflexoNumero. Devolve { s (sprite), upd(t), vis }. */
+const RC = new THREE.Raycaster(); const _h = new THREE.Vector3(), _d = new THREE.Vector3();
+function solidos(sc) { if (sc.userData._sol) return sc.userData._sol; const L = []; sc.traverse((n) => { if (!n.isMesh || n.isReflector) return; let p = n; while (p) { if (p.userData && p.userData.ator) return; p = p.parent; }
+  const m = Array.isArray(n.material) ? n.material[0] : n.material; if (!m || m.transparent || m.opacity < 1 || m.isShaderMaterial || n.userData.semOclusao) return; L.push(n); }); return (sc.userData._sol = L); }
+const vivoNa = (n) => { while (n) { if (!n.visible) return false; n = n.parent; } return true; };
+/** A cabeça de k está escondida da câmera por algum objeto sólido? */
+export function ocluido(sc, cam, k) { k.headG.getWorldPosition(_h); _h.y += .18 * (k.root.scale.y || 1); _d.subVectors(_h, cam.position); const dist = _d.length(); if (dist < .3) return false;
+  RC.set(cam.position, _d.multiplyScalar(1 / dist)); RC.near = .05; RC.far = dist - .2; const hs = RC.intersectObjects(solidos(sc), false); for (const h of hs) if (vivoNa(h.object)) return true; return false; }
 export function numero(c, k, K, o = {}) {
   const mat = new THREE.SpriteMaterial({ transparent: true, depthWrite: false, fog: false, toneMapped: false }); const s = new THREE.Sprite(mat); s.renderOrder = 20; c.add(s);
   const cv = document.createElement('canvas'); cv.height = H; let tx = null; const dur = o.giro ?? .9, hh = o.h ?? .24; if (k) k._num = true; const v3 = new THREE.Vector3();
-  let ult = ''; const N = { s, vis: true, K }; s.onBeforeRender = () => { if (k && !k.root.visible) mat.opacity = 0; };
+  let ult = ''; const N = { s, vis: true, K, op0: 1 }; mat.depthTest = false;
+  // Por cima de tudo, mas some se a cabeça da pessoa estiver escondida atrás de algo sólido (parede, lataria). Nos espelhos, só o número do Guilherme (espelha).
+  s.onBeforeRender = (r, sc, cam) => { let op = N.op0; if (k && !k.root.visible) op = 0;
+    if (cam.userData.reflexo ? !o.espelha : !!o.espelha) op = 0;
+    if (op > 0 && k && !cam.userData.reflexo && ocluido(sc, cam, k)) op = 0; mat.opacity = op;
+    // perto da câmera o número não pode tomar a tela: no máximo ~7% da altura do quadro
+    if (!o.alvo) { const d = s.position.distanceTo(cam.position), fov = (cam.fov || 45) * Math.PI / 180, lim = .075 * 2 * d * Math.tan(fov / 2), h2 = Math.min(hh, lim); s.scale.set(h2 * N.ar, h2, 1); s.updateMatrixWorld(); } };
   N.upd = (t) => {
     const { v, ant, tc } = valorEm(N.K, t); const txt = fmt(v); const du = t - tc; let cor = '#FF2A2A', luz = 1, chave;
     if (v === 0 || v === '0') { const b = (t * 1.1) % 1; luz = .45 + .55 * Math.max(Math.exp(-b * 9), .6 * Math.exp(-Math.max(0, b - .22) * 9) * (b > .22 ? 1 : 0)); cor = '#E0101A'; }
@@ -63,8 +76,8 @@ export function numero(c, k, K, o = {}) {
     } else {
       const verde = sobe && du >= 0 && du < dur + .5; const c2 = verde ? '#4AFF6A' : cor; chave = 'p' + txt + c2; if (chave !== ult) { const r = texParada(txt, c2, !!o.espelha); mat.map = r.t; mat.needsUpdate = true; cv.width = r.W; ult = chave; }
     }
-    mat.opacity = (o.op ?? 1) * (v === 0 || v === '0' ? luz : 1); mat.color.setScalar(v === 0 || v === '0' ? .6 + .4 * luz : 1);
-    const W = cv.width || 160; s.scale.set(hh * W / H, hh, 1);
+    N.op0 = (txt.trim() === '' ? 0 : 1) * (o.op ?? 1) * (v === 0 || v === '0' ? luz : 1); mat.opacity = N.op0; mat.color.setScalar(v === 0 || v === '0' ? .6 + .4 * luz : 1);
+    const W = cv.width || 160; N.ar = W / H; s.scale.set(hh * W / H, hh, 1);
     if (o.alvo) s.position.set(...o.alvo(t)); else if (k) { k.headG.updateWorldMatrix(true, false); k.headG.getWorldPosition(v3); const e = k.root.scale.y || 1; s.position.set(v3.x, v3.y + (o.dy ?? .62) * e, v3.z); }
     s.visible = N.vis && (k ? k.root.visible !== false : true);
   };
@@ -75,12 +88,10 @@ export function numeros(c, atores, Kf, o = {}) { const L = atores.map((k, i) => 
 
 // ---------------------------------------------------------------- reflexos (o número do Guilherme só existe no reflexo)
 /** Espelho / vidro escuro de verdade. o.cor tom (escuro = vitrine/janela). Devolve o grupo do kit (g.R = Reflector). */
-export function vidro(w, h, o = {}) { return espelhoTC(w, h, { cor: o.cor || '#6A7484', moldura: o.moldura ?? false, res: o.res || 1024 }); }
+export function vidro(w, h, o = {}) { const e = espelhoTC(w, h, { cor: o.cor || '#6A7484', moldura: o.moldura ?? false, res: o.res || 1024 }); if (e.R) e.R.camera.userData.reflexo = true; return e; }
 /** Faz o número N aparecer SÓ dentro do espelho esp (fica invisível pra câmera normal). O sprite é espelhado pra ler certo no reflexo. */
 export function soNoReflexo(esp, N, ...outros) { const R = esp.R; const orig = R.onBeforeRender.bind(R); N.s.visible = false; const L = [N, ...outros];
-  R.onBeforeRender = (r, s, c) => { const v = L.map((n) => n.s.visible); L.forEach((n) => { n.s.visible = n.vis; }); orig(r, s, c); L.forEach((n, i) => { n.s.visible = false; }); };
-  // fora do reflexo, sempre escondido (o upd liga; aqui desliga antes de cada quadro da câmera)
-  const u0 = N.upd; N.upd = (t) => { u0(t); N.s.visible = false; }; return N; }
+  R.camera.userData.reflexo = true; return N; }
 /** Número do Guilherme pra usar com soNoReflexo (espelhado, um pouco maior). */
 export const numeroReflexo = (c, k, K, o = {}) => numero(c, k, K, { h: .17, espelha: true, ...o });
 

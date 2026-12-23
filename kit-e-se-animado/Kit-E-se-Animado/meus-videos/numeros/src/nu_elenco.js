@@ -53,6 +53,9 @@ const uniformeAzul = (x, w, h) => { x.fillStyle = '#F4F4F8'; x.beginPath(); x.mo
 const jaquetaMoto = (cor) => (x, w, h) => { x.fillStyle = cor; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(w * .48, 0, 8, h); x.fillStyle = 'rgba(255,255,255,.5)'; x.fillRect(0, h * .45, w, 14); };
 
 // ---------------------------------------------------------------- personagens
+/** Figurante. O topete é só do Guilherme: quem sortear topete vira cabelo curto. */
+export const GENTE = (i, extra = {}) => { const p = pessoa(i + 1, { escala: [.95, .92, 1, .9, .97][i % 5], ...extra }); if (p.cabelo === 'topete') p.cabelo = 'curto'; return p; };
+
 const PELE_G = '#C99872';
 /** GUILHERME: 19, moreno, cacheado curto, jaqueta verde-limão sobre camiseta mostarda, jeans escuro, tênis branco de cadarço vermelho, mochila térmica verde. */
 const cadarco = (k) => { for (const s of ['L', 'R']) { const f = k.legs?.[s]?.an; if (f) f.add(bx(.08, .012, .07, '#E8202A', 0, .014, .07)); } };
@@ -73,16 +76,15 @@ export const HELENA = { pele: '#DCAE8E', cabelo: 'curto', corCabelo: '#C8C2BA', 
 export const HELENA_SEM = { ...HELENA, extra: junta(radioCintura) };
 export const JOEL = { pele: '#C8946E', cabelo: 'curto', corCabelo: '#E8E4DE', bigode: '#F2F0EA', sobr: '#D8D4CC', rugas: true, nariz: true, camisa: '#2A5AA8', manga: 'longa', calca: '#2A5AA8', meia: '#1E3E7A', tenis: '#2A2018', sola: '#140E0A', escala: .98, tronco: 'barriga', estampa: macacaoAzul, extra: bone('#5A7AA8', '#4A6A98') };
 export const ROCHA = { pele: '#B88462', cabelo: 'careca', barba: '#2A2018', sobr: '#2A2018', nariz: true, camisa: '#26262C', manga: 'curta', calca: '#26262C', meia: '#141414', tenis: '#0E0E0E', sola: '#060606', escala: 1.1, estampa: colete, extra: coldre };
-export const POLICIAL = (i = 0) => ({ ...pessoa(i + 11), cabelo: ['curto', 'careca', 'curto'][i % 3], camisa: '#26262C', manga: 'curta', calca: '#26262C', meia: '#141414', tenis: '#0E0E0E', sola: '#060606', escala: [1, 1.04, .97][i % 3], estampa: colete, extra: coldre });
+export const POLICIAL = (i = 0) => ({ ...GENTE(i + 10), cabelo: ['curto', 'careca', 'curto'][i % 3], camisa: '#26262C', manga: 'curta', calca: '#26262C', meia: '#141414', tenis: '#0E0E0E', sola: '#060606', escala: [1, 1.04, .97][i % 3], estampa: colete, extra: coldre });
 export const REPORTER = { pele: '#E4BA9A', cabelo: 'rabo', corCabelo: '#6A3A1E', cilios: true, nariz: true, camisa: '#D8202E', manga: 'longa', calca: '#1A1A1E', meia: '#E4BA9A', tenis: '#1A1A1E', sola: '#0A0A0A', escala: .9, estampa: blazerVermelho };
 export const SENHORA = { pele: '#E0B496', cabelo: 'coque', corCabelo: '#F2F0EA', rugas: true, cilios: true, nariz: true, oculos: true, tronco: 'senhora', camisa: '#C85A7A', manga: 'longa', calca: '#5A4A6A', saia: '#5A4A6A', meia: '#E0B496', tenis: '#4A3A30', sola: '#2A2018', escala: .82 };
-export const MENINO_FONE = { ...pessoa(8), cabelo: 'curto', camisa: '#2AA8E8', manga: 'curta', escala: .85, extra: fone };
-export const OPERARIO = (i = 0) => ({ ...pessoa(i + 21), camisa: '#F07A1A', manga: 'longa', calca: '#F07A1A', meia: '#E06A10', tenis: '#3A2A1E', sola: '#1A120C', estampa: macacaoLaranja, extra: capaceteBranco(.5) });
-export const MOTOBOY = (i = 0) => ({ ...pessoa(i + 31), camisa: ['#E8302A', '#2A7AE8', '#F0C020', '#E8E8E8', '#3AB84A', '#F07A1A'][i % 6], manga: 'longa', estampa: jaquetaMoto(['#E8302A', '#2A7AE8', '#F0C020', '#E8E8E8', '#3AB84A', '#F07A1A'][i % 6]) });
-export const SOCORRISTA = (i = 0) => ({ ...pessoa(i + 41), camisa: '#E8E8EC', manga: 'curta', calca: '#F07A1A', estampa: (x, w, h) => { x.fillStyle = '#E8202A'; x.fillRect(w * .44, h * .2, w * .12, w * .04); x.fillRect(w * .48, h * .2 - w * .04, w * .04, w * .12); } });
-export const GENTE = (i, extra = {}) => pessoa(i + 1, { escala: [.95, .92, 1, .9, .97][i % 5], ...extra });
+export const MENINO_FONE = { ...GENTE(7), cabelo: 'curto', camisa: '#2AA8E8', manga: 'curta', escala: .85, extra: fone };
+export const OPERARIO = (i = 0) => ({ ...GENTE(i + 20), camisa: '#F07A1A', manga: 'longa', calca: '#F07A1A', meia: '#E06A10', tenis: '#3A2A1E', sola: '#1A120C', estampa: macacaoLaranja, extra: capaceteBranco(.5) });
+export const MOTOBOY = (i = 0) => ({ ...GENTE(i + 30), camisa: ['#E8302A', '#2A7AE8', '#F0C020', '#E8E8E8', '#3AB84A', '#F07A1A'][i % 6], manga: 'longa', estampa: jaquetaMoto(['#E8302A', '#2A7AE8', '#F0C020', '#E8E8E8', '#3AB84A', '#F07A1A'][i % 6]) });
+export const SOCORRISTA = (i = 0) => ({ ...GENTE(i + 40), camisa: '#E8E8EC', manga: 'curta', calca: '#F07A1A', estampa: (x, w, h) => { x.fillStyle = '#E8202A'; x.fillRect(w * .44, h * .2, w * .12, w * .04); x.fillRect(w * .48, h * .2 - w * .04, w * .04, w * .12); } });
 /** Pastor da praça com a Bíblia. */
-export const PASTOR = { ...pessoa(51), cabelo: 'curto', camisa: '#F4F4F6', manga: 'longa', calca: '#1A1A22', estampa: ternoPreto };
+export const PASTOR = { ...GENTE(50), cabelo: 'curto', camisa: '#F4F4F6', manga: 'longa', calca: '#1A1A22', estampa: ternoPreto };
 /** Silhueta-holograma (Sala do Mapa). */
 export const HOLO = { pele: '#5AE8FF', cabelo: 'careca', camisa: '#3AC8F0', manga: 'longa', calca: '#2AA8D8', meia: '#2AA8D8', tenis: '#1A88B8', sola: '#1A88B8', escala: .9 };
 

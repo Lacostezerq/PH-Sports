@@ -29,7 +29,7 @@ function ladeiraCena(a, b, fn, o = {}) {
     const R = L.ladeira(c); const O = L.onibus875(c); R.g.add(O.B);
     const va = ator(c, E.VALDIR, -.7, O.U.F + 1.15, PI); O.B.add(va.root); sentar(va, -.7, O.U.F + 1.15, PI, O.SENTA); va.noChao = true;
     const ppl = [[E.SENHORA, -.6, 0], [E.MENINO_FONE, .98, 1], [E.GENTE(3), -.98, 2], [E.GENTE(6), -.6, 4]].map(([d, x, i]) => { const z = O.assento(i, x > 0 ? 1 : -1)[1]; const k = ator(c, d, x, z, PI); O.B.add(k.root); sentar(k, x, z, PI, O.SENTA); k.noChao = true; return k; });
-    const gente = []; const N = []; const pos = [[-6.6, 31.2], [-7.4, 32.0], [-7.2, 33.3], [-6.8, 36.9], [-7.6, 37.2], [-7.3, 38.4], [-6.0, 39.6], [-7.0, 35.6]];
+    const gente = []; const N = []; const pos = [[-5.6, 31.0], [-6.3, 32.0], [-5.9, 31.7], [-6.5, 36.6], [-6.2, 37.6], [-6.6, 38.7], [-6.4, 39.0], [-6.4, 30.1]];
     if (o.gente !== false) pos.forEach(([x, z], i) => { const k = ator(c, E.GENTE(i + 30), x, z, PI / 2 + (i % 3 - 1) * .3); R.g.add(k.root); gente.push(k); N.push(numero(c, k, [[0, alto(i + 40)]])); });
     let bi = null, NB = null; if (o.bianca !== false) { bi = ator(c, E.BIANCA, -5.5, 34.8, PI / 2); R.g.add(bi.root); NB = numero(c, bi, [[0, 0], [T(4, 'girou'), 21308]], { giro: T(4, 'oito') - T(4, 'girou') + .2 }); }
     const NV = numero(c, va, [[0, 0]]);
@@ -89,8 +89,8 @@ const guPe = (Q, x, z, ry) => { Q.gu.place(x, z, L.PISO_ON, ry); };
 export const BLOCO_A = seq([
   // 0:00 — o ônibus de fora; a câmera entra pela janela e desliza pelo corredor por cima das cabeças (título na camada de tela)
   [0, (a, b) => onibusDentro(a, b, (Q) => (t, k, cm) => {
-    const kk = [[0, [5.6, 2.0, 3.6]], [.3, [2.8, 2.05, 3.1]], [.46, [1.0, 2.1, 3.0]], [.62, [.1, 2.18, 3.6]], [1, [0, 2.12, -.9]]];
-    const qq = [[0, [0, 1.6, 2.2]], [.3, [0, 1.6, 2.4]], [.46, [-.4, 1.6, 0]], [.62, [-.1, 1.6, -2.2]], [1, [-.35, 1.5, -3.6]]];
+    const zE = Q.O.assento(6, 1)[1]; const kk = [[0, [5.6, 1.95, zE + .4]], [.3, [2.6, 1.9, zE]], [.46, [.9, 2.0, zE]], [.62, [.1, 2.2, zE + .3]], [1, [0, 2.2, -.9]]];
+    const qq = [[0, [0, 1.6, zE - 1.2]], [.3, [0, 1.6, zE - .9]], [.46, [-.4, 1.6, zE - 3.3]], [.62, [-.1, 1.6, -2.2]], [1, [-.35, 1.5, -3.6]]];
     cam1(cm, kp(kk, k), kp(qq, k)); }, { v: 9, fov: 46 })],
   // 8.6 — a senhora do tricô, 11.040
   [T(0, 'a senhora'), (a, b) => onibusDentro(a, b, (Q) => (t, k, cm) => { move(cm, [.3, 1.95, -4.4], [.32, 1.9, -4.15], [-.55, 1.88, -3.1], [-.58, 1.86, -3.1], k); }, { v: 9 })],
@@ -109,8 +109,8 @@ export const BLOCO_A = seq([
     move(cm, [-.28, 1.55, -.85], [-.2, 1.5, -.6], [.58, 1.45, Q.ZG], [.58, 1.42, Q.ZG], k); }, { v: 9 })],
   // 23.2 — levantou do banco: deixa a mochila no banco (ela fica lá)
   [T(2, 'levantou'), (a, b) => onibusDentro(a, b, (Q) => { const z0 = Q.ZG; return (t, k, cm) => { const g = Q.gu; const u1 = clamp((t - a) / 1.0), u2 = clamp((t - a - 1.0) / .9);
-    const sent = senta(t, 1, { shL: [40, 6], shR: [40, 6], elL: 60, elR: 60, lean: 10 }), pe = soma({ lean: 26 - 18 * u2, shL: [60, 10], shR: [60, 10], elL: 30, elR: 30, headX: 10 }, vivo(t, 1, .4));
-    const y = lerp(O_SEN - .28 * .95, L.PISO_ON, smooth(u1)); g.place(lerp(.58, .3, smooth(u1)), lerp(z0, z0 - .18, smooth(u1)), y, PI); const pp = blend(sent, pe, u1); g.pose(pp);
+    const sent = senta(t, 1, { shL: [40, 6], shR: [40, 6], elL: 60, elR: 60, lean: 10 }), pe = soma({ lean: 12 - 6 * u2, shL: [60, 10], shR: [60, 10], elL: 30, elR: 30, headX: 10 }, vivo(t, 1, .4));
+    const y = lerp(O_SEN - .28 * .95, L.PISO_ON, smooth(u1)); g.place(lerp(.58, .22, smooth(u1)) - .14 * smooth(u2), lerp(z0, z0 - .34, smooth(u1)), y, PI); const pp = blend(sent, pe, u1); g.pose(pp);
     const mp = [lerp(.58, .62, smooth(u2)), lerp(O_SEN + .1, O_SEN + .02, smooth(u2)) + Math.sin(PI * u2) * .15, lerp(z0 - .3, z0 + .02, smooth(u2))]; Q.moch.position.set(...mp);
     if (u2 < 1) { const p1 = alcanca(g, 'L', Q.w([mp[0] + .16, mp[1] + .35, mp[2]]), pp); alcanca(g, 'R', Q.w([mp[0] - .16, mp[1] + .35, mp[2]]), p1); }
     rosto(g, null, t, 'preocupado', { look: [-.4, .2] }); move(cm, [-.25, 1.85, z0 - 2.1], [-.28, 1.9, z0 - 1.9], [.45, 1.3, z0], [.4, 1.5, z0 - .1], k); }; }, { v: 10 })],
@@ -160,7 +160,7 @@ export const BLOCO_A = seq([
     const v = ator(Q.c, E.VALDIR, 0, 0, 0); M.add(v.root); v.noChao = true; v.root.rotation.set(-PI / 2, 0, 0); v.root.position.set(0, 1.12, .85); v.sombra.visible = false; const NV = numero(Q.c, v, [[0, 0]], { h: .14, dy: .5 });
     const so = [0, 1].map((i) => { const s = ator(Q.c, E.SOCORRISTA(i), 0, 0, 0); Q.R.g.add(s.root); return s; });
     return (t, k, cm) => { const u = clamp((t - a) / 2.9); const z = lerp(36.5, 42.6, smooth(u)); M.position.set(-2.8, 0, z); M.rotation.y = PI; Q.amb.portas(1 - smooth((t - T(4, 'fechar')) / .55));
-      so.forEach((s, i) => { s.place(-2.8 + (i ? .55 : -.55), z - 1.15, 0, 0); if (u < 1) s.pose(soma(andar(t, { amp: .6 }), { shL: [60, 6], shR: [60, 6], elL: 30, elR: 30, lean: 8 })); else s.pose(soma({ shR: [80, 10], elR: 20 }, vivo(t, i, .5))); rosto(s, null, t, 'preocupado'); });
+      const sai = smooth((t - a - 2.9) / .7); so.forEach((s, i) => { s.place(-2.8 + (i ? 1 : -1) * (.55 + .9 * sai), Math.min(z - 1.15, 40.6) - 1.3 * sai, 0, sai > 0 && sai < 1 ? (i ? 1 : -1) * 2.4 : 0); if (u < 1 || (sai > 0 && sai < 1)) s.pose(soma(andar(t, { amp: .6 }), { shL: [60, 6], shR: [60, 6], elL: 30, elR: 30, lean: 8 })); else s.pose(soma({ shR: [80, 10], elR: 20 }, vivo(t, i, .5))); rosto(s, null, t, 'preocupado'); });
       v.pose({ shL: [0, 4], shR: [0, 4] }); rosto(v, null, t, 'sono', { blink: 1 }); NV.upd(t);
       move(cm, Q.w(1.2, 1.8, 35.5), Q.w(.6, 1.75, 36.5), Q.w(-2.8, 1.5, 41), Q.w(-2.8, 1.4, 42.5), k); }; }, { amb: true, bianca: false })],
   // 64.2 — no vidro escuro do ônibus, o próprio reflexo... e em cima da cabeça dele: NOVE (só no reflexo)

@@ -25,7 +25,7 @@ export const PASS = (dia2 = false) => ({
   menino: [E.MENINO_FONE, 1, 1, .98, dia2 ? 21997 : 22000, 'fone'],
   p3: [E.GENTE(3), 2, -1, -.98, dia2 ? 15930 : 15933, 'cel'],
   p4: [E.GENTE(6), 4, -1, -.6, dia2 ? 8417 : 8420, 'sono'],
-  p5: [E.GENTE(9), 5, 1, .98, dia2 ? 27101 : 27104, 'sono'],
+  p5: [E.GENTE(9, { cabelo: 'curto' }), 5, 1, .98, dia2 ? 27101 : 27104, 'sono'],
   p6: [E.GENTE(12), 6, -1, -.98, dia2 ? 12858 : 12861, 'cel'],
   p7: [E.GENTE(15), 7, 1, .6, dia2 ? 19470 : 19473, 'cel'],
 });
