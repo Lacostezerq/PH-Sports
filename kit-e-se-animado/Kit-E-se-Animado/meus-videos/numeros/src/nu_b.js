@@ -13,18 +13,18 @@ const cam1 = (cm, P, Q) => move(cm, P, P, Q, Q, 1);
 
 // ================================================================= PEÇAS DO GUILHERME
 /** Capacete aberto do tamanho da cabeça dos bonecos (casco + viseira levantada). Centro = centro da cabeça. */
-function capaceteGu() { const g = new THREE.Group(); const mc = new THREE.MeshToonMaterial({ color: '#202228', side: THREE.DoubleSide });
+export function capaceteGu() { const g = new THREE.Group(); const mc = new THREE.MeshToonMaterial({ color: '#202228', side: THREE.DoubleSide });
   g.add(new THREE.Mesh(new THREE.SphereGeometry(.42, 24, 10, 0, PI * 2, 0, PI * .32), mc)); g.add(new THREE.Mesh(new THREE.SphereGeometry(.42, 24, 8, PI * 1.05, PI * .9, PI * .32, PI * .3), mc));
   g.add(new THREE.Mesh(new THREE.SphereGeometry(.43, 20, 8, -PI * .4, PI * .8, PI * .1, PI * .22), new THREE.MeshToonMaterial({ color: '#9ED8FF', transparent: true, opacity: .35 })));
   const tira = new THREE.Mesh(new THREE.TorusGeometry(.3, .012, 6, 20, PI), new THREE.MeshToonMaterial({ color: '#141416' })); tira.rotation.set(0, PI / 2, PI); tira.position.y = -.05; g.add(tira); return g; }
 /** Põe o capacete na cabeça (true) ou devolve o grupo pra animar à mão (false). */
-function capNaCabeca(k, cap) { k.headG.add(cap); cap.position.set(0, .3, -.01); cap.rotation.set(0, 0, 0); cap.scale.setScalar(1); }
+export function capNaCabeca(k, cap) { k.headG.add(cap); cap.position.set(0, .3, -.01); cap.rotation.set(0, 0, 0); cap.scale.setScalar(1); }
 /** Pose do Guilherme montado na moto (mãos no guidão por IK). pe = pé esquerdo no chão (0..1). */
-function naMoto(g, M, t, pe = 0, extra = {}) {
+export function naMoto(g, M, t, pe = 0, extra = {}) {
   const p = soma({ hipL: [70 - 45 * pe, 12 + 10 * pe], hipR: [70, 12], knL: 85 - 62 * pe, knR: 85, lean: 14 - 6 * pe, headX: -10, bob: Math.sin(t * 20) * .003 * (1 - pe) }, extra); g.pose(p);
   const p1 = alcanca(g, 'L', mundo(M.guidao, [-.33, 0, 0]), p); return alcanca(g, 'R', mundo(M.guidao, [.33, 0, 0]), p1); }
 /** Estrela 3D amarela (extrusão). */
-function estrela3D(r = .35, cor = '#FFE400') { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2 - PI / 2, rr = i % 2 ? r * .45 : r; const x = Math.cos(a) * rr, y = -Math.sin(a) * rr; i ? s.lineTo(x, y) : s.moveTo(x, y); } s.closePath();
+export function estrela3D(r = .35, cor = '#FFE400') { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2 - PI / 2, rr = i % 2 ? r * .45 : r; const x = Math.cos(a) * rr, y = -Math.sin(a) * rr; i ? s.lineTo(x, y) : s.moveTo(x, y); } s.closePath();
   const geo = new THREE.ExtrudeGeometry(s, { depth: r * .25, bevelEnabled: true, bevelSize: r * .05, bevelThickness: r * .05, bevelSegments: 2 }); geo.center();
   const m = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ color: cor, emissive: '#FFD000', emissiveIntensity: .9 })); return m; }
 
@@ -73,9 +73,12 @@ function praca(a, b, fn, o = {}) {
     const Q = { P, gente, gu, M, cap, c, e: {} }; const U = fn(Q);
     return (t, k, cm, u) => { if (gente) gente.upd(t); P.pombos.upd(t, Q.tVoo ?? T(10, 'todas')); P.porta.abre(Q.porta ?? 0); const r = U(t, k, cm, u) || {}; return { ...SE, ...r }; }; }); }
 /** Capacete pendurado no antebraço esquerdo (alça no cotovelo). esc = escorregando (0..1). */
-function capNoBraco(Q, g, esc = 0) { const f = g.arms.L.el; f.updateWorldMatrix(true, false); const v = new THREE.Vector3(0, -.12 - esc * .12, .05); f.localToWorld(v); Q.cap.position.copy(v).add(new THREE.Vector3(0, -.28, 0)); Q.cap.rotation.set(.3, g.root.rotation.y, .2); }
+export function capNoBraco(Q, g, esc = 0) { // capacete seguro pela alça na mão esquerda, do lado de fora do corpo (sem atravessar o tronco)
+  const ry = g.root.rotation.y; const e = g.root.scale.x || 1; const lx = Math.cos(ry), lz = -Math.sin(ry); const b = g.root.position;
+  const c = new THREE.Vector3(b.x + lx * .72 * e, b.y + (.52 - esc * .16) * e, b.z + lz * .72 * e); Q.cap.position.copy(c); Q.cap.rotation.set(.25, ry + PI / 2, -.15 - esc * .5);
+  if (esc < .5) alcanca(g, 'L', [c.x - lx * .05, c.y + .36 * e, c.z - lz * .05], g._ultP || {}); }
 /** Pose em pé do Guilherme com o capacete no braço esquerdo (braço dobrado pra segurar a alça). */
-const comCap = (t, extra = {}) => soma({ shL: [24, 14], elL: 70 }, extra, vivo(t, 1, .7));
+export const comCap = (t, extra = {}) => soma({ shL: [10, 34], elL: 12 }, extra, vivo(t, 1, .7));
 
 const BLOCO = [
   // 95.4 — "Nove e vinte": ele chega de moto na praça, freia e apoia o pé no chão (capacete na cabeça)
@@ -223,7 +226,7 @@ const BLOCO_POSTO = [
         const tm = T(14, 'moça'); if (t < tm) move(cm, [PARA[0] + .6, 1.25, PARA[1] + 2.4], [PARA[0] + .9, 1.25, PARA[1] + 2.2], [5.1, 1.35, 3.3], [5.1, 1.4, 3.3], (t - a) / (tm - a));
         else move(cm, [5.2, 1.2, -5.6], [4.9, 1.15, -7.0], [Q.P.CAIXA[0] + .55, 1.0, Q.P.CAIXA[1] - .4], [Q.P.CAIXA[0] + .55, 1.0, Q.P.CAIXA[1] - .4], (t - tm) / (b - tm)); }; })],
   // 146.8 — e um caminhoneiro que tinha acabado de sair de São Paulo: nove
-  [T(14, 'e um caminhoneiro') - .05, (a, b) => posto(a, b, (Q) => { const tr = Q.tr, ca = Q.P.cam; const t0 = a + .25; return (t, k, cm) => { ca.porta(1);
+  [T(14, 'e um caminhoneiro') - .05, (a, b) => posto(a, b, (Q) => { const tr = Q.tr, ca = Q.P.cam; const t0 = a + .25; Q.M.g.position.set(PARA[0], 0, PARA[1]); Q.M.g.rotation.z = -.05; { const bc = mundo(Q.M.g, [0, 1.12, -.2]); Q.cap.position.set(...bc); Q.cap.rotation.set(0, PI / 2, 0); } return (t, k, cm) => { ca.porta(1); Q.gu.place(PARA[0] + .2, PARA[1] + .8, 0, PI / 2 + .4); Q.gu.pose(soma({ shL: [8, 8], shR: [8, 8], elL: 15, elR: 15 }, vivo(t, 1, .8)));
       const u = clamp((t - t0) / .7); const y = lerp(.42, 0, smooth(u)); const x = lerp(-16.35, -15.95, smooth(u));
       tr.place(x, -2.7, y, PI / 2 + .25 * smooth(u)); const pr = soma({ knL: 45 * Math.sin(PI * u), hipL: [40 * Math.sin(PI * u), 4], shR: [20, 10], elR: 20 }, vivo(t, 6, .5));
       if (u < 1) alcanca(tr, 'L', mundo(ca, [1.6, 1.25, 3.3]), pr); else tr.pose(soma(G.maosCintura, vivo(t, 6, .8))); rosto(tr, null, t, 'sono');

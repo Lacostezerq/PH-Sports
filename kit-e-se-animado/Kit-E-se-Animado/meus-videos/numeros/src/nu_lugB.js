@@ -63,7 +63,7 @@ export function pracaSe(c, o = {}) {
   const g = new THREE.Group(); c.add(g);
   g.add(plano(160, 160, toonTex(rep(calcada('#E2DACC', '#CFC4B2'), 70, 70)), 0, 0, 0, -PI / 2));
   // faixas de pedra portuguesa escura (ondas) em diagonal
-  const faixa = toonTex(ctex(512, 64, (x, W, H) => { x.fillStyle = '#E2DACC'; x.fillRect(0, 0, W, H); x.strokeStyle = '#3A3A40'; x.lineWidth = 14; x.beginPath(); for (let i = 0; i <= W; i += 8) { const y = H / 2 + Math.sin(i / W * PI * 4) * H * .3; i ? x.lineTo(i, y) : x.moveTo(i, y); } x.stroke(); }));
+  const faixa = toonTex(rep(ctex(512, 64, (x, W, H) => { x.fillStyle = '#E2DACC'; x.fillRect(0, 0, W, H); x.strokeStyle = '#5A5A62'; x.lineWidth = 9; x.beginPath(); for (let i = 0; i <= W; i += 8) { const y = H / 2 + Math.sin(i / W * PI * 4) * H * .3; i ? x.lineTo(i, y) : x.moveTo(i, y); } x.stroke(); }), 18, 1));
   for (const z of [-6, 8, 22]) { const f = plano(80, 2.2, faixa, 0, .006, z, -PI / 2); g.add(f); }
   const cat = catedral(); cat.position.set(0, 0, -48); g.add(cat);
   // prédios em volta (sem marcas)
@@ -99,8 +99,9 @@ export function pracaSe(c, o = {}) {
 /** Rodovia de 3 faixas por sentido ao longo de z (o sentido de ida vai para −z, faixas em x = 2, 5.5, 9 à direita... usamos x > 0).
  *  O grupo mov anda (desloca em z) pra dar a velocidade; placas verdes de KM em kmZ. Devolve { g, mov, placa(i, txt), carros[], PLACAS } */
 export function rodovia(c, o = {}) {
-  ceu(c, CEU_DIA, 400); luzToon(c, { r: 60, pos: [30, 40, 20], ki: 2.3, hemi: 1.35, target: [0, 0, 0], key: '#FFF4E0' }); c.fog = new THREE.Fog('#D6E8F4', 80, 320);
+  ceu(c, o.ceu || CEU_DIA, 400); luzToon(c, { r: 60, pos: o.sol || [30, 40, 20], ki: o.ki || 2.3, hemi: 1.35, target: [0, 0, 0], key: o.key || '#FFF4E0' }); c.fog = new THREE.Fog(o.neb || '#D6E8F4', 80, 320);
   const g = new THREE.Group(); c.add(g); const mov = new THREE.Group(); g.add(mov); const L = 900;
+  if (o.rio) { const rio = new THREE.Mesh(new THREE.PlaneGeometry(40, L), new THREE.MeshToonMaterial({ color: '#3A6A9A', emissive: '#FF9A5A', emissiveIntensity: .18 })); rio.rotation.x = -PI / 2; rio.position.set(-38, .03, -L / 2 + 100); mov.add(rio); for (let i = 0; i < 40; i++) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.5 + (i % 4), .12), basic('#FFC88A', .7, true)); b.rotation.x = -PI / 2; b.position.set(-30 - (i * 7.3) % 22, .05, 100 - i * 21); mov.add(b); } }
   mov.add(plano(14, L, toonTex(rep(asfalto(), 3, 200)), 6, .02, -L / 2 + 100, -PI / 2)); mov.add(plano(14, L, toonTex(rep(asfalto(), 3, 200)), -9, .02, -L / 2 + 100, -PI / 2));
   // faixas: bordas brancas contínuas + tracejado entre faixas
   for (const x of [-.7, 12.7]) mov.add(plano(.18, L, basic('#F4F4F0'), x, .03, -L / 2 + 100, -PI / 2));
@@ -137,10 +138,21 @@ export function postoJundiai(c, o = {}) {
     for (const s of [-1, 1]) { const b = new THREE.Group(); b.position.set(x, .22, s * 1.5); g.add(b); b.add(rb(.8, 1.7, .5, '#F4F1EA', 0, .85, 0, { out: .012 })); b.add(bx(.82, .45, .52, '#2E7AC8', 0, 1.45, 0)); b.add(bx(.4, .22, .02, '#1A2A3A', 0, 1.05, .26)); b.add(cyl(.03, .03, .5, '#1A1A1E', .3, .9, .3, { seg: 6 })); } }
   // loja de conveniência (fundo, −z) com vitrine e porta de vidro
   const lj = new THREE.Group(); lj.position.set(6, 0, -12); g.add(lj);
-  lj.add(rb(10, 3.6, .3, '#F4F1EA', 0, 1.8 + 1.4, -3, { out: .012 })); lj.add(rb(10, .3, 6, '#E8E4DC', 0, 3.75, 0, { out: .012 })); lj.add(bx(.3, 3.6, 6, '#F4F1EA', -5, 1.8, 0)); lj.add(bx(.3, 3.6, 6, '#F4F1EA', 5, 1.8, 0)); lj.add(plano(10, 6, toonTex(rep(pisoTex('ceramica', '#F2EEE6', '#E2DCD0'), 6, 4)), 0, .02, 0, -PI / 2));
+  lj.add(rb(10, 3.6, .3, '#F4F1EA', 0, 1.8, -3, { out: .012 })); lj.add(rb(10, .3, 6, '#E8E4DC', 0, 3.75, 0, { out: .012 })); lj.add(bx(.3, 3.6, 6, '#F4F1EA', -5, 1.8, 0)); lj.add(bx(.3, 3.6, 6, '#F4F1EA', 5, 1.8, 0)); lj.add(plano(10, 6, toonTex(rep(pisoTex('ceramica', '#F2EEE6', '#E2DCD0'), 6, 4)), 0, .02, 0, -PI / 2));
   lj.add(bx(10, .5, .3, '#E8E4DC', 0, 3.4, 3)); lj.add(bx(10, .4, .3, '#2E7AC8', 0, 3.1, 3.02));
   const vm = new THREE.MeshToonMaterial({ color: '#9ABCD8', transparent: true, opacity: .32 }); for (const [x, w] of [[-3.1, 3.6], [3.1, 3.6]]) { const v = new THREE.Mesh(new THREE.PlaneGeometry(w, 2.8), vm); v.position.set(x, 1.4, 3); lj.add(v); lj.add(bx(w, .08, .1, '#8A9098', x, 2.82, 3)); lj.add(bx(w, .08, .1, '#8A9098', x, .04, 3)); }
   for (const x of [-1.3, 1.3, -4.9, 4.9]) lj.add(bx(.08, 2.9, .1, '#8A9098', x, 1.45, 3));
+  { // loja viva: faixa colorida nas paredes, geladeiras acesas, gôndolas cheias, luzes no teto e cartazes
+    lj.add(bx(9.9, .35, .02, '#E2443A', 0, 2.6, -2.84)); lj.add(bx(9.9, .12, .02, '#F2C230', 0, 2.38, -2.84));
+    for (const sx of [-1, 1]) lj.add(bx(.02, .35, 5.8, '#E2443A', sx * 4.84, 2.6, 0));
+    const luz = new THREE.MeshBasicMaterial({ color: '#FFFFFF' }); for (const x of [-3, 0, 3]) for (const z of [-1.5, 1.2]) { const l = new THREE.Mesh(new THREE.BoxGeometry(1.4, .04, .3), luz); l.position.set(x, 3.58, z); lj.add(l); }
+    const vidG = new THREE.MeshBasicMaterial({ color: '#BFE6FF', transparent: true, opacity: .55 });
+    for (let i = 0; i < 3; i++) { const z = -1.9 + i * 1.25; lj.add(rb(.7, 2.2, 1.15, '#D8DCE2', -4.45, 1.1, z, { out: .01 })); const vd = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.9), vidG); vd.rotation.y = PI / 2; vd.position.set(-4.09, 1.15, z); lj.add(vd);
+      for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) { const gar = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .26, 8), new THREE.MeshToonMaterial({ color: ['#E2443A', '#3AB84A', '#F28C28', '#2E6FB8'][(i + j + k) % 4] })); gar.position.set(-4.3, .4 + j * .45, z - .38 + k * .25); lj.add(gar); } }
+    for (const gx of [1.2, 3.4]) { lj.add(rb(.6, 1.3, 2.4, '#E8E4DC', gx, .65, .6, { out: .01 }));
+      for (const sx of [-1, 1]) for (let j = 0; j < 3; j++) for (let k = 0; k < 7; k++) lj.add(bx(.14, .2, .24, ['#F2C230', '#E2443A', '#2E6FB8', '#3AB84A', '#E57AA0'][(j * 3 + k + (gx > 2 ? 2 : 0)) % 5], gx + sx * .34, .36 + j * .4, -.3 + k * .3)); }
+    lj.add(rb(.45, .6, .4, '#2A2A30', -3.1, 1.06, -.1, { r: .03 })); lj.add(bx(.3, .12, .02, '#E2443A', -3.1, 1.15, .11));
+  }
   const balc = rb(2.4, .7, .7, '#B87A4A', -2.2, .35, 0, { out: .01 }); lj.add(balc); lj.add(rb(2.5, .06, .8, '#F4F1EA', -2.2, .73, 0)); lj.add(rb(.4, .26, .36, '#2A2A30', -2.6, .89, 0, { r: .02 }));
   for (let i = 0; i < 3; i++) { const pr = rb(1.6, 2, .45, '#E8E4DC', 1.5 + i * 0, 1, -2.2, { out: .008 }); if (i) continue; lj.add(pr); for (let j = 0; j < 4; j++) for (let k = 0; k < 6; k++) lj.add(rb(.18, .22, .2, ['#E2443A', '#F2C230', '#2E6FB8', '#3AB84A'][(j + k) % 4], .8 + k * .26, .4 + j * .45, -2.05, { r: .01 })); }
   const cam = caminhao('#C8302A'); cam.position.set(-18, 0, -6); g.add(cam);
