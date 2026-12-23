@@ -12,3 +12,5 @@ Fale com a pessoa em português simples. Ela provavelmente nunca programou.
 Não altere `tools/` nem `.claude/skills/e-se-animado/motor/`, a não ser que a pessoa peça.
 
 Cenários prontos: a cidade 3D **Pedra Alta** fica em `mundo/`. Veja `mundo/LEIA-ME.md`: tem casas mobiliadas, centro, escola, hospital, trânsito, pedestres, portas que abrem sozinhas e vistas prontas. Use `cenaCidade()` de `mundo/cidade/video.js` para filmar dentro dela.
+
+**Erros:** a pessoa pediu para prestar atenção nos erros sempre. Antes de entregar qualquer vídeo, passe por todos os itens de `meus-videos/numeros/VERIFICAR_ANTES_DE_ENTREGAR.md` (física no vídeo inteiro, números, cartões sobre rostos, render). Não entregue conferindo só alguns quadros.

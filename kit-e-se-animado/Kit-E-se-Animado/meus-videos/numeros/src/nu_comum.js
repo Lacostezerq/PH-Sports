@@ -4,7 +4,9 @@
 import * as THREE from 'three';
 export * from './mv_comum.js';
 import { espelho as espelhoTC } from './tc_comum.js';
-import { clamp } from './mv_comum.js';
+import { clamp, cena as cenaBase } from './mv_comum.js';
+import { numerosFalados } from './nu_falados.js';
+import PALAVRAS from '../assets/audio/transcript_final.json';
 
 // ---------------------------------------------------------------- paletas (Parte C do roteiro)
 export const ONIBUS = { tint: '#FFF4E4', sat: 1.45, vig: .35, bloom: .45, bloomT: .78, exposure: 1.06 };      // dourado do sol + azul-petróleo
@@ -59,13 +61,13 @@ export function ocluido(sc, cam, k) { k.headG.getWorldPosition(_h); _h.y += .18 
 export function numero(c, k, K, o = {}) {
   const mat = new THREE.SpriteMaterial({ transparent: true, depthWrite: false, fog: false, toneMapped: false }); const s = new THREE.Sprite(mat); s.renderOrder = 20; c.add(s);
   const cv = document.createElement('canvas'); cv.height = H; let tx = null; const dur = o.giro ?? .9, hh = o.h ?? .24; if (k) k._num = true; const v3 = new THREE.Vector3();
-  let ult = ''; const N = { s, vis: true, K, op0: 1 }; mat.depthTest = false;
+  let ult = ''; const N = { s, vis: true, K, op0: 1, k, espelha: !!o.espelha, focoK: 0 }; mat.depthTest = false; NUMS.push(N);
   // Por cima de tudo, mas some se a cabeça da pessoa estiver escondida atrás de algo sólido (parede, lataria). Nos espelhos, só o número do Guilherme (espelha).
   s.onBeforeRender = (r, sc, cam) => { let op = N.op0; if (k && !k.root.visible) op = 0;
     if (cam.userData.reflexo ? !o.espelha : !!o.espelha) op = 0;
     if (op > 0 && k && !cam.userData.reflexo && ocluido(sc, cam, k)) op = 0; mat.opacity = op;
     // perto da câmera o número não pode tomar a tela: no máximo ~7% da altura do quadro
-    if (!o.alvo) { const d = s.position.distanceTo(cam.position), fov = (cam.fov || 45) * Math.PI / 180, lim = .075 * 2 * d * Math.tan(fov / 2), h2 = Math.min(hh, lim); s.scale.set(h2 * N.ar, h2, 1); s.updateMatrixWorld(); } };
+    if (!o.alvo) { const d = s.position.distanceTo(cam.position), fov = (cam.fov || 45) * Math.PI / 180, lim = .075 * 2 * d * Math.tan(fov / 2) * (1 + 1.3 * N.focoK), pul = 1 + N.focoK * (.22 + .06 * Math.sin(performance.now() * 0 + (N.tF || 0) * 14)), h2 = Math.min(hh * (1 + .5 * N.focoK), lim) * pul; s.scale.set(h2 * N.ar, h2, 1); s.updateMatrixWorld(); } };
   N.upd = (t) => {
     const { v, ant, tc } = valorEm(N.K, t); const txt = fmt(v); const du = t - tc; let cor = '#FF2A2A', luz = 1, chave;
     if (v === 0 || v === '0') { const b = (t * 1.1) % 1; luz = .45 + .55 * Math.max(Math.exp(-b * 9), .6 * Math.exp(-Math.max(0, b - .22) * 9) * (b > .22 ? 1 : 0)); cor = '#E0101A'; }
@@ -90,7 +92,7 @@ export function numeros(c, atores, Kf, o = {}) { const L = atores.map((k, i) => 
 /** Espelho / vidro escuro de verdade. o.cor tom (escuro = vitrine/janela). Devolve o grupo do kit (g.R = Reflector). */
 export function vidro(w, h, o = {}) { const e = espelhoTC(w, h, { cor: o.cor || '#6A7484', moldura: o.moldura ?? false, res: o.res || 1024 }); if (e.R) e.R.camera.userData.reflexo = true; return e; }
 /** Faz o número N aparecer SÓ dentro do espelho esp (fica invisível pra câmera normal). O sprite é espelhado pra ler certo no reflexo. */
-export function soNoReflexo(esp, N, ...outros) { const R = esp.R; const orig = R.onBeforeRender.bind(R); N.s.visible = false; const L = [N, ...outros];
+export function soNoReflexo(esp, N, ...outros) { N.esp = esp; const R = esp.R; const orig = R.onBeforeRender.bind(R); N.s.visible = false; const L = [N, ...outros];
   R.camera.userData.reflexo = true; return N; }
 /** Número do Guilherme pra usar com soNoReflexo (espelhado, um pouco maior). */
 export const numeroReflexo = (c, k, K, o = {}) => numero(c, k, K, { h: .17, espelha: true, ...o });
@@ -119,4 +121,40 @@ export function semColisao(lista, raiz, r = .32) {
         const dx1 = (b.max.x + r) - v.x, dx2 = v.x - (b.min.x - r), dz1 = (b.max.z + r) - v.z, dz2 = v.z - (b.min.z - r); const mn = Math.min(dx1, dx2, dz1, dz2);
         if (mn === dx1) v.x += dx1; else if (mn === dx2) v.x -= dx2; else if (mn === dz1) v.z += dz1; else v.z -= dz2; mexeu = true; }
       if (!mexeu) break; const loc = k.root.parent.worldToLocal(v.clone()); k.root.position.x = loc.x; k.root.position.z = loc.z; k.root.updateMatrixWorld(true); } }
+}
+
+
+// ---------------------------------------------------------------- FOCO NO NÚMERO FALADO
+// Quando o narrador fala um número que está na tela (em cima de alguém ou no reflexo), a câmera vira e aproxima até ele,
+// e o número cresce e pulsa. Vale pra todas as cenas (o cena deste vídeo embrulha o do kit).
+const NUMS = [];
+export const FALADOS = numerosFalados(PALAVRAS).filter((x) => x.v !== 1);
+const _P = new THREE.Vector3(), _Q = new THREE.Vector3(), _n = new THREE.Vector3(), _o = new THREE.Vector3(), _q = new THREE.Quaternion(), _q0 = new THREE.Quaternion(), _m = new THREE.Matrix4(), _wq = new THREE.Quaternion();
+const raiz = (x) => { while (x.parent) x = x.parent; return x; };
+const env = (t, a, b) => { const sobe = clamp((t - a + .12) / .3), desce = clamp((b + .75 - t) / .45); const k = Math.min(sobe, desce); return k * k * (3 - 2 * k); };
+function evento(t) { let m = null, mk = 0; for (const f of FALADOS) { if (t < f.a - .2) break; const b = Math.min(f.b, f.a + 2.2); const k = env(t, f.a, b); if (k > mk) { mk = k; m = f; } } return m ? [m, mk] : null; }
+function alvoDe(N, P) { N.s.getWorldPosition(P); if (N.espelha && N.esp) { N.esp.updateMatrixWorld(true); N.esp.getWorldPosition(_o); N.esp.getWorldQuaternion(_wq); _n.set(0, 0, 1).applyQuaternion(_wq); const d = _Q.subVectors(P, _o).dot(_n); P.addScaledVector(_n, -2 * d); } return P; }
+function focoNumero(c, t, cm) {
+  for (const N of NUMS) N.focoK = 0;
+  const ev = evento(t); if (!ev) return; const [f, e] = ev; if (e <= 0) return;
+  const R = raiz(c); cm.updateMatrixWorld(true); let best = null, bs = 1e9;
+  for (const N of NUMS) {
+    if (!N.s.parent || raiz(N.s) !== R) continue; const { v } = valorEm(N.K, f.a + .05); if (typeof v !== 'number' || v !== f.v) continue;
+    if (N.espelha) { if (!N.esp || !N.esp.R) continue; } else { if (!N.s.visible || N.op0 <= 0) continue; if (N.k && (!N.k.root.visible || ocluido(R, cm, N.k))) continue; }
+    alvoDe(N, _P); _Q.copy(_P).project(cm); if (_Q.z > 1 || _Q.z < -1) continue; const sc = Math.hypot(_Q.x, _Q.y); if (sc > 1.25) continue;
+    const dist = cm.position.distanceTo(_P); if (dist > 30 || dist < .6) continue; const pen = sc + (dist < 1.2 ? .4 : 0); if (pen < bs) { bs = pen; best = N; }
+  }
+  if (!best) return;
+  best.focoK = e; best.tF = t; alvoDe(best, _P); if (typeof location !== "undefined" && location.search.includes("foco=1")) console.log("TELA FOCO " + f.a.toFixed(2) + " " + f.v);
+  cm.userData.focoSalvo = { fov: cm.fov, q: cm.quaternion.clone() };
+  _m.lookAt(cm.position, _P, cm.up); _q.setFromRotationMatrix(_m); if (cm.parent) { cm.parent.getWorldQuaternion(_q0); _q.premultiply(_q0.invert()); }
+  cm.quaternion.slerp(_q, e * .85);
+  const d = cm.position.distanceTo(_P), hNum = .24, quer = 2 * Math.atan(hNum / (.13 * 2 * d)) * 180 / Math.PI; const fovN = Math.max(cm.fov / 2.3, Math.min(cm.fov, quer));
+  cm.fov = cm.fov + (fovN - cm.fov) * e; cm.updateProjectionMatrix(); cm.updateMatrixWorld(true);
+}
+/** Cena deste vídeo = cena do kit + foco automático no número falado. */
+export function cena(a, b, o, build) {
+  return cenaBase(a, b, o, (c, st) => { const U = build(c, st); return (t, k, cm, u) => {
+    const sv = cm && cm.userData.focoSalvo; if (sv) { cm.fov = sv.fov; cm.quaternion.copy(sv.q); cm.updateProjectionMatrix(); cm.userData.focoSalvo = null; }
+    const r = U(t, k, cm, u); if (cm && !(o && o.semFoco)) focoNumero(c, t, cm); return r; }; });
 }

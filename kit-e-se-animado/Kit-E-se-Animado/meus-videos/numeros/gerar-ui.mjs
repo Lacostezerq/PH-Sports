@@ -27,7 +27,12 @@ export function gerarUI(P) {
     const a = g[0].start, nxt = grupos[i + 1] ? grupos[i + 1][0].start : T - .3;
     const end = Math.min(g.at(-1).end + .35, nxt);
     const quem = g[0].quem || 'n';
-    const sp = g.map(x => `<span style="color:${destaques.has(limpa(x.text)) ? '#FFB43A' : (COR[quem] || '#fff')}">${esc(x.text)}</span>`).join(' ');
+    // palavra importante (destaque ou número falado) pula e brilha na hora exata em que o narrador fala
+    const NUMW = /^(zero|um|uma|dois|duas|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quatrocentos|quinhentos|seiscentos|setecentos|oitocentos|novecentos|mil)$/;
+    const sp = g.map((x, j) => { const w = limpa(x.text), num = NUMW.test(w) && !/^(um|uma)$/.test(w), dq = destaques.has(w) || num;
+      if (!dq) return `<span style="color:${COR[quem] || '#fff'}">${esc(x.text)}</span>`;
+      const id = `cap${i}w${j}`; J.push(`tl.fromTo("#${id}",{scale:1},{scale:1.24,duration:.12,ease:"power2.out"},${x.start.toFixed(3)});tl.to("#${id}",{scale:1,duration:.35,ease:"power2.inOut"},${(x.start + .12).toFixed(3)});`);
+      return `<span id="${id}" class="dq${num ? ' dqn' : ''}" style="color:${num ? '#FFD23A' : '#FFB43A'}">${esc(x.text)}</span>`; }).join(' ');
     H.push(`<div id="cap${i}" class="clip capg" data-start="${a.toFixed(3)}" data-duration="${Math.max(.2, end - a).toFixed(3)}">${sp}</div>`);
   });
   R.push(...grupos.map((g, i) => ({ id: 'legenda', a: g[0].start, b: g.at(-1).end, r: [210, 868, 1710, 973] })));
@@ -134,6 +139,8 @@ export function gerarUI(P) {
 #root{position:absolute;inset:0}
 .capg{position:absolute;left:210px;width:1500px;top:900px;height:105px;display:flex;align-items:center;justify-content:center;gap:0 16px;flex-wrap:wrap;text-align:center;font:800 56px/1.05 Inter;letter-spacing:-.01em;text-shadow:0 3px 0 #000a,0 0 18px #000c,0 6px 26px #0008}
 .capg span{display:inline-block}
+.capg .dq{transform-origin:50% 70%;margin:0 .14em;text-shadow:0 3px 0 #000a,0 0 18px #000c,0 0 26px #FFB43A88}
+.capg .dqn{text-shadow:0 3px 0 #000a,0 0 18px #000c,0 0 30px #FFD23AAA}
 .tag{position:absolute;left:60px;font:900 42px Fraunces;color:#FFE7B8;background:#2A1C12EB;border:3px solid #FFB43A99;border-radius:12px;padding:6px 24px;letter-spacing:.01em}
 .cap{position:absolute;left:0;width:1920px;text-align:center}
 .capi{display:inline-block;background:#120F1CEB;border:3px solid #FFB43A77;border-radius:16px;padding:26px 74px 30px;box-shadow:0 0 70px #FFB43A33}
