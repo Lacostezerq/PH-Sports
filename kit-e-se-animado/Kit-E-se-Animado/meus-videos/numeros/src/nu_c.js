@@ -121,7 +121,8 @@ const BLOCO_ESC = [
   // 215.1 — "com a mochila de entrega vazia nas costas": sobe correndo, mochila balançando, placas 3 → 7 → 12
   [T(21, 'com a mochila') - .1, (a, b) => esc(a, b, (Q) => { const { P, gu } = Q; return (t, k, cm) => { const u = clamp((t - a) / (b - a)); const fase = Math.floor(u * 3); P.andar([3, 7, 12][Math.min(2, fase)]); const uu = (u * 3) % 1;
     const [x, z, y, ry] = naEscada(uu * 18); gu.place(x, z, y, ry); gu.pose(soma(andar(t * 1.5, { amp: 1.1 }), { lean: 14 })); rosto(gu, null, t, 'determinado', { look: [0, .3] });
-    cam1(cm, [x - 1.6 * Math.sin(ry) - .3, y + 1.9, z + 1.4], [x, y + 1.0, z]); }; })],
+    // câmera no alto do vão da escada (canto livre, acima do 2º lance): nunca atravessa degrau nem parede
+    cam1(cm, [2.0 + .15 * Math.sin(t * .7), 6.1 + .2 * uu, 1.3], [x, y + 1.0, z]); }; })],
 ];
 
 // ================================================================= 12º ANDAR: RECEPÇÃO E A PRANCHETA
