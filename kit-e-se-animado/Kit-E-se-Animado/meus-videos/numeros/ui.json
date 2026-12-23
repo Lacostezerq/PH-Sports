@@ -1,0 +1,33 @@
+{
+ "duracao": 826.9,
+ "palavrasPorLegenda": 4,
+ "corVoz": {
+  "n": "#FFFFFF",
+  "gu": "#B8F27A",
+  "ma": "#9AD8FF",
+  "fe": "#C8C8D8",
+  "he": "#FFB060",
+  "jo": "#8AB8FF",
+  "ro": "#FF8A8A",
+  "bi": "#D8A8FF",
+  "re": "#FFD86A"
+ },
+ "destaques": [
+  "zero",
+  "nove",
+  "número",
+  "números",
+  "oito",
+  "seis",
+  "cloro",
+  "Ferraz",
+  "helicóptero",
+  "Sereno",
+  "Guilherme",
+  "válvula",
+  "Bianca",
+  "Helena",
+  "Rio"
+ ],
+ "elementos": []
+}

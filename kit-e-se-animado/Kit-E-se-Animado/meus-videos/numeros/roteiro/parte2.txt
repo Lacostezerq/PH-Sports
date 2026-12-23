@@ -1,0 +1,237 @@
+E SE VOCÊ PUDESSE VER QUANTOS DIAS CADA PESSOA AINDA TEM DE VIDA? — ROTEIRO VISUAL COMPLETO
+PARTE 2 de 2 (Cenas 14 a 23 + checklist)
+
+Lembrete pra IA:
+- Cenários gerados primeiro e personagens depois.
+- Nada parado e nada travado: movimento fluido e natural o tempo todo.
+- Física real: portas abrem antes de alguém passar, mãos seguram de verdade, pés no chão, nada atravessa nada.
+- Cores vivas. Números e textos entram na edição.
+- O número do Guilherme só aparece em REFLEXOS.
+
+==================================================
+CENA 14 — A FUGA E O SEIS NA VITRINE (7:00)
+==================================================
+CENÁRIO: C10 + C11 (noite).
+FALA: NARRADOR "A van parou num sinal vermelho ... era seis" / GUILHERME "Seis? A cidade tem oito e eu tenho seis? ..."
+VISUAL:
+- Em "A van parou num sinal vermelho": plano externo, a van freia num semáforo vermelho da Avenida do Estado, as rodas param junto com a van. Ao lado, o corredor com 30 motoboys parados, faróis acesos.
+- Em "o segurança do lado dele cochilando, número oito": dentro da van, o segurança de óculos escuros com a cabeça caindo de sono. O Ferraz está ao telefone, de costas.
+- Em "nenhum sinal da Avenida do Estado dura menos de noventa segundos": um cronômetro holográfico aparece em cima do semáforo: "90 s" contando. 🎭 O Guilherme olha pro cronômetro, depois pra trava da porta.
+- Em "ele chutou a porta lateral": close da mão dele puxando a TRAVA da porta de correr, depois o pé chutando. A porta DESLIZA pelo trilho e abre (movimento real de porta de van).
+- Em "rolou no asfalto": ele pula, rola no chão (rolamento de proteção, sem ferimento) e levanta correndo.
+- Em "sumiu no meio de trinta motoboys": plano aéreo, ele correndo entre as motos paradas; a jaqueta verde dele se mistura com outras jaquetas coloridas de entregadores. O segurança desce da van e procura, perdido.
+- Em "duas quadras depois": ele andando ofegante numa calçada vazia, passando em frente à VITRINE escura de uma loja fechada.
+- Em "ele viu o próprio reflexo": ele para. Push-in no reflexo. O número em cima do reflexo: "6". No canto da tela, o CONTADOR DA CIDADE: "8". A tela se divide em duas: "CIDADE: 8" | "VOCÊ: 6".
+- GUILHERME "Seis?": 🎭 ele chega o rosto perto do vidro, como se quisesse ler melhor. Respiração embaça o vidro.
+- Em "alguém vai me pegar antes do cloro": ele olha por cima do ombro pra rua escura. Um carro passa devagar com os faróis apagados (sem ninguém visível).
+SOM: T4 na fuga, buzinas, motos acelerando; T1 grave no "seis".
+TELA: "90 s"; "CIDADE 8 | VOCÊ 6".
+✔ ANTIBUG: a porta da van abre pelo trilho antes dele sair. As motos paradas não se mexem enquanto o sinal está vermelho.
+
+---
+
+CENA 15 — AS MARMITAS E A DOUTORA HELENA (7:35)
+CENÁRIO: C12 (dia).
+FALA: NARRADOR "Terça-feira, onze e meia ..." / GUILHERME "A senhora tá na lista do helicóptero?" / HELENA "Tô, me garantiram ontem" / NARRADOR "Ele mostrou a foto ..." / HELENA "Doze dias atrás ..."
+VISUAL:
+- Ficha "TERÇA — 11:30". Close no celular do Guilherme: notificação de pedido genérica, "40 MARMITAS — COMPLEXO TAMANDUATEÍ — MAUÁ". O dedo dele aperta "ACEITAR".
+- Ele chega de moto na portaria do complexo, com DUAS pilhas de marmitas amarradas na garupa. O porteiro (número "8") levanta a cancela de verdade (a barra gira pra cima) e ele passa.
+- Plano geral revelando o complexo: 6 tanques brancos gigantes, o "4" pintado no maior, canos amarelos, linha de trem com um vagão-tanque preto. Céu azul vivo.
+- Em "a engenheira-chefe, doutora Helena Prado": ela sai da sala de controle (empurra a porta, que fecha atrás dela), de macacão laranja e capacete branco, número "8". FICHA: "DRA. HELENA PRADO — 26 ANOS DE COMPLEXO".
+- Ela pega as marmitas (as mãos dela seguram a pilha) e coloca numa mesa.
+- GUILHERME "A senhora tá na lista?": ele fala baixo, olhando pros lados.
+- HELENA "Tô, me garantiram ontem": 🎭 sorriso desconfiado, sobrancelha levantada.
+- Em "Ele mostrou a foto": close no celular, ele dá zoom na foto da prancheta e passa as páginas com o dedo. Letra "H": "HAROLDO...", "HEITOR...", nada de "HELENA".
+- HELENA "Doze dias atrás": 🎭 o rosto dela endurece. Ela tira o capacete devagar e segura contra o peito. Atrás dela, ao fundo, o tanque 4 enorme.
+SOM: T5, barulho industrial (vapor, máquinas).
+✔ CHECAGEM: as marmitas vão da moto pra mesa e ficam na mesa.
+
+---
+
+CENA 16 — EXPLICAÇÃO: PROMESSA x FAZER + OS NÚMEROS SOBEM (8:05)
+CENÁRIO: C16 + C12.
+FALA: GUILHERME "Claro que não subiu ..." / NARRADOR "A doutora Helena pegou o rádio ... como luz de prédio acendendo de noite" / GUILHERME "Tá funcionando, narrador, olha isso" / HELENA "Calma, são seis vagões ..."
+⚠ QUEDA → EXPLICAÇÃO "PROMESSA x FAZER":
+- Em "ele falou de um plano que ele nunca ia fazer": na Sala do Mapa, a tela se divide em dois lados.
+  - LADO ESQUERDO, "PROMESSA": holograma do Ferraz falando, com um balão de fala vazio saindo da boca dele. O número de uma pessoa ao lado fica "8", parado, e o balão estoura como bolha de sabão.
+  - LADO DIREITO, "FAZER": uma mão girando uma válvula de verdade. O número da pessoa ao lado gira e SOBE com brilho verde.
+- Em "ele sobe pra quem vai fazer de verdade": o lado esquerdo apaga e o direito brilha. TELA: "NÚMERO NÃO SOBE PRA PROMESSA".
+- Volta pro complexo. Em "pegou o rádio": a Helena tira o rádio da cintura (mão fechando no rádio) e aperta o botão.
+- Em "abrir a válvula um, vagão um": corte pra um operário (número "8") girando uma válvula grande na linha de trem. O cano conectado ao vagão-tanque vibra.
+- Em "enquanto o cloro começava a correr pelo cano": efeito de raio-X no cano mostrando o líquido amarelo correndo do tanque 4 pro vagão 1. Aparece o CONTADOR DE TONELADAS: "TANQUE 4: 180 T".
+- Em "o número em cima da cabeça dela tremeu": close no número da Helena, GIRO DE PLACAR "8 → 9 → 40 → 1.200", com flashes verdes a cada salto. 🎭 Ela leva a mão à boca.
+- Em "lá embaixo, no ponto de ônibus da avenida": a câmera sobe em grua até acima do muro do complexo e mostra a avenida de Mauá lá fora. No ponto de ônibus, as pessoas com "8": um a um, os números giram e sobem com flash verde, como luzes acendendo em sequência. A grua continua subindo e mais ruas acendem ao longe.
+- GUILHERME "Tá funcionando, narrador": 🎭 ele pula e dá um soco no ar. Ele olha pro alto (narrador) e aparece a ONDA DO NARRADOR.
+- HELENA "Calma, são seis vagões": ela abre um esquema holográfico no ar (estilo explicação rápida): o tanque 4 ligado a 6 vagões por canos. Só o vagão 1 está aceso; os vagões 2 a 6 aparecem apagados com a palavra "PARANAPIACABA" e um carimbo vermelho "AUTORIZAÇÃO: FERRAZ".
+SOM: T3 emoção subindo com os números, "trrrrr-clac" em cascata.
+TELA: "PROMESSA ✗ | FAZER ✓"; "180 T"; esquema dos 6 vagões.
+
+---
+
+CENA 17 — PARANAPIACABA E SEU JOEL (8:45)
+CENÁRIO: C13.
+FALA: NARRADOR "Quarta-feira, número sete ..." / GUILHERME "Seu Joel, eu preciso ..." / NARRADOR "E antes do seu Joel abrir a boca ..." / SEU JOEL "Rapaz, eu tava pra aposentar mesmo, sobe aí"
+VISUAL:
+- Ficha "QUARTA — 5:40". CONTADOR DA CIDADE gira pra "7". Neblina densa, cinco locomotivas antigas paradas com faróis amarelos acesos cortando a neblina. O relógio da estação marca 5:40.
+- O Guilherme caminha entre os trilhos (pés pisando nos dormentes, não em cima dos trilhos). A neblina se mexe com o vento.
+- A porta da casinha de plantão abre, e o seu Joel sai com uma caneca de café fumegante e a lanterna acesa. Número "7".
+- GUILHERME "Seu Joel": 🎭 ele fala rápido, gesticulando na direção de Mauá.
+⚠ EFEITO "O NÚMERO RESPONDE ANTES":
+- Em "E antes do seu Joel abrir a boca": TUDO entra em câmera super lenta (a fumaça do café quase parada, uma gota de orvalho caindo da locomotiva devagar). O seu Joel ainda de boca fechada, pensando.
+- Em "o número dele subiu pra nove mil": só o número se mexe em velocidade normal, GIRO DE PLACAR "7 → 9.000", flash verde.
+- Em "o número responde antes da pessoa": a velocidade volta ao normal. TELA: "O NÚMERO RESPONDE ANTES DA PESSOA".
+- SEU JOEL "Rapaz, eu tava pra aposentar": 🎭 ele toma um gole de café, sorri por baixo do bigode, e aponta com a caneca pra locomotiva.
+- Em "sobe aí": a câmera acompanha os dois subindo a escadinha da locomotiva (mãos nos corrimãos, pés nos degraus). O seu Joel abre a porta da cabine e os dois entram.
+SOM: T5 na neblina, T3 suave no "responde antes", apito longo de trem no final.
+
+---
+
+CENA 18 — MONTAGEM: O MAPA ACENDE + O NÚMERO DELE CAI (9:15)
+CENÁRIO: C12 (noite) + C16.
+FALA: NARRADOR "Quinta, sexta, sábado ... quatro, três, dois, um, e no domingo de manhã, o Ferraz descobriu"
+⚠ QUEDA → montagem com explicação do mapa:
+- Fichas rápidas "QUINTA", "SEXTA", "SÁBADO", com o CONTADOR DA CIDADE girando "6 → 5 → 4".
+- Locomotiva do seu Joel entrando de madrugada no complexo, puxando os vagões-tanque pretos, o farol cortando a escuridão, as rodas girando nos trilhos.
+- Holofotes brancos, operários de laranja conectando mangueiras nos vagões, a Helena dando ordens pelo rádio, o Guilherme carregando ferramentas e marmitas de madrugada.
+- CONTADOR DE TONELADAS: "180 → 140 → 100 → 60 → 40 T", e "TRANSFERIDO: 140 T".
+- Em "em Mauá, em Santo André, em São Caetano": Sala do Mapa, o mapa 3D da Grande São Paulo. A mancha vermelha começa a ficar VERDE de fora pra dentro, a partir de Mauá, bairro por bairro, como uma onda. Nomes das cidades acendendo.
+- Em "mas o número do Guilherme não subiu junto": ele lavando o rosto numa pia do complexo e olhando no ESPELHO quebrado em cima dela. Reflexo com o número caindo a cada dia (corte por dia, mesma pia, luz mudando): "4" (quinta) → "3" (sexta) → "2" (sábado) → "1" (domingo, CONTADOR DA CIDADE "3"). 🎭 Olheiras aumentando, ele fica mais sério a cada corte.
+- Em "e no domingo de manhã, o Ferraz descobriu": corte seco pro Ferraz num escritório de vidro em Alphaville, olhando um tablet com imagens de câmera de segurança: o vagão entrando no complexo. 🎭 Ele tira os óculos devagar.
+SOM: T3 + batida constante de trem; corte seco no Ferraz com T1.
+TELA: tonelada; nomes de cidades; datas.
+✔ CHECAGEM: o número do Guilherme bate com a tabela (quinta 4, sexta 3, sábado 2, domingo 1).
+
+---
+
+CENA 19 — A POLÍCIA FEDERAL, O ZERO E A VIRADA DO CAPITÃO (9:40)
+CENÁRIO: C12 (dia nublado).
+FALA: NARRADOR "segunda-feira, seis viaturas ... olhando direto pro Guilherme" / NARRADOR "E naquele segundo ..." / ROCHA "Desliga tudo ..." / GUILHERME "Capitão, o seu número é dois ..." / NARRADOR "Ele entregou o celular ..." / ROCHA "Terça, vinte e duas horas, Alphaville?" / GUILHERME "Décimo segundo andar ..." / NARRADOR "O capitão tirou a mão da arma ... dois ... oito mil e quinhentos ... amanhã à noite"
+VISUAL:
+- Ficha "SEGUNDA — 8:00". CONTADOR DA CIDADE: "2".
+- Seis viaturas pretas genéricas (escrito "POLÍCIA", sem brasão real) chegam em fila, sirenes azuis, e freiam em frente ao portão; as rodas param junto. As portas abrem e os policiais descem.
+- Em "mandado de prisão": close num papel com o carimbo "MANDADO" (texto genérico).
+- Em "o capitão Rocha": ele desce da primeira viatura, fecha a porta, e caminha a passos firmes. Número "2". Mão direita repousa sobre o coldre (sem sacar a arma).
+- Em "olhando direto pro Guilherme": plano/contraplano, os dois se encarando no pátio. A Helena atrás do Guilherme.
+- Em "o número em cima da cabeça do Guilherme virou zero": a lateral espelhada de uma viatura reflete o Guilherme, e no reflexo, GIRO DE PLACAR "1 → 0", pulsando vermelho escuro. 🎭 O Guilherme engole seco.
+- ROCHA "Desliga tudo": 🎭 voz dura, o dedo apontando pra sala de controle.
+- GUILHERME "Capitão, o seu número é dois": ele dá um passo à frente com as mãos abertas (sem ameaça) e estende o celular devagar.
+- Em "Ele entregou o celular": o Rocha pega o celular (mão fechando no aparelho). Close na tela, o dedo dele rolando a lista: as letras passando "A... B... C... R...", e "ROCHA" não aparece. Ele levanta os olhos e olha pros 40 policiais atrás dele; a câmera passa pelos rostos, todos com "2".
+- ROCHA "Terça, vinte e duas horas, Alphaville?": 🎭 a mandíbula tremendo de raiva, mas direcionada pra outro lugar.
+- Em "O capitão tirou a mão da arma": close na mão saindo do coldre e se fechando em punho ao lado do corpo.
+- Em "o zero do Guilherme girou de volta": reflexo na viatura, "0 → 2", flash verde.
+- Em "o do capitão subiu, oito mil e quinhentos": "2 → 8.500".
+- Em "metade fica aqui ... metade vem comigo": ele divide o grupo com um gesto da mão; os policiais se separam em dois grupos de verdade, uns andando pro portão, outros voltando pras viaturas.
+SOM: sirenes, T1 tenso, silêncio total no "zero", T3 crescendo na virada.
+TELA: "VOCÊ: 0" no reflexo.
+✔ ANTIBUG: ninguém saca arma nem atira. As portas das viaturas abrem e fecham de verdade.
+
+---
+
+CENA 20 — O ÚLTIMO DIA: A VÁLVULA TRAVA (10:40)
+CENÁRIO: C12 (ÚLTIMO DIA, céu roxo de tempestade).
+FALA: NARRADOR "quarta-feira, último dia ... a última, travou" / HELENA "A pressão tá subindo ..." / NARRADOR "A válvula seis ... ele sabia por quê" / GUILHERME "Narrador, se eu não voltar ..." / NARRADOR "Eu não sei terminar sem você" / GUILHERME "Então dá um jeito de eu voltar"
+VISUAL:
+- Ficha "QUARTA — 15:31". CONTADOR DA CIDADE: "0", pulsando vermelho escuro. Céu roxo de tempestade, vento forte balançando os cabos.
+- Em "faltavam doze toneladas": CONTADOR DE TONELADAS: "12 T", em vermelho.
+- Em "quando a válvula seis, a última, travou": sala de controle, alarme, luzes vermelhas girando. Num monitor, o desenho da válvula 6 pisca "TRAVADA". Um operário puxa a alavanca e ela não se move.
+- HELENA "A pressão tá subindo": close no manômetro com o ponteiro tremendo e subindo pro vermelho. 🎭 Suor na testa dela.
+- Em "um volante manual, em cima do tanque, a quinze metros de altura": a câmera sobe devagar pela escada em espiral do tanque 4, de baixo pra cima, até a plataforma com a grade e o VOLANTE VERMELHO da válvula 6. Ao lado, a RACHADURA soltando um fio de vapor amarelo com um chiado.
+- Em "olhou o próprio reflexo na chapa de aço do tanque": o Guilherme ao pé do tanque, o reflexo distorcido no aço curvo, com o número "0" pulsando em cima. 🎭 Ele respira fundo.
+- GUILHERME "Narrador, se eu não voltar": ele olha pro céu roxo (cima-esquerda). ONDA DO NARRADOR aparece fraca, tremendo.
+- NARRADOR "Eu não sei terminar sem você": a onda do narrador fica pequenininha e treme. Pausa de 1 segundo.
+- GUILHERME "Então dá um jeito de eu voltar": a Helena entrega a máscara de gás e as luvas (mão entregando, mão pegando). Ele coloca a máscara (as alças passam atrás da cabeça), depois as luvas, puxando cada dedo.
+SOM: alarme, vento, chiado do vapor; T1 + tique-taque acelerando; silêncio na fala do narrador.
+TELA: "15:31"; "12 T"; "15 M" com seta subindo a escada.
+
+---
+
+CENA 21 — A VÁLVULA + 21 MILHÕES + O ZERO QUE NÃO GIRA (11:15)
+CENÁRIO: C12 (último dia) + C16.
+FALA: NARRADOR "Máscara, luva ... dezesseis e catorze, o zero tremeu"
+VISUAL:
+- Em "quinze metros de escada": ele sobe a escada em espiral, as mãos alternando no corrimão e os pés firmes em cada degrau. O vento puxa a jaqueta verde. A câmera gira em volta do tanque acompanhando a subida.
+- Em "o vapor amarelo saindo da rachadura": névoa amarelo-esverdeada passando na frente da câmera; a viseira da máscara embaça nas bordas.
+- Em "agarrou o volante da válvula e girou, travado": close nas DUAS mãos de luva fechando no volante vermelho; ele força, o volante não se mexe, os braços tremem.
+- Em "a luva rasgando": close no tecido da luva rasgando na palma (sem ferimento visível).
+- Relógio grande no canto mudando a cada fala: "16:04", "16:06", "16:08", "16:09".
+- Em "o volante cedeu um quarto de volta": o volante gira 90° com um "CLANK" metálico.
+- Em "ele colocou o pé na grade, puxou com o corpo inteiro": plano lateral, o pé dele apoiado na grade, o corpo inteiro inclinado pra trás puxando, câmera lenta.
+- Em "e a válvula fechou": o volante gira até o fim e trava, "TUM". O chiado da rachadura PARA.
+- Em "e o último cloro correu pro vagão seis": raio-X dos canos, o último líquido amarelo indo pro vagão 6. CONTADOR DE TONELADAS: "0 T".
+🔥 PICO MÁXIMO:
+- Em "em Mauá, em São Paulo, em Guarulhos, em Osasco": montagem super rápida (1 segundo cada) de ruas reais da cidade, cheias de gente com "0" em cima: Praça da Sé, Paulista, Marginal, um ônibus.
+- Em "vinte e um milhões de zeros giraram ao mesmo tempo": TODOS os zeros giram juntos com um "TRRRRRRR-CLAC" gigante, como um estádio inteiro, e explodem em flashes verdes. Plano aéreo da Grande São Paulo à noite cheia de luzes verdes subindo, como fogos.
+- Em "oito mil, quinze mil, trinta mil": números enormes passando pela tela. O CONTADOR DA CIDADE gira até "8.000+" e se desfaz em confete de dígitos.
+- Em "todos, menos um": CORTE SECO pro silêncio. Topo do tanque, o Guilherme sentado, encostado na grade.
+- Em "tirou a máscara": ele tira a máscara devagar e ela cai do lado dele (fica no chão da plataforma). O reflexo dele no aço do tanque: "0", parado.
+- Em "dezesseis e onze": a Helena subindo a escada correndo, o capacete branco caindo e quicando degrau abaixo.
+- Em "trinta compressões no peito": plano médio, com respeito, sem mostrar rosto sofrendo. A Helena ajoelhada fazendo massagem cardíaca, as mãos sobrepostas no centro do peito dele, contando em silêncio. A câmera fica no reflexo do aço: o "0" parado.
+- Em "e o zero, parado": close no reflexo, o zero pulsando cada vez mais devagar. O som de batimento some.
+- Em "dezesseis e catorze, o zero tremeu": o "0" dá um tremido mínimo, um único "tic" de placar. A tela corta pro BRANCO.
+SOM: T4 na subida, CLANK, TUM, silêncio, TRRRRR-CLAC gigante + T3 explodindo, corte total pro silêncio, só vento, batimento diminuindo, "tic", branco.
+TELA: relógios; "0 T"; números gigantes; nenhum texto na parte da massagem (deixar o silêncio trabalhar).
+✔ ANTIBUG: a máscara fica no chão da plataforma; o capacete da Helena cai e fica nos degraus. A massagem é mostrada sem exagero e com as mãos na posição correta.
+
+---
+
+CENA 22 — O HOSPITAL E A NOTÍCIA (12:10)
+CENÁRIO: C14.
+FALA: NARRADOR "Ele acordou numa maca ..." / HELENA "Três minutos, menino ..." / NARRADOR "No espelho do quarto ..." / GUILHERME "Narrador, voltei" / NARRADOR "Voltou, e na TV do quarto ... catorze mil duzentos e dez" / GUILHERME "Ele vai viver trinta e oito anos, só que preso"
+VISUAL:
+- O branco vira a luz da janela do hospital. Os olhos do Guilherme abrindo (POV desfocado que vai focando). A Helena sentada ao lado, sem capacete, cabelo bagunçado, com um curativo pequeno na mão. Número "11.400".
+- HELENA "Três minutos, menino": 🎭 sorriso cansado, os olhos marejados. Ela aponta com o queixo pro espelho.
+- Em "No espelho do quarto": ele se apoia nos cotovelos e se senta devagar (a maca range). Push-in no espelho, o reflexo dele com GIRO DE PLACAR lento, dígito por dígito: "23.402". Flash verde suave.
+- TELA: "23.402 DIAS = 64 ANOS".
+- GUILHERME "Narrador, voltei": 🎭 ri e chora ao mesmo tempo, olhando pro teto. ONDA DO NARRADOR forte e alegre.
+- Em "na TV do quarto": a TV no canto (sem logo de emissora). Imagens noturnas de câmera de celular: helicóptero no heliponto de Alphaville, policiais de colete "POLÍCIA" subindo, o Ferraz sendo levado algemado (de cabeça erguida), com o número "14.210" em cima dele na imagem da TV.
+- Em "a lista da Operação Sereno ... foi publicada inteira": a TV mostra a lista rolando rápido na tela, com a manchete genérica "LISTA SECRETA DE EVACUAÇÃO".
+- GUILHERME "Ele vai viver trinta e oito anos, só que preso": 🎭 sorriso de canto, irônico. A Helena solta uma risada pelo nariz.
+SOM: bip calmo de monitor, T3 suave, áudio abafado da TV.
+✔ CHECAGEM: as imagens da TV são de terça à noite; o número do Ferraz é o mesmo de sempre.
+
+---
+
+CENA 23 — O ÔNIBUS, A BIANCA E O RIO (12:50)
+CENÁRIO: C01 + C15 + C17 (na TV).
+FALA: NARRADOR "Quinta-feira, seis e cinquenta e dois ..." / BIANCA "Bianca, quadragésima quarta ..." / REPÓRTER "Bom dia ..." / NARRADOR "E atrás da repórter ..." / BIANCA "E dessa vez, o Ferraz não é o único que sabe" / GUILHERME CTA / NARRADOR "O Rio de Janeiro tem seis milhões de pessoas ..."
+VISUAL:
+- Ficha "QUINTA — 6:52". MESMO enquadramento da Cena 1 (espelhamento proposital): a câmera entra pela janela e desliza pelo corredor. Agora cada passageiro tem um número diferente e alto. A senhora do tricô está lá de novo, "11.037" (três dias a menos, continuidade). Um motorista novo, jovem, número alto.
+- O Guilherme sentado no mesmo banco, com um curativo na mão e a jaqueta verde.
+- Em "no banco do lado dele sentou uma menina de mochila roxa": ela entra pela porta do ônibus (a porta abre de verdade), passa pelo corredor e senta ao lado dele, colocando a mochila roxa no colo. O chaveiro de estrela balança. Número "21.305" (três dias a menos que na Cena 2).
+- BIANCA "Bianca, quadragésima quarta": 🎭 ela não olha pra ele, olha pra frente com meio sorriso. No "olha a TV da padaria", ela aponta com o queixo pela janela.
+- O ônibus para no ponto em frente à padaria. Pela janela, a TV na parede da padaria (zoom pela janela).
+- REPÓRTER: na TV, ela em Copacabana com o calçadão de ondas pretas e brancas, sol forte, praia lotada. 🎭 Sorridente, profissional.
+- Em "E atrás da repórter": zoom lento na TV. Atrás dela, na areia, no calçadão, em todas as pessoas: "30". Centenas de "30" vermelhos sob o sol.
+- BIANCA "E dessa vez, o Ferraz não é o único que sabe": 🎭 agora ela vira e olha pra ele, pela primeira vez nos olhos.
+- GUILHERME CTA:
+  - Em "você teria entrado naquele helicóptero?": ele vira pra câmera. Aparecem de novo as plaquinhas "VAI" e "FICA" pequenas dos lados.
+  - Em "comenta RIO": a palavra "RIO" aparece em letras grandes amarelas com o calçadão de Copacabana dentro das letras, descendo pra parte de baixo da tela, com uma seta.
+  - Em "se inscreve": ele aperta um botão de inscrever genérico que aparece ao lado dele; um "+1" sobe e gira como placar.
+- NARRADOR "O Rio de Janeiro tem seis milhões de pessoas": o ônibus volta a andar. Pela janela, a TV ainda mostra o mar de "30".
+- Em "trinta dias": um CONTADOR NOVO aparece no canto superior direito: "RIO DE JANEIRO — 30 DIAS".
+- Em "e agora são dois que conseguem ver": plano final, os dois de perfil no banco, a luz dourada passando pelos rostos. Pela janela escura do ônibus, o reflexo dos dois, com o número dele e o dela em cima dos reflexos. Corte pra preto com "trrrrr-clac".
+SOM: T5 mistério, T2 leve na CTA, final com sino de T5 + clac do placar.
+TELA: "QUINTA — 6:52"; "COMENTA: RIO"; "RIO DE JANEIRO — 30 DIAS".
+PRENDER: a cena espelha a abertura, fecha o mistério da menina da mochila roxa e abre o próximo vídeo com o Rio.
+
+==================================================
+CHECKLIST FINAL PRA IA E PRA EDIÇÃO
+==================================================
+[ ] Título nos primeiros 3 segundos (não falado).
+[ ] Cenários gerados PRIMEIRO, vazios, e reaproveitados em todas as cenas do mesmo lugar.
+[ ] Nada parado e nada travado: câmera sempre em movimento suave, personagens sempre vivos, movimento natural.
+[ ] Nenhum personagem atravessa porta, parede, banco, carro ou pessoa. Portas sempre abrem antes.
+[ ] Mãos seguram os objetos de verdade (freio de mão, celular, rádio, válvula, máscara).
+[ ] Pés sempre no chão; rodas girando na velocidade certa.
+[ ] Objetos continuam onde foram deixados (capacete, mochila térmica, marmitas, máscara, capacete da Helena).
+[ ] Roupas fixas: Guilherme de jaqueta verde-limão; Bianca de mochila roxa com estrela; Ferraz de terno cinza com crachá virado; Helena de macacão laranja; Rocha de colete preto "POLÍCIA".
+[ ] Números feitos na edição, estilo placar vermelho, com efeito GIRO DE PLACAR.
+[ ] O número do Guilherme SÓ aparece em reflexos e segue a tabela (9 → 22.300 → 8 → 6 → 4 → 3 → 2 → 1 → 0 → 2 → 0 → 23.402).
+[ ] CONTADOR DA CIDADE segue a tabela por dia (9 até 0).
+[ ] Ferraz sempre com 14.210; Bianca 21.308 na Cena 2 e 21.305 na Cena 23; senhora do tricô 11.040 na Cena 1 e 11.037 na Cena 23.
+[ ] As 7 cenas de explicação na Sala do Mapa estão animadas (regras, mapa, tanque, planos, promessa x fazer, número responde antes, mapa acendendo).
+[ ] Cores vivas em todas as cenas, inclusive de noite.
+[ ] Nenhuma marca ou logo real, nenhum brasão real, nenhum rosto real.
+[ ] Sem sangue nem ferimentos; o gás é névoa amarelo-esverdeada; a massagem cardíaca é mostrada com respeito.
+
+========== FIM ==========
