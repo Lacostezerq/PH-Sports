@@ -202,7 +202,7 @@ function posto(a, b, fn, o = {}) {
   return cena(a, b, { fov: o.fov || 42, bg: '#8CCAF4', perto: .5 }, (c) => {
     const P = B.postoJundiai(c); const M = L.motoEntrega('#2A2A30'); c.add(M.g); M.g.rotation.y = PI / 2;
     const gu = ator(c, E.GU, 0, 0, PI / 2); gu.noChao = true; const cap = capaceteGu(); c.add(cap);
-    const fr = ator(c, E.GENTE(150, { camisa: '#2E7AC8', manga: 'curta' }), 5.1, 3.3, -PI / 2 - .3); const Nf = numero(c, fr, [[0, 16000]]);
+    const fr = ator(c, E.GENTE(150, { camisa: '#2E7AC8', manga: 'curta', pele: '#B87A4E' }), 5.1, 3.3, -PI / 2 - .3); const Nf = numero(c, fr, [[0, 16000]]);
     const cx = ator(c, E.GENTE(151, { camisa: '#E2443A' }), P.CAIXA[0] + .55, P.CAIXA[1] - .4, 0); const Nc = numero(c, cx, [[0, 31000]]);
     const tr = ator(c, E.GENTE(152, { camisa: '#6A7A5A', manga: 'curta' }), -16.7, -3.0, PI / 2); tr.noChao = true; const Nt = numero(c, tr, [[0, 9]]);
     const Q = { P, M, gu, cap, fr, cx, tr, c, e: {} }; const U = fn(Q);
@@ -258,7 +258,7 @@ function delegacia(a, b, fn, o = {}) {
     const fC = naMao(c, ma, D.caneta, 'R', [0, -.05, .05], [0, 0, 0]);
     const gu = ator(c, E.GU_SEM, .2, .35, PI); gu.noChao = true; sentar(gu, .2, .38, PI, .49);
     const fe = ator(c, E.FERRAZ, -6, FZ, PI / 2); const NF = numero(c, fe, [[0, 14210]], { h: .32 });
-    const pol = [[-4.2, 4.15, PI], [-2.8, 4.1, PI + .4], [3.4, 4.15, PI - .3], [5, 4.1, PI], [-5.3, 4.0, PI / 2]].map(([x, z, ry], i) => ator(c, E.POLICIAL(i + 3), x, z, ry));
+    const pol = [[-4.2, 4.15, PI], [-3.4, 4.1, PI + .4], [3.4, 4.15, PI - .3], [5, 4.1, PI], [-5.3, 3.9, PI / 2], [4.3, 4.2, PI + .3]].map(([x, z, ry], i) => ator(c, E.POLICIAL(i + 3), x, z, ry));
     const Q = { D, ma, gu, fe, NF, pol, c, e: {} }; const U = fn(Q);
     return (t, k, cm, u) => { NF.upd(t); D.luzPisca(t); fe.place(ferrazX(t), FZ, 0, PI / 2); fe.pose(andar(t * .6, { amp: .55 })); rosto(fe, null, t, 'neutro');
       pol.forEach((p, i) => { p.pose(soma(i % 2 ? G.bracoCruzado : { shL: [0, 9], shR: [30, 9], elR: 80 }, vivo(t, i + 3, .9))); rosto(p, null, t, 'neutro'); });
@@ -268,7 +268,7 @@ function delegacia(a, b, fn, o = {}) {
       const r = U(t, k, cm, u) || {}; return { ...DELEG, ...r }; }; }); }
 const BLOCO_DEL = [
   // 159.4 — "Duas e quarenta": a sala do delegado, ventilador girando, Matos girando a caneta (9)
-  [T.ini(16) - .1, (a, b) => delegacia(a, b, (Q) => (t, k, cm) => { move(cm, [2.1, 2.1, 1.9], [1.7, 2.0, 1.6], [0, 1.1, -1.2], [-.1, 1.15, -1.3], k); })],
+  [T.ini(16) - .1, (a, b) => delegacia(a, b, (Q) => (t, k, cm) => { move(cm, [-1.7, 1.75, 1.0], [-1.3, 1.7, .8], [0, 1.1, -1.2], [-.1, 1.15, -1.3], k); })],
   // 164.7 — close na caneta girando entre os dedos
   [T(16, 'girando') - .1, (a, b) => delegacia(a, b, (Q) => (t, k, cm) => { const p = Q.D.caneta.getWorldPosition(new THREE.Vector3()); move(cm, [p.x + .55, p.y + .35, p.z + .9], [p.x + .45, p.y + .45, p.z + .75], [p.x, p.y + .15, p.z], [p.x, p.y + .4, p.z], k); })],
   // 167.4 — "Deixa eu ver se eu entendi": se recosta, a cadeira range
@@ -282,7 +282,7 @@ const BLOCO_DEL = [
   // 180.1 — close no crachá balançando: só o verso branco
   [T(18, 'crachá') - .1, (a, b) => delegacia(a, b, (Q) => (t, k, cm) => { const p = new THREE.Vector3(...mundo(Q.fe.torsoG, [0, .15, .2])); cam1(cm, [p.x + .95, p.y + .12, p.z + .2], [p.x, p.y, p.z]); })],
   // 184.4 — catorze mil duzentos e dez, o único número alto num corredor cheio de nove (a câmera recua)
-  [T(18, 'catorze') - .1, (a, b) => delegacia(a, b, (Q) => (t, k, cm) => { const fx = ferrazX(t); move(cm, [fx + .4, 2.0, 1.4], [fx - .2, 2.4, -.6], [fx, 2.0, FZ], [fx + .3, 1.6, FZ], k); })],
+  [T(18, 'catorze') - .1, (a, b) => delegacia(a, b, (Q) => (t, k, cm) => { const fx = ferrazX(t); move(cm, [fx + 1.3, 1.55, FZ - .15], [fx + 3.0, 2.1, FZ - .5], [fx, 1.55, FZ], [fx - .5, 1.3, FZ + .3], k); })],
   // 189.3 — câmera lenta: os olhos dele sobem e focam ACIMA da cabeça do Guilherme
   [T(18, 'e o homem') - .1, (a, b) => delegacia(a, b, (Q) => { Q.guLivre = true; return (t, k, cm) => { const g = Q.gu; g.pose(senta(t, 1, { shL: [30, 6], shR: [30, 6], elL: 60, elR: 60, lean: 6 })); rosto(g, null, t, 'neutro', { look: [0, .1] });
       const fe = Q.fe; const hc = cab(g, .45); const fp = fe.headG.getWorldPosition(new THREE.Vector3()); const yaw = Math.atan2(hc[0] - fp.x, hc[2] - fp.z) - PI / 2; const sob = smooth((t - T(18, 'olhou', 2)) / 1.2);

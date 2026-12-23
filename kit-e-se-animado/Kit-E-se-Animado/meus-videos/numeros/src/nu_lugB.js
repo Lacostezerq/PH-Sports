@@ -156,7 +156,7 @@ export function delegaciaSala(c, o = {}) {
   const g = new THREE.Group(); c.add(g); const W = 5, D = 4.6, H = 2.8, CZ = 3.4;
   const pare = toonTex(rep(reboco('#C8D4C0'), 3, 2)); const pisoM = toonTex(rep(pisoTex('granilite', '#A8AC9E', '#989C8E'), 6, 8));
   g.add(plano(W + 8, D + 4.4, pisoM, 0, 0, .9, -PI / 2));
-  g.add(plano(W, H, pare, 0, H / 2, -D / 2)); g.add(plano(D + 2.2, H, pare, -W / 2, H / 2, 1.1, 0, PI / 2)); g.add(plano(D + 2.2, H, pare, W / 2, H / 2, 1.1, 0, -PI / 2));
+  g.add(plano(W, H, pare, 0, H / 2, -D / 2)); g.add(plano(D, H, pare, -W / 2, H / 2, 0, 0, PI / 2)); g.add(plano(D, H, pare, W / 2, H / 2, 0, 0, -PI / 2)); for (const sx of [-1, 1]) g.add(plano(CZ + 1.2 - D / 2, H, pare, sx * (W / 2 + 4), H / 2, (D / 2 + CZ + 1.2) / 2, 0, -sx * PI / 2));
   const teto = new THREE.Mesh(new THREE.PlaneGeometry(W + 8, D + 4.4), new THREE.MeshToonMaterial({ color: '#D8DED2' })); teto.rotation.x = PI / 2; teto.position.set(0, H, .9); g.add(teto);
   // parede de vidro (z = D/2) com caixilhos; vão da porta em x 1.2..2.1 (porta aberta pra dentro, encostada na parede da direita)
   const vm = new THREE.MeshToonMaterial({ color: '#B8D8C8', transparent: true, opacity: .22 });
