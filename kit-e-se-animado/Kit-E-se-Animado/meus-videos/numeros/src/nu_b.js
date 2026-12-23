@@ -174,12 +174,12 @@ function portaCena(a, b, modo) { return praca(a, b, (Q) => { const g = Q.gu, c =
     return modo === 'tela' ? { blur: 0 } : {}; }; }, { fov: modo === 'tela' ? 34 : 40, perto: modo === 'tela' ? .1 : .5, gente: modo !== 'tela' }); }
 
 // ================================================================= RODOVIA
-const V_MOTO = 26; // m/s (~95 km/h)
-const MX = 5.5;    // faixa da moto
+export const V_MOTO = 26; // m/s (~95 km/h)
+export const MX = 5.5;    // faixa da moto
 /** Cena na Bandeirantes. fn(Q) → U. Q = { R, M, gu, cars, c }. km = [i, 'KM 30'] placas. */
-function estrada(a, b, fn, o = {}) {
+export function estrada(a, b, fn, o = {}) {
   return cena(a, b, { fov: o.fov || 44, bg: '#8CCAF4', perto: .5 }, (c) => {
-    const R = B.rodovia(c, { carros: o.carros }); (o.kms || []).forEach(([i, s]) => R.placa(i, s));
+    const R = B.rodovia(c, { carros: o.carros, ...(o.rod || {}) }); (o.kms || []).forEach(([i, s]) => R.placa(i, s));
     const M = L.motoEntrega('#2A2A30'); c.add(M.g); M.g.position.set(MX, 0, 0); M.g.rotation.y = PI;
     const gu = ator(c, E.GU, MX, .22, PI); gu.noChao = true; const cap = capaceteGu(); capNaCabeca(gu, cap);
     // motoristas (9) dentro dos carros (carros 1.3x maiores pra caber os bonecos)
@@ -187,7 +187,7 @@ function estrada(a, b, fn, o = {}) {
     const Q = { R, M, gu, cars: R.carros, mot, c, e: {} }; const U = fn(Q);
     return (t, k, cm, u) => { const d = V_MOTO * (t - a) + (o.d0 || 0); R.mov.position.z = d % 400; M.roda(d); gu.place(MX, .22, .34, PI); naMoto(gu, M, t, 0, { lean: 18, headX: -14 }); rosto(gu, null, t, 'determinado');
       R.carros.forEach((cr, i) => { const vc = cr.v ?? 19; cr.s.g.position.z = cr.z0 + (V_MOTO - vc) * (t - a); cr.s.roda(vc * t); const kk = mot[i]; cr.s.g.updateMatrixWorld(true); const sp = cr.s.g.localToWorld(new THREE.Vector3(.42, 0, -.02)); sentar(kk, sp.x, sp.z, PI, .68 * 1.75); const p = sentado(vivo(t, i, .4)); kk.pose(p); const vol = cr.s.interior.volante; if (vol) { const p1 = alcanca(kk, 'L', mundo(vol, [-.13, 0, 0]), p); alcanca(kk, 'R', mundo(vol, [.13, 0, 0]), p1); } rosto(kk, null, t, 'tedio'); });
-      const r = U(t, k, cm, u) || {}; return { ...ESTRADA, blur: .2, ...r }; }; }); }
+      const r = U(t, k, cm, u) || {}; return { ...(o.pal || ESTRADA), blur: .2, ...r }; }; }); }
 
 const BLOCO_EST = [
   // 131.6 — "Onze e quinze": Bandeirantes, câmera paralela à moto (de capacete), rodas girando

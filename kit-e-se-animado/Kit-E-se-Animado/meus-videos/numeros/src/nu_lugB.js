@@ -101,7 +101,7 @@ export function pracaSe(c, o = {}) {
 export function rodovia(c, o = {}) {
   ceu(c, o.ceu || CEU_DIA, 400); luzToon(c, { r: 60, pos: o.sol || [30, 40, 20], ki: o.ki || 2.3, hemi: 1.35, target: [0, 0, 0], key: o.key || '#FFF4E0' }); c.fog = new THREE.Fog(o.neb || '#D6E8F4', 80, 320);
   const g = new THREE.Group(); c.add(g); const mov = new THREE.Group(); g.add(mov); const L = 900;
-  if (o.rio) { const rio = new THREE.Mesh(new THREE.PlaneGeometry(40, L), new THREE.MeshToonMaterial({ color: '#3A6A9A', emissive: '#FF9A5A', emissiveIntensity: .18 })); rio.rotation.x = -PI / 2; rio.position.set(-38, .03, -L / 2 + 100); mov.add(rio); for (let i = 0; i < 40; i++) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.5 + (i % 4), .12), basic('#FFC88A', .7, true)); b.rotation.x = -PI / 2; b.position.set(-30 - (i * 7.3) % 22, .05, 100 - i * 21); mov.add(b); } }
+  if (o.rio) { const rio = new THREE.Mesh(new THREE.PlaneGeometry(40, L), new THREE.MeshToonMaterial({ color: '#3A6A9A', emissive: '#FF9A5A', emissiveIntensity: .18 })); rio.rotation.x = -PI / 2; rio.position.set(o.rioX ?? -38, .03, -L / 2 + 100); mov.add(rio); for (let i = 0; i < 40; i++) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.5 + (i % 4), .12), basic('#FFC88A', .7, true)); b.rotation.x = -PI / 2; b.position.set((o.rioX ?? -38) + 8 - (i * 7.3) % 22, .05, 100 - i * 21); mov.add(b); } }
   mov.add(plano(14, L, toonTex(rep(asfalto(), 3, 200)), 6, .02, -L / 2 + 100, -PI / 2)); mov.add(plano(14, L, toonTex(rep(asfalto(), 3, 200)), -9, .02, -L / 2 + 100, -PI / 2));
   // faixas: bordas brancas contínuas + tracejado entre faixas
   for (const x of [-.7, 12.7]) mov.add(plano(.18, L, basic('#F4F4F0'), x, .03, -L / 2 + 100, -PI / 2));

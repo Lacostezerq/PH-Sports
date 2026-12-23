@@ -1,10 +1,11 @@
 import { BLOCO_A } from "./nu_a.js";
 import { BLOCO_B } from "./nu_b.js";
+import { BLOCO_C } from "./nu_c.js";
 import { numero, numeroPadrao } from "./nu_comum.js";
 import * as E from "./nu_elenco.js";
 import { QUADRO } from "./base.js";
 import { vivo, parado, soma } from "./mov.js";
-export const CENAS = [...BLOCO_A, ...BLOCO_B];
+export const CENAS = [...BLOCO_A, ...BLOCO_B, ...BLOCO_C];
 // Todo mundo que aparece ganha número em cima da cabeça (menos o Guilherme, que só tem no reflexo, e os hologramas).
 const SEM = new Set([E.GU, E.GU_SEM, E.GU_HOSP, E.HOLO]);
 for (const s of CENAS) { const u0 = s.update; let L = null; s.update = function (t, ...a) { QUADRO.n++; const r = u0.call(this, t, ...a); const sc = this.scene || s.scene;

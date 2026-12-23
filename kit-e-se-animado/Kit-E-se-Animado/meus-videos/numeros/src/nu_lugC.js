@@ -30,8 +30,8 @@ export function prancheta() { const g = new THREE.Group(); g.add(rb(.32, .012, .
     m.rotation.x = -PI / 2; m.position.z = .2; piv.add(m); folhas.push(piv); }
   // "Guilherme ?" à caneta azul na última linha da última folha (camada própria pra brilhar)
   const tt = ctex(256, 48, (x, W, H) => { x.font = "italic 700 34px 'Caveat', 'Comic Sans MS', cursive"; x.fillStyle = '#1E4ADC'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText('Guilherme ?', 6, H / 2 + 2); });
-  tinta = new THREE.Mesh(new THREE.PlaneGeometry(.13, .024), new THREE.MeshBasicMaterial({ map: tt, transparent: true, toneMapped: false })); tinta.rotation.x = -PI / 2; tinta.position.set(.065, .0012, .2 + .124); folhas[2].add(tinta);
-  const P = { g, folhas, tinta, LINHA: [.065 + .0, .02, -.19 + .2 + .124] };
+  tinta = new THREE.Mesh(new THREE.PlaneGeometry(.13, .024), new THREE.MeshBasicMaterial({ map: tt, transparent: true, toneMapped: false })); tinta.rotation.x = -PI / 2; tinta.position.set(.07, .0012, .2 + .124 + .0228); folhas[2].add(tinta);
+  const P = { g, folhas, tinta, LINHA: [.07, .02, -.19 + .2 + .124 + .0228] };
   P.vira = (i, u) => { folhas[i].rotation.x = -u * PI * .96; folhas[i].position.y = .016 + (2 - i) * .0015 + u * .004 * (i + 1); };
   P.brilho = (u) => { tinta.material.color.setScalar(1 + u * 1.6); };
   return P; }
@@ -109,13 +109,13 @@ export function recepcao12(c) {
   const jan = new THREE.Mesh(new THREE.PlaneGeometry(7, 2.2), new THREE.MeshBasicMaterial({ map: ctex(512, 160, (x, W2, H2) => { const gr = x.createLinearGradient(0, 0, 0, H2); gr.addColorStop(0, '#6A7AC8'); gr.addColorStop(.55, '#FFB070'); gr.addColorStop(1, '#C87A5A'); x.fillStyle = gr; x.fillRect(0, 0, W2, H2); const R = rng(3); for (let i = 0; i < 30; i++) { const w = 8 + R() * 20, h = 20 + R() * 60; x.fillStyle = 'rgba(60,50,80,.8)'; x.fillRect(i * 18, H2 - h, w, h); } }), toneMapped: false }));
   jan.position.set(0, 1.6, -D / 2 + .02); g.add(jan); for (let x = -3.5; x <= 3.5; x += 1.75) g.add(bx(.06, 2.2, .06, '#C8CCD2', x, 1.6, -D / 2 + .04));
   // balcão branco
-  g.add(rb(2.8, 1.05, .6, '#F8F8F6', 0, .525, 0, { out: .012, r: .04 })); g.add(rb(3.0, .05, .8, '#E2E2DE', 0, 1.075, -.05, { out: .006 })); g.add(rb(2.8, .7, .5, '#F0F0EC', 0, .75, -.6, { out: .008 }));
+  g.add(rb(2.8, 1.05, .3, '#F8F8F6', 0, .525, .15, { out: .012, r: .04 })); g.add(rb(3.0, .05, .5, '#E2E2DE', 0, 1.075, .1, { out: .006 })); g.add(rb(2.8, .05, .55, '#F0F0EC', 0, .74, -.42, { out: .008 })); for (const x of [-1.35, 1.35]) g.add(bx(.05, .72, .5, '#E2E2DE', x, .36, -.42));
   { const p = placaC(1.4, .22, (x, w, h) => { x.fillStyle = '#F8F8F6'; x.fillRect(0, 0, w, h); letra(x, 'RECEPÇÃO', w / 2, h / 2 + 2, h * .6, '#8A8E96', { peso: 600 }); }); p.position.set(0, .82, .31); g.add(p); }
   // computador da recepcionista
-  g.add(rb(.5, .32, .03, '#1A1A1E', .6, 1.3, -.55, { out: .004 })); g.add(bx(.06, .2, .06, '#2A2A30', .6, 1.1, -.55)); g.add(rb(.42, .02, .14, '#2A2A30', .6, 1.01, -.3));
+  g.add(rb(.5, .32, .03, '#1A1A1E', .6, 1.02, -.24, { out: .004 })); g.add(bx(.06, .1, .06, '#2A2A30', .6, .81, -.24)); g.add(rb(.42, .02, .14, '#2A2A30', .6, .775, -.6));
   // vaso, elevador
   g.add(cyl(.2, .16, .5, '#F2F2EE', 3.6, .25, -2.8, { seg: 14, out: .006 })); g.add(sph(.45, '#3E8A44', 3.6, .85, -2.8, { seg: 10, out: .01 }));
-  for (const s of [-1, 1]) g.add(rb(.9, 2.2, .06, '#B8BEC8', -4.96, 1.1, -1.4 + s * .48, { out: .006 })); g.add(bx(.04, 2.3, .04, '#8A9098', -4.95, 1.15, -1.4));
+  for (const s of [-1, 1]) g.add(rb(.06, 2.2, .9, '#B8BEC8', -4.96, 1.1, -1.4 + s * .48, { out: .006 })); g.add(bx(.04, 2.3, .04, '#8A9098', -4.95, 1.15, -1.4));
   const P = prancheta(); P.g.position.set(-.6, 1.1, .05); P.g.rotation.y = .12; g.add(P.g);
   return { g, P, BALCAO: [0, 0], ELEV: [-4.4, -1.4] };
 }
@@ -145,12 +145,13 @@ export function quitinete(c) {
   const cm = cama ? cama(1.0, '#3E5E8E', '#5A3E2A') : null; if (cm) { cm.position.set(1.4, 0, .1); cm.rotation.y = PI / 2; g.add(cm); }
   g.add(rb(.5, .5, .4, '#6A4A32', 1.6, .25, 1.45, { out: .008 }));
   const cv = document.createElement('canvas'); cv.width = 256; cv.height = 96; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
-  g.add(rb(.26, .1, .1, '#141418', 1.6, .55, 1.45, { r: .02 })); const rel = new THREE.Mesh(new THREE.PlaneGeometry(.22, .08), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false })); rel.position.set(1.6, .55, 1.40); rel.rotation.y = PI; g.add(rel);
+  g.add(rb(.26, .1, .1, '#141418', 1.6, .55, 1.45, { r: .02 })); const rel = new THREE.Mesh(new THREE.PlaneGeometry(.22, .08), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false })); rel.position.set(1.6, .55, 1.393); rel.rotation.y = PI; g.add(rel);
   let ult = ''; const relogio = (s) => { if (s === ult) return; ult = s; const x = cv.getContext('2d'); x.fillStyle = '#0A0A0C'; x.fillRect(0, 0, 256, 96); x.font = "800 72px 'IBM Plex Mono', monospace"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = '#FF2A2A'; x.shadowBlur = 14; x.fillStyle = '#FF3A3A'; x.fillText(s, 128, 52); tx.needsUpdate = true; };
   relogio('23:59'); const luzRel = new THREE.PointLight('#FF4A3A', .6, 1.2, 1.5); luzRel.position.set(1.6, .7, 1.3); g.add(luzRel);
   const luzCel = new THREE.PointLight('#9AC8FF', 1.6, 1.4, 1.6); g.add(luzCel);
   let vel = 0; const Q = { g, fora, relogio, luzCel, W, D, H, CAMA: [1.4, .1], PORTA: [-W / 2 + .55, D / 2] };
-  Q.porta = (u, tq, t) => { dob.rotation.y = -u * 1.75 + (tq > 0 ? Math.sin(t * 60) * .02 * tq : 0); lascas.forEach((s, i) => { const a = u > 0 ? Math.min(u * 1.2, 1) : 0; s.l.visible = a > 0 && a < 1; s.l.position.set(-W / 2 + .98 + s.v[0] * a * .6, 1.0 + s.v[1] * a * .5 - a * a * 1.2, D / 2 - .1 + s.v[2] * a * .6); s.l.rotation.set(a * 6 + i, a * 4, 0); }); };
+  const luzCor = new THREE.PointLight('#FFC880', 0, 6, 1.4); luzCor.position.set(-1.5, 1.9, D / 2 + .6); g.add(luzCor);
+  Q.porta = (u, tq, t) => { luzCor.intensity = 4 * Math.min(1, u * 2); dob.rotation.y = u * 1.75 + (tq > 0 ? Math.sin(t * 60) * .02 * tq : 0); lascas.forEach((s, i) => { const a = u > 0 ? Math.min(u * 1.2, 1) : 0; s.l.visible = a > 0 && a < 1; s.l.position.set(-W / 2 + .98 + s.v[0] * a * .6, 1.0 + s.v[1] * a * .5 - a * a * 1.2, D / 2 - .1 + s.v[2] * a * .6); s.l.rotation.set(a * 6 + i, a * 4, 0); }); };
   return Q; }
 
 // ================================================================= VAN POR DENTRO
@@ -170,7 +171,7 @@ export function vanDentro(c) {
   // luzes da rua deslizando pelos rostos
   const luzRua = new THREE.PointLight('#FFB870', 0, 2.5, 1.5); g.add(luzRua);
   const V = { g, esp, W, L, H, BANCO: [.72, -.72] };
-  V.luzes = (t) => { fx.forEach((f) => { const z = ((t * f.v * .9 + f.ph) % 1) * (L + 1) - (L + 1) / 2; f.l.position.z = -f.s * z; }); const ph = (t * .7) % 1; luzRua.position.set(0, 1.4, L / 2 - ph * L); luzRua.intensity = 2.2 * Math.sin(PI * ph); };
+  V.luzes = (t) => { fx.forEach((f) => { const z = ((t * f.v * .9 + f.ph) % 1) * (L + 1) - (L + 1) / 2; f.l.position.z = -f.s * z; }); const ph = (t * .7) % 1; luzRua.position.set(0, 1.4, L / 2 - ph * L); luzRua.intensity = .5 * Math.sin(PI * ph); };
   return V; }
 
 // ================================================================= SALA DO MAPA: maquete do complexo químico

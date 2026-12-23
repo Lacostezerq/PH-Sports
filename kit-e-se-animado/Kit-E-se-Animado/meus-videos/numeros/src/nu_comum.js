@@ -103,7 +103,7 @@ export const alto = (i) => 6000 + ((i * 7919) % 23000);
 export const lerpN = (a, b, u) => a + (b - a) * clamp(u);
 
 /** Número padrão de quem não recebeu número próprio, pelo tempo do vídeo (contador da cidade). Os limites de cada dia são ajustados nos blocos. */
-export const DIAS_CIDADE = [[0, null], [95.4, 9]];
+export const DIAS_CIDADE = [[0, null], [95.4, 9], [277.1, 8]];
 export function numeroPadrao(t, i) { let v = null; for (const [t0, n] of DIAS_CIDADE) if (t >= t0) v = n; return v === null ? alto(i) : v; }
 
 /** Tira gente de dentro de objetos (lixeira, poste, banco, árvore, ponto): empurra cada pessoa pra fora da caixa do objeto mais perto.
